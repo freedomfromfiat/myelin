@@ -7,10 +7,11 @@
 | Item | Ready to use |
 | --- | --- |
 | Project | **Myelin** |
+| Public website | [Myelin showcase](https://genres-communities-boulder-hill.trycloudflare.com/showcase). Public, read-only, served by the temporary judging tunnel. |
 | Tagline | **Reason once. Execute at scale.** |
 | One sentence | Myelin turns an agent’s observed MCP investigation into a validated, authorized program that handles recurring CI failures and returns unfamiliar cases to an investigator. |
 | Category | Agentic intelligence compilation and execution infrastructure |
-| Video | Local video at `/Users/arvinbhangu/Desktop/myelin/submission/myelin-demo.mp4`, H.264 with AAC narration, 1280 × 820. [Captions](submission/myelin-demo.vtt) |
+| Video | Final upload at `/Users/arvinbhangu/Desktop/myelin/submission/myelin-launch.mp4`, 60.000 seconds, 1,644,161 bytes, H.264 + AAC, AI-generated OpenAI Marin narration, English captions. [Public MP4](https://genres-communities-boulder-hill.trycloudflare.com/showcase/demo.mp4) · [Captions](submission/myelin-launch.vtt) |
 | Private plugin package | [Myelin ZIP](submission/myelin-plugin.zip). Targets the paired development HTTPS endpoint. Bind the registered connection ID when available. |
 | Demonstration | [One-minute script and host prompts](DEMO.md) · [Reference-host panel screenshot](evidence/panel.png) |
 | Performance report | [Measured runs, assumptions and judge questions](PERFORMANCE.md) · [Per-request raw data](evidence/runtime-prepared-samples.csv.gz) · [Cost model](evidence/amortization.json) |

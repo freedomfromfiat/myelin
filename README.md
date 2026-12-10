@@ -8,7 +8,7 @@ The myelin analogy describes how practice makes a pathway more efficient. Here t
 
 On 20 held-out synthetic builds, the conventional agent and compiled worker each completed 15 tasks, escalated three and denied two. The agent made 58 model requests. The worker made zero. Counting initial capture, compilation and Astra reinvestigation, Myelin delivered **1.73 correctly completed tasks per 1,000 billed tokens**, versus **0.44** for the conventional agent. A handwritten implementation also used zero inference and ran faster. [Measured results](evidence/benchmark-20.json)
 
-The upload video is retained locally at `submission/myelin-demo.mp4`. [Recording evidence](evidence/recording.json) · [Run the demonstration](DEMO.md) · [Build status](BUILD_STATUS.md) · [Submission checklist](SUBMISSION.md)
+[Public showcase](https://genres-communities-boulder-hill.trycloudflare.com/showcase) · [Narrated video](https://genres-communities-boulder-hill.trycloudflare.com/showcase/demo.mp4). The launch upload is `submission/myelin-launch.mp4`. The earlier verified video is preserved at `submission/myelin-demo.mp4`. [Recording evidence](evidence/recording.json) · [Run the demonstration](DEMO.md) · [Build status](BUILD_STATUS.md) · [Submission checklist](SUBMISSION.md)
 
 The same workload with three evidence-bound Astra reviews cost **$0.045202** including discovery and compilation, against **$0.086182** for the individual agent. A one-call Sol bulk job cost **$0.0099225**. The generated ChatGPT v2 graph processed **10,000 requests in 5.315 seconds** on one M1 Pro using 20 distinct inputs. [Performance, caveats and judge questions](PERFORMANCE.md)
 
@@ -167,3 +167,5 @@ The last three commands make billable calls and replace the corresponding measur
 This build supports two CI objectives, one local database per deployment and a single paired synthetic operator. At production scale, tenant-bound identities and audited IAM grants would replace the synthetic principals. A real CI adapter would need its own signed events, authoritative version checks and upstream idempotency or reconciliation contract. A managed transactional store, encrypted secret manager, independent validation corpus, retention policy and stable TLS origin would support long-lived operation. A new model or tool schema would produce a new candidate and validation evidence before promotion.
 
 **Make intelligence compound.**
+
+The supplied HTML runs at `/showcase` with no additional dependencies. `/` redirects there. The production media handler serves only the fixed reviewed MP4 and captions. For a fresh deployment, copy the reviewed movie to `submission/myelin-launch.mp4`. The public walkthrough is illustrative. The paired native plugin and its approval controls use their existing protected server routes.

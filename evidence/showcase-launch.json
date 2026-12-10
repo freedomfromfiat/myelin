@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-10T23:57:47.567Z",
+  "url": "https://genres-communities-boulder-hill.trycloudflare.com/showcase",
+  "videoUrl": "https://genres-communities-boulder-hill.trycloudflare.com/showcase/demo.mp4",
+  "sha256": "1fafc653a565a7d1aacac521a7ca006dcd3736a2ae613a33379091417c2fc98a",
+  "bytes": 1644161,
+  "video": {
+    "playedSeconds": 0.214974,
+    "duration": 60,
+    "width": 1280
+  },
+  "desktop": 1280,
+  "mobile": 390,
+  "unknown": "Result: escalated, not resolved.\n\nThe runtime must not invent a classification.",
+  "denied": "Result: blocked.\n\nA previous approval does not override current access.",
+  "scaled": "$460,800.00",
+  "anchors": [],
+  "errors": [],
+  "routes": {
+    "/": 302,
+    "/health": 200,
+    "/privacy": 200,
+    "/terms": 200,
+    "/.well-known/oauth-authorization-server": 200,
+    "/operator/mcp": 401,
+    "/showcase/captions.vtt": 200
+  },
+  "scope": "Actual public HTTPS in isolated Chrome, illustrative walkthrough and actual MP4 playback. Native panel retained from protected build."
+}

@@ -1,0 +1,44 @@
+{
+  "media": [
+    [
+      "h264",
+      "60.000000"
+    ],
+    [
+      "aac",
+      "60.000000"
+    ],
+    [
+      "mov_text",
+      "59.920000"
+    ]
+  ],
+  "bytes": 1644161,
+  "starts": [
+    0.25,
+    7.16,
+    14.16,
+    23.16,
+    30.16,
+    39.12,
+    45.691624999999995,
+    52.72
+  ],
+  "spokenSeconds": [
+    5.064375,
+    5.789958333333334,
+    6.25,
+    4.3,
+    7.391041666666666,
+    6.149041666666666,
+    6.898375,
+    7.2
+  ],
+  "speedMultiplier": 1,
+  "model": "gpt-4o-mini-tts",
+  "voice": "marin",
+  "sha256": "1fafc653a565a7d1aacac521a7ca006dcd3736a2ae613a33379091417c2fc98a",
+  "source": "Verified earlier reference-host video plus the supplied showcase. The named visual master was missing.",
+  "observedSpeechSegments": 8,
+  "speechBilling": "Eight delivered WAV requests returned no billed-usage field. $0.20 per call in conservative reservations remains in the shared application ledger."
+}

@@ -1,11 +1,8 @@
 import type { Express } from 'express'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+const asset = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
 const sections = {
-  '/': {
-    title: 'Myelin',
-    lead: 'Reason once. Execute at scale.',
-    body: 'Myelin turns an observed synthetic CI investigation into a reusable execution graph. OpenAI generates the graph from MCP tool calls. Independent fixtures test it before an operator approves its repository scope.',
-    note: 'Connect the synthetic demo at /mcp. Paired operators use /operator/mcp to compile workflows, review changes and subscribe to CI exceptions.',
-  },
   '/privacy': {
     title: 'Demo privacy',
     lead: 'Data used by this preview',
@@ -20,6 +17,22 @@ const sections = {
   },
 } as const
 export function registerPublicPages(app: Express) {
+  app.get('/', (_req, res) => res.redirect(302, '/showcase'))
+  app.get('/showcase', (_req, res) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'none'; script-src 'sha256-KBjSTs5FJuhXsGdZxqaj13tKSwsxWfkkeEqXaYXjciA='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      'Referrer-Policy': 'no-referrer',
+      'Cache-Control': 'no-cache',
+    }).sendFile(asset('showcase/index.html'))
+  })
+  app.get('/showcase/demo.mp4', (_req, res) => {
+    const latest = asset('submission/myelin-launch.mp4')
+    res.type('video/mp4').set('Cache-Control', 'no-cache').sendFile(existsSync(latest) ? latest : asset('submission/myelin-demo.mp4'))
+  })
+  app.get('/showcase/captions.vtt', (_req, res) => {
+    const launch = existsSync(asset('submission/myelin-launch.mp4'))
+    res.type('text/vtt').sendFile(asset(launch ? 'submission/myelin-launch.vtt' : 'submission/myelin-demo.vtt'))
+  })
   for (const [route, p] of Object.entries(sections)) {
     app.get(route, (_req, res) => {
       res.set({

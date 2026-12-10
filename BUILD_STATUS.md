@@ -30,3 +30,7 @@ The user reached ChatGPT’s **Add custom MCP server** screen. ChatGPT registere
 The video uses the stored real ChatGPT trace, a generated Astra graph and actual browser actions against disposable state. Its captioned narration identifies the independent webhook evidence. No production CI system is connected. The package is private and the entry awaits team submission. [Video and reproduction](DEMO.md) · [Submission materials](SUBMISSION.md)
 
 Codex development thread `01a261e1-0d3e-7422-8283-7a27629127e0`. The OpenAI-hosted MCP capture has its own application trace ID. The private ChatGPT application trace is `tr_2baaafa5-a022-4bb6-bd03-4aed2415b7ea`. Personal ChatGPT and Work conversation URL IDs have not yet been supplied.
+
+## Public showcase launch
+
+The supplied showcase is deployed on the existing HTTPS tunnel. Node was reloaded to add three fixed public routes and the root redirect after isolated preflight. The OAuth database and tunnel stayed in place. The existing native panel is retained. The replacement 60-second recording uses OpenAI Marin and separate reviewed footage. The original movie stays on disk.

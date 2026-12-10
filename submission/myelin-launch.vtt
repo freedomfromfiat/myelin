@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:05.314
+AI solved it yesterday. Why pay to solve the same problem again today?
+
+2
+00:00:07.160 --> 00:00:12.950
+ChatGPT already handles billions of messages a day. Imagine the scale of repeated work.
+
+3
+00:00:14.160 --> 00:00:20.410
+We built Myelin to turn an actual ChatGPT investigation into reusable software.
+
+4
+00:00:23.160 --> 00:00:27.460
+It tests that software. You approve it. Now it can run again.
+
+5
+00:00:30.160 --> 00:00:37.551
+Ten thousand execution records. Just over five seconds. Not one additional model call inside the worker.
+
+6
+00:00:39.120 --> 00:00:45.269
+When permission disappears, Myelin stops. When something unfamiliar happens, it asks for help.
+
+7
+00:00:45.692 --> 00:00:52.590
+Our optimized lifecycle cost nearly forty-eight percent less than individual agent requests in this benchmark.
+
+8
+00:00:52.720 --> 00:00:59.920
+Let AI solve new problems. Let software handle the familiar ones. Myelin. Intelligence should compound.
