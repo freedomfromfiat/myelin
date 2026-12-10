@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-10T22:45:32.095Z",
+  "surface": "Official MCP Apps AppBridge in Chrome, isolated local operator",
+  "viewports": [
+    1000,
+    390
+  ],
+  "graph": true,
+  "validationCases": 11,
+  "oldScope": [
+    "atlas"
+  ],
+  "newScope": [
+    "beacon"
+  ],
+  "receipts": [
+    {
+      "id": "ex_f2543969-5c20-49da-a039-0f64cbbf8e33",
+      "build": "B-104",
+      "status": "SUCCEEDED"
+    },
+    {
+      "id": "ex_25d730e3-050a-4e74-903b-c7f96740e217",
+      "build": "B-104",
+      "status": "DENIED"
+    }
+  ],
+  "pageErrors": [],
+  "overflow": false,
+  "chatgptHost": "unverified"
+}

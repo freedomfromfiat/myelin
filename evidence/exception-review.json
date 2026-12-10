@@ -1,0 +1,87 @@
+{
+  "receipt": {
+    "executionId": "ex_d787f08e-3fee-4903-99dd-9ec846f8d2a9",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+    "actor": "operator",
+    "buildId": "B-103",
+    "repo": "atlas",
+    "eventId": "review-proof",
+    "at": "2026-12-10T22:25:25.025Z",
+    "result": {
+      "status": "ESCALATED",
+      "action": null,
+      "classification": null,
+      "incidentId": null
+    },
+    "reason": "unknown_signature",
+    "steps": [
+      {
+        "node": "build",
+        "op": "read_build",
+        "ms": 0.6844159999999988
+      },
+      {
+        "node": "signature",
+        "op": "lookup_error_signature",
+        "ms": 0.5063330000000406
+      },
+      {
+        "node": "check_known",
+        "op": "branch",
+        "ms": 0.006917000000044027
+      },
+      {
+        "node": "unknown",
+        "op": "escalate",
+        "ms": 0
+      }
+    ],
+    "toolCalls": 2,
+    "workerModelCalls": 0,
+    "buildVersion": 1,
+    "ms": 4.768875000000037,
+    "exception": {
+      "executionId": "ex_d787f08e-3fee-4903-99dd-9ec846f8d2a9",
+      "version": 1,
+      "reason": "unknown_signature",
+      "evidence": {
+        "node": "unknown",
+        "buildVersion": 1
+      },
+      "permittedNextSteps": [
+        "inspect_trace",
+        "investigate_read_only"
+      ]
+    }
+  },
+  "review": {
+    "executionId": "ex_d787f08e-3fee-4903-99dd-9ec846f8d2a9",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "status": "ESCALATED",
+    "advice": {
+      "finding": "The evidence reports no catalog match for fingerprint SIGMA-09, and the log describes a new runner termination pattern. The case remains unresolved.",
+      "evidenceFields": [
+        "fingerprint",
+        "catalogMatch",
+        "log"
+      ],
+      "nextStep": "inspect_runner_diagnostics"
+    },
+    "evidence": {
+      "buildId": "B-103",
+      "repo": "atlas",
+      "fingerprint": "SIGMA-09",
+      "catalogMatch": false,
+      "incidentId": null,
+      "resourceVersion": 1
+    },
+    "responseId": "resp_0674f059653bd220016b1b26d5673487d1ad0b0e1ee703146c",
+    "model": "gpt-6.2-astra",
+    "estimatedUsd": 0.004624,
+    "at": "2026-12-10T22:25:28.079Z"
+  },
+  "reusedResponseId": "resp_0674f059653bd220016b1b26d5673487d1ad0b0e1ee703146c"
+}

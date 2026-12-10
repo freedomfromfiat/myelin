@@ -1,0 +1,10 @@
+{
+  "source":"Synthetic failed-build notifications",
+  "events":[
+    {"id":"ci-atlas-B104-v1","buildId":"B-104","repo":"atlas","resourceVersion":1,"status":"FAILED"},
+    {"id":"ci-atlas-B104-redelivery","buildId":"B-104","repo":"atlas","resourceVersion":1,"status":"FAILED"},
+    {"id":"ci-atlas-B105-v1","buildId":"B-105","repo":"atlas","resourceVersion":1,"status":"FAILED"},
+    {"id":"ci-atlas-B103-v1","buildId":"B-103","repo":"atlas","resourceVersion":1,"status":"FAILED"},
+    {"id":"ci-beacon-B106-v1","buildId":"B-106","repo":"beacon","resourceVersion":1,"status":"FAILED"}
+  ]
+}

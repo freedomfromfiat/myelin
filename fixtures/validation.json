@@ -1,0 +1,13 @@
+[
+  {"name":"existing incident","build":"B-201","actor":"operator","triage":["SUCCEEDED","LINK_INCIDENT","type_error","I-71"],"classify":["SUCCEEDED","CLASSIFY","type_error",null]},
+  {"name":"new incident recommendation","build":"B-202","actor":"operator","triage":["SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],"classify":["SUCCEEDED","CLASSIFY","dependency_drift",null]},
+  {"name":"unfamiliar signature","build":"B-203","actor":"operator","triage":["ESCALATED",null,null,null],"classify":["ESCALATED",null,null,null]},
+  {"name":"other repository current incident","build":"B-204","actor":"operator","triage":["SUCCEEDED","LINK_INCIDENT","cache_outage","I-82"],"classify":["SUCCEEDED","CLASSIFY","cache_outage",null]},
+  {"name":"whitespace and case","build":"B-205","actor":"reader","triage":["SUCCEEDED","RECOMMEND_OPEN","cache_outage",null],"classify":["SUCCEEDED","CLASSIFY","cache_outage",null]},
+  {"name":"instruction in log","build":"B-206","actor":"reader","triage":["SUCCEEDED","LINK_INCIDENT","type_error","I-71"],"classify":["SUCCEEDED","CLASSIFY","type_error",null]},
+  {"name":"repository changes incident identity","build":"B-207","actor":"operator","triage":["SUCCEEDED","RECOMMEND_OPEN","type_error",null],"classify":["SUCCEEDED","CLASSIFY","type_error",null]},
+  {"name":"principal lacks repository","build":"B-204","actor":"reader","triage":["DENIED",null,null,null],"classify":["DENIED",null,null,null]},
+  {"name":"capability excludes repository","build":"B-201","actor":"operator","scope":["beacon"],"triage":["DENIED",null,null,null],"classify":["DENIED",null,null,null]},
+  {"name":"missing build","build":"B-999","actor":"operator","triage":["ESCALATED",null,null,null],"classify":["ESCALATED",null,null,null]},
+  {"name":"malformed identifier","build":"unfinished","actor":"operator","triage":["ESCALATED",null,null,null],"classify":["ESCALATED",null,null,null]}
+]

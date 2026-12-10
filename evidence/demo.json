@@ -1,0 +1,50 @@
+{
+  "surface": "Real MCP client through private stdio",
+  "compilation": "replay of archived model artifacts, independently revalidated",
+  "results": [
+    {
+      "build": "B-104",
+      "status": "SUCCEEDED",
+      "action": "RECOMMEND_OPEN",
+      "workerCalls": 0,
+      "receipt": "ex_1be0fdc6-c4ed-4e15-9945-3f09022d3ed2"
+    },
+    {
+      "build": "B-104",
+      "status": "SUCCEEDED",
+      "action": "RECOMMEND_OPEN",
+      "workerCalls": 0,
+      "receipt": "ex_d8852a2f-8805-447c-81cc-d16d77c8715b"
+    },
+    {
+      "build": "B-105",
+      "status": "SUCCEEDED",
+      "action": "LINK_INCIDENT",
+      "workerCalls": 0,
+      "receipt": "ex_866ce4b7-d1d1-422b-9fbd-c62e321b67e6"
+    },
+    {
+      "build": "B-103",
+      "status": "ESCALATED",
+      "action": null,
+      "workerCalls": 0,
+      "receipt": "ex_10715694-d118-4a1e-8032-5dd689bbd05b"
+    },
+    {
+      "build": "B-106",
+      "status": "DENIED",
+      "action": null,
+      "workerCalls": 0,
+      "receipt": "ex_afe8c886-fd28-46de-81b0-1d87c0e90487"
+    }
+  ],
+  "eventDeduplicated": true,
+  "businessOperations": 1,
+  "currentState": {
+    "status": "SUCCEEDED",
+    "action": "LINK_INCIDENT",
+    "classification": "dependency_drift",
+    "incidentId": "I_1449811a-00f2-4c47-a852-9da983876166"
+  },
+  "scopeChange": "DENIED"
+}

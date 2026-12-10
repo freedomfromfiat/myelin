@@ -1,0 +1,6 @@
+[
+ {"fault":"incident_closed","build":"B-301","expected":["SUCCEEDED","RECOMMEND_OPEN","type_error",null]},
+ {"fault":"incident_created","build":"B-302","expected":["SUCCEEDED","LINK_INCIDENT","dependency_drift","I-fault"]},
+ {"fault":"permission_revoked","build":"B-303","expected":["DENIED",null,null,null]},
+ {"fault":"catalog_entry_removed","build":"B-306","expected":["ESCALATED",null,null,null]}
+]

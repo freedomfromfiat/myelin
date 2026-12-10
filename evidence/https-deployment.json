@@ -1,0 +1,203 @@
+{
+  "at": "2026-12-10T22:45:31.042Z",
+  "transport": "Streamable HTTP",
+  "url": "https://genres-communities-boulder-hill.trycloudflare.com/mcp",
+  "server": {
+    "name": "Myelin",
+    "version": "0.1.0"
+  },
+  "tools": [
+    "begin_trace",
+    "read_build",
+    "lookup_error_signature",
+    "find_existing_incident",
+    "complete_trace",
+    "get_execution_trace",
+    "preview_capability",
+    "run_capability",
+    "get_execution_receipt",
+    "open_myelin",
+    "inspect_workspace"
+  ],
+  "traceId": "tr_67ab58c5-fd66-4458-a7cc-51a40a76733d",
+  "signature": {
+    "known": true,
+    "classification": "type_error",
+    "fingerprint": "TS2322"
+  },
+  "incident": {
+    "exists": true,
+    "incidentId": "I-71"
+  },
+  "source": {
+    "traceId": "tr_67ab58c5-fd66-4458-a7cc-51a40a76733d",
+    "actor": "demo",
+    "objective": "triage",
+    "buildId": "B-101",
+    "created": "2026-12-10T22:45:30.155Z",
+    "closed": "2026-12-10T22:45:31.005Z",
+    "observations": [
+      {
+        "seq": 18,
+        "op": "read_build",
+        "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+        "schemaVersion": 1,
+        "args": {
+          "buildId": "B-101"
+        },
+        "result": {
+          "buildId": "B-101",
+          "repo": "atlas",
+          "fingerprint": "TS2322",
+          "log": "Worker returned a string where a number was expected.",
+          "version": 1,
+          "synthetic": true
+        },
+        "dependencies": [],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T22:45:30.398Z",
+        "durationMs": 0.4196670000019367
+      },
+      {
+        "seq": 19,
+        "op": "lookup_error_signature",
+        "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "known": true,
+          "classification": "type_error",
+          "fingerprint": "TS2322"
+        },
+        "dependencies": [
+          18
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T22:45:30.516Z",
+        "durationMs": 0.4032500000030268
+      },
+      {
+        "seq": 20,
+        "op": "find_existing_incident",
+        "contract": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "exists": true,
+          "incidentId": "I-71"
+        },
+        "dependencies": [
+          18
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T22:45:30.676Z",
+        "durationMs": 0.15683400000125403
+      }
+    ]
+  },
+  "receipt": {
+    "executionId": "ex_6a0be7b9-f5bc-4a68-b014-113288aaf650",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+    "actor": "demo",
+    "buildId": "B-105",
+    "repo": "atlas",
+    "eventId": null,
+    "at": "2026-12-10T22:45:31.300Z",
+    "result": {
+      "status": "SUCCEEDED",
+      "action": "LINK_INCIDENT",
+      "classification": "type_error",
+      "incidentId": "I-71"
+    },
+    "reason": null,
+    "steps": [
+      {
+        "node": "build",
+        "op": "read_build",
+        "ms": 0.16287499999452848
+      },
+      {
+        "node": "signature",
+        "op": "lookup_error_signature",
+        "ms": 0.12770799999998417
+      },
+      {
+        "node": "check_known",
+        "op": "branch",
+        "ms": 0.009458000000449829
+      },
+      {
+        "node": "incident",
+        "op": "find_existing_incident",
+        "ms": 0.07070899999962421
+      },
+      {
+        "node": "check_incident",
+        "op": "branch",
+        "ms": 0.0035829999978886917
+      },
+      {
+        "node": "link_incident",
+        "op": "finish",
+        "ms": 0.14720800000213785
+      }
+    ],
+    "toolCalls": 3,
+    "workerModelCalls": 0,
+    "buildVersion": 1,
+    "ms": 3.3265420000025188,
+    "exception": null
+  },
+  "entrypoint": {
+    "ui": {
+      "resourceUri": "ui://myelin/capability-review-v1"
+    },
+    "openai/ui": {
+      "entrypoints": [
+        {
+          "type": "thread"
+        }
+      ]
+    },
+    "securitySchemes": [
+      {
+        "type": "noauth"
+      }
+    ]
+  },
+  "panel": {
+    "uri": "ui://myelin/capability-review-v1",
+    "mimeType": "text/html;profile=mcp-app",
+    "bytes": 546453
+  },
+  "pages": {
+    "/": 200,
+    "/privacy": 200,
+    "/terms": 200,
+    "/health": 200
+  },
+  "protectedEndpoint": {
+    "status": 401,
+    "challenge": "Bearer error=\"invalid_token\", error_description=\"Missing Authorization header\", scope=\"myelin:operator\", resource_metadata=\"https://genres-communities-boulder-hill.trycloudflare.com/.well-known/oauth-protected-resource/operator/mcp\"",
+    "metadata": {
+      "resource": "https://genres-communities-boulder-hill.trycloudflare.com/operator/mcp",
+      "authorization_servers": [
+        "https://genres-communities-boulder-hill.trycloudflare.com/"
+      ],
+      "scopes_supported": [
+        "myelin:operator"
+      ],
+      "resource_name": "Myelin synthetic operator"
+    }
+  },
+  "client": "Official TypeScript MCP client",
+  "chatgptWeb": "unverified"
+}

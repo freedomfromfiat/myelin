@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-10T22:33:28.992Z",
+  "host": "Myelin local host using the official MCP Apps AppBridge in Chrome",
+  "source": "Actual previously captured Sol MCP trace and Astra artifact; validation and UI actions executed in a fresh synthetic database.",
+  "narration": "macOS Samantha synthesized voice",
+  "chatgptHost": "unverified",
+  "dotHandling": "unverified",
+  "capturedFrames": 49,
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 820,
+        "duration": "60.000000"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "60.000000"
+      }
+    ],
+    "format": {
+      "duration": "60.000000",
+      "size": "1813850"
+    }
+  },
+  "outcomes": [
+    {
+      "executionId": "ex_42bd0026-4576-4f9c-83dd-b85e50e68ba5",
+      "buildId": "B-104",
+      "status": "SUCCEEDED"
+    },
+    {
+      "executionId": "ex_861b088d-59e8-4ddb-838f-aa54143c71c9",
+      "buildId": "B-104",
+      "status": "DENIED"
+    },
+    {
+      "executionId": "ex_4c4b8d2f-99ef-47c1-9442-ca9202715811",
+      "buildId": "B-108",
+      "status": "ESCALATED"
+    }
+  ]
+}

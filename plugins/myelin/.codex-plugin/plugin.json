@@ -1,0 +1,32 @@
+{
+  "name": "myelin",
+  "version": "0.1.0",
+  "description": "Compile observed CI investigations into validated, scoped capabilities.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Myelin",
+    "shortDescription": "Reason once. Execute at scale.",
+    "longDescription": "Investigate a synthetic build, review the generated execution graph and run a validated capability on a new failure.",
+    "developerName": "Myelin",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "brandColor": "#318C82",
+    "defaultPrompt": [
+      "Investigate synthetic build B-101 and capture the triage trace.",
+      "Open Myelin's capability review and show the execution graph.",
+      "Run the active triage capability on B-104 and show the receipt."
+    ],
+    "websiteURL": "https://genres-communities-boulder-hill.trycloudflare.com/",
+    "privacyPolicyURL": "https://genres-communities-boulder-hill.trycloudflare.com/privacy",
+    "termsOfServiceURL": "https://genres-communities-boulder-hill.trycloudflare.com/terms",
+    "logo": "./assets/myelin.png",
+    "composerIcon": "./assets/myelin.png"
+  },
+  "author": {
+    "name": "Myelin"
+  }
+}

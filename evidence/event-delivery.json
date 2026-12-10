@@ -1,0 +1,136 @@
+{
+  "surface": "Private stdio MCP client and independent public HTTPS Standard Webhooks receiver",
+  "at": "2026-12-10T22:15:55.275Z",
+  "discovery": {
+    "events": [
+      {
+        "name": "exception.detected",
+        "description": "An approved CI capability encountered an unresolved exception in your authorized repository.",
+        "delivery": [
+          "webhook"
+        ],
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "enum": [
+                "atlas",
+                "beacon"
+              ]
+            }
+          },
+          "required": [
+            "repo"
+          ],
+          "additionalProperties": false
+        },
+        "payloadSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "enum": [
+                "atlas",
+                "beacon"
+              ]
+            },
+            "buildId": {
+              "type": "string"
+            },
+            "executionId": {
+              "type": "string"
+            },
+            "capabilityId": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo",
+            "buildId",
+            "executionId",
+            "capabilityId",
+            "version",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "subscription": {
+    "id": "sub_44d6127709a6a96cf26766f63be5c622e36d",
+    "refreshBefore": "2026-12-10T23:15:52.466Z"
+  },
+  "receipt": {
+    "executionId": "ex_ed538b58-d171-4f4f-a3bf-3efdff8c63d9",
+    "result": {
+      "status": "ESCALATED",
+      "action": null,
+      "classification": null,
+      "incidentId": null
+    },
+    "reason": "unknown_signature"
+  },
+  "receiver": [
+    {
+      "verified": true,
+      "kind": "verification",
+      "signingTimestamp": "1796940951",
+      "subscriptionId": "sub_44d6127709a6a96cf26766f63be5c622e36d",
+      "status": 200,
+      "at": "2026-12-10T22:15:52.427Z"
+    },
+    {
+      "verified": true,
+      "kind": "delivery",
+      "eventId": "evt_c42f8b8d8af1d59c64e748782b9d9443",
+      "signingTimestamp": "1796940952",
+      "subscriptionId": "sub_44d6127709a6a96cf26766f63be5c622e36d",
+      "status": 503,
+      "at": "2026-12-10T22:15:52.587Z",
+      "data": {
+        "repo": "atlas",
+        "buildId": "B-103",
+        "executionId": "ex_ed538b58-d171-4f4f-a3bf-3efdff8c63d9",
+        "capabilityId": "cap_triage",
+        "version": 1,
+        "reason": "unknown_signature"
+      }
+    },
+    {
+      "verified": true,
+      "kind": "delivery",
+      "eventId": "evt_c42f8b8d8af1d59c64e748782b9d9443",
+      "signingTimestamp": "1796940954",
+      "subscriptionId": "sub_44d6127709a6a96cf26766f63be5c622e36d",
+      "status": 200,
+      "at": "2026-12-10T22:15:54.835Z",
+      "data": {
+        "repo": "atlas",
+        "buildId": "B-103",
+        "executionId": "ex_ed538b58-d171-4f4f-a3bf-3efdff8c63d9",
+        "capabilityId": "cap_triage",
+        "version": 1,
+        "reason": "unknown_signature"
+      }
+    }
+  ],
+  "final": {
+    "state": "delivered",
+    "attempts": 2,
+    "status": 200
+  },
+  "unsubscribed": true,
+  "dotInvestigation": "unverified"
+}

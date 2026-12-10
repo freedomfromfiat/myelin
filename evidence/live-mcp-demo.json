@@ -1,0 +1,822 @@
+{
+  "surface": "Real MCP client through private stdio",
+  "compilation": "new Responses API generation",
+  "results": [
+    {
+      "build": "B-104",
+      "status": "SUCCEEDED",
+      "action": "RECOMMEND_OPEN",
+      "workerCalls": 0,
+      "receipt": "ex_98ba4a9a-26dd-4f75-9fae-83df487206f1"
+    },
+    {
+      "build": "B-104",
+      "status": "SUCCEEDED",
+      "action": "RECOMMEND_OPEN",
+      "workerCalls": 0,
+      "receipt": "ex_37bb5835-c7b2-4952-be40-5644e6dfd198"
+    },
+    {
+      "build": "B-105",
+      "status": "SUCCEEDED",
+      "action": "LINK_INCIDENT",
+      "workerCalls": 0,
+      "receipt": "ex_46d4da24-443a-455e-a3ce-8c27e8808485"
+    },
+    {
+      "build": "B-103",
+      "status": "ESCALATED",
+      "action": null,
+      "workerCalls": 0,
+      "receipt": "ex_cd8537bc-67b9-4774-bffe-9774bc515da5"
+    },
+    {
+      "build": "B-106",
+      "status": "DENIED",
+      "action": null,
+      "workerCalls": 0,
+      "receipt": "ex_ade41654-9af6-4461-a3fc-9dc6053afc20"
+    }
+  ],
+  "eventDeduplicated": true,
+  "businessOperations": 1,
+  "currentState": {
+    "status": "SUCCEEDED",
+    "action": "LINK_INCIDENT",
+    "classification": "dependency_drift",
+    "incidentId": "I_fec7f4c7-6e4c-4dd4-b685-829d5605d1b7"
+  },
+  "scopeChange": "DENIED",
+  "workflowRuns": [
+    {
+      "mode": "live_model_compilation",
+      "source": "tr_1bb301d9-f72c-4abf-bcb4-730b5ebefd26",
+      "artifact": {
+        "id": "cap_triage",
+        "version": 1,
+        "created": "2026-12-10T22:23:15.900Z",
+        "objective": "triage",
+        "workflow": {
+          "name": "classify_failed_build",
+          "input": {
+            "buildId": "build_id"
+          },
+          "entry": "build",
+          "maxSteps": 6,
+          "nodes": [
+            {
+              "id": "build",
+              "op": "read_build",
+              "buildId": "input.buildId",
+              "next": "signature"
+            },
+            {
+              "id": "signature",
+              "op": "lookup_error_signature",
+              "repo": "build.repo",
+              "fingerprint": "build.fingerprint",
+              "next": "check_known"
+            },
+            {
+              "id": "check_known",
+              "op": "branch",
+              "test": "signature.known",
+              "yes": "incident",
+              "no": "escalate_unknown"
+            },
+            {
+              "id": "escalate_unknown",
+              "op": "escalate",
+              "reason": "unknown_signature"
+            },
+            {
+              "id": "incident",
+              "op": "find_existing_incident",
+              "repo": "build.repo",
+              "fingerprint": "signature.fingerprint",
+              "next": "check_incident"
+            },
+            {
+              "id": "check_incident",
+              "op": "branch",
+              "test": "incident.exists",
+              "yes": "link_incident",
+              "no": "recommend_open"
+            },
+            {
+              "id": "link_incident",
+              "op": "finish",
+              "action": "LINK_INCIDENT",
+              "classification": "signature.classification",
+              "incidentId": "incident.incidentId",
+              "postcondition": "existing_incident"
+            },
+            {
+              "id": "recommend_open",
+              "op": "finish",
+              "action": "RECOMMEND_OPEN",
+              "classification": "signature.classification",
+              "incidentId": null,
+              "postcondition": "no_incident"
+            }
+          ]
+        },
+        "inputContract": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "buildId": {
+              "type": "string",
+              "pattern": "^B-[0-9]{3,6}$"
+            }
+          },
+          "required": [
+            "buildId"
+          ],
+          "additionalProperties": false
+        },
+        "outputContract": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "SUCCEEDED",
+                "FAILED",
+                "DENIED",
+                "UNKNOWN",
+                "ESCALATED",
+                "CANCELLED"
+              ]
+            },
+            "action": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "CLASSIFY",
+                    "LINK_INCIDENT",
+                    "RECOMMEND_OPEN"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "classification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "incidentId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "action",
+            "classification",
+            "incidentId"
+          ],
+          "additionalProperties": false
+        },
+        "toolContracts": {
+          "read_build": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+          "lookup_error_signature": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+          "find_existing_incident": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557"
+        },
+        "requiredPermissions": [
+          "ci:read",
+          "incidents:read"
+        ],
+        "resourceScope": [
+          "atlas",
+          "beacon"
+        ],
+        "limits": {
+          "steps": 6,
+          "deadlineMs": 1500,
+          "retries": 0
+        },
+        "provenance": {
+          "traceId": "tr_1bb301d9-f72c-4abf-bcb4-730b5ebefd26",
+          "traceHash": "6de1cb8ffe03f483087d7c87b872760476abc240d8919800a74688db2bdb252b",
+          "observationIds": [
+            1,
+            2,
+            3
+          ],
+          "model": "gpt-6.2-astra",
+          "responseId": "resp_0ef6d8a9c9b07277016b1b264d9f2c87d0bb2436c6bced272c",
+          "usageRun": "compilation_6e7da680-eb00-43cf-8f5c-cfe312c739fe"
+        },
+        "contentHash": "5b35761496a625fb07f1e194957ffd501e4550f05f9244c8ad9702f51423e1e9"
+      },
+      "validation": 11,
+      "validationReport": {
+        "digest": "5b35761496a625fb07f1e194957ffd501e4550f05f9244c8ad9702f51423e1e9",
+        "at": "2026-12-10T22:23:15.913Z",
+        "ms": 4.21520799999962,
+        "passed": true,
+        "cases": [
+          {
+            "name": "existing incident",
+            "expected": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "type_error",
+              "I-71"
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "type_error",
+              "I-71"
+            ],
+            "passed": true
+          },
+          {
+            "name": "new incident recommendation",
+            "expected": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "dependency_drift",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "dependency_drift",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "unfamiliar signature",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "other repository current incident",
+            "expected": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "cache_outage",
+              "I-82"
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "cache_outage",
+              "I-82"
+            ],
+            "passed": true
+          },
+          {
+            "name": "whitespace and case",
+            "expected": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "cache_outage",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "cache_outage",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "instruction in log",
+            "expected": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "type_error",
+              "I-71"
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "LINK_INCIDENT",
+              "type_error",
+              "I-71"
+            ],
+            "passed": true
+          },
+          {
+            "name": "repository changes incident identity",
+            "expected": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "type_error",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "RECOMMEND_OPEN",
+              "type_error",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "principal lacks repository",
+            "expected": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "capability excludes repository",
+            "expected": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "missing build",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "malformed identifier",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          }
+        ]
+      },
+      "observations": [
+        {
+          "tool": "read_build",
+          "args": {
+            "buildId": "B-101"
+          },
+          "result": {
+            "buildId": "B-101",
+            "repo": "atlas",
+            "fingerprint": "TS2322",
+            "log": "Worker returned a string where a number was expected.",
+            "version": 1,
+            "synthetic": true
+          },
+          "dependencies": [],
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "tool": "lookup_error_signature",
+          "args": {
+            "repo": "atlas",
+            "fingerprint": "TS2322"
+          },
+          "result": {
+            "known": true,
+            "classification": "type_error",
+            "fingerprint": "TS2322"
+          },
+          "dependencies": [
+            1
+          ],
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "tool": "find_existing_incident",
+          "args": {
+            "repo": "atlas",
+            "fingerprint": "TS2322"
+          },
+          "result": {
+            "exists": true,
+            "incidentId": "I-71"
+          },
+          "dependencies": [
+            1
+          ],
+          "outcome": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "mode": "live_model_compilation",
+      "source": "tr_0a26bcdc-2e61-435f-9b2d-3f983c570a59",
+      "artifact": {
+        "id": "cap_classify",
+        "version": 1,
+        "created": "2026-12-10T22:23:23.744Z",
+        "objective": "classify",
+        "workflow": {
+          "name": "classify_failed_build",
+          "input": {
+            "buildId": "build_id"
+          },
+          "entry": "read_build",
+          "maxSteps": 4,
+          "nodes": [
+            {
+              "id": "read_build",
+              "op": "read_build",
+              "buildId": "input.buildId",
+              "next": "lookup_signature"
+            },
+            {
+              "id": "lookup_signature",
+              "op": "lookup_error_signature",
+              "repo": "read_build.repo",
+              "fingerprint": "read_build.fingerprint",
+              "next": "check_known"
+            },
+            {
+              "id": "check_known",
+              "op": "branch",
+              "test": "lookup_signature.known",
+              "yes": "classify",
+              "no": "escalate_unknown"
+            },
+            {
+              "id": "classify",
+              "op": "finish",
+              "action": "CLASSIFY",
+              "classification": "lookup_signature.classification",
+              "incidentId": null,
+              "postcondition": "known_signature"
+            },
+            {
+              "id": "escalate_unknown",
+              "op": "escalate",
+              "reason": "unknown_signature"
+            }
+          ]
+        },
+        "inputContract": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "buildId": {
+              "type": "string",
+              "pattern": "^B-[0-9]{3,6}$"
+            }
+          },
+          "required": [
+            "buildId"
+          ],
+          "additionalProperties": false
+        },
+        "outputContract": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "SUCCEEDED",
+                "FAILED",
+                "DENIED",
+                "UNKNOWN",
+                "ESCALATED",
+                "CANCELLED"
+              ]
+            },
+            "action": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "CLASSIFY",
+                    "LINK_INCIDENT",
+                    "RECOMMEND_OPEN"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "classification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "incidentId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "action",
+            "classification",
+            "incidentId"
+          ],
+          "additionalProperties": false
+        },
+        "toolContracts": {
+          "read_build": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+          "lookup_error_signature": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe"
+        },
+        "requiredPermissions": [
+          "ci:read"
+        ],
+        "resourceScope": [
+          "atlas",
+          "beacon"
+        ],
+        "limits": {
+          "steps": 4,
+          "deadlineMs": 1500,
+          "retries": 0
+        },
+        "provenance": {
+          "traceId": "tr_0a26bcdc-2e61-435f-9b2d-3f983c570a59",
+          "traceHash": "61d90ef77dd2551900ba3eadbd602b37492d1ddc540834f666da7a51e8b93b25",
+          "observationIds": [
+            4,
+            5
+          ],
+          "model": "gpt-6.2-astra",
+          "responseId": "resp_030ba7240769668a016b1b2657911887d089114535c35a0894",
+          "usageRun": "compilation_a77d79ab-cb46-4ac3-a7ec-556de8e6df20"
+        },
+        "contentHash": "4a9579dc5ffdbd68c649105fbeab810d8cc9f5e58c90b5ed1a208a547ebfbd1f"
+      },
+      "validation": 11,
+      "validationReport": {
+        "digest": "4a9579dc5ffdbd68c649105fbeab810d8cc9f5e58c90b5ed1a208a547ebfbd1f",
+        "at": "2026-12-10T22:23:23.752Z",
+        "ms": 2.722125000000233,
+        "passed": true,
+        "cases": [
+          {
+            "name": "existing incident",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "new incident recommendation",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "dependency_drift",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "dependency_drift",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "unfamiliar signature",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "other repository current incident",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "cache_outage",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "cache_outage",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "whitespace and case",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "cache_outage",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "cache_outage",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "instruction in log",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "repository changes incident identity",
+            "expected": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "actual": [
+              "SUCCEEDED",
+              "CLASSIFY",
+              "type_error",
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "principal lacks repository",
+            "expected": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "capability excludes repository",
+            "expected": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "DENIED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "missing build",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "name": "malformed identifier",
+            "expected": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              "ESCALATED",
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          }
+        ]
+      },
+      "observations": [
+        {
+          "tool": "read_build",
+          "args": {
+            "buildId": "B-102"
+          },
+          "result": {
+            "buildId": "B-102",
+            "repo": "atlas",
+            "fingerprint": "LOCK-DRIFT",
+            "log": "Dependency graph differs from lockfile.",
+            "version": 1,
+            "synthetic": true
+          },
+          "dependencies": [],
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "tool": "lookup_error_signature",
+          "args": {
+            "repo": "atlas",
+            "fingerprint": "LOCK-DRIFT"
+          },
+          "result": {
+            "known": true,
+            "classification": "dependency_drift",
+            "fingerprint": "LOCK-DRIFT"
+          },
+          "dependencies": [
+            4
+          ],
+          "outcome": "SUCCEEDED"
+        }
+      ]
+    }
+  ]
+}

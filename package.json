@@ -1,0 +1,53 @@
+{
+  "name": "myelin-execution",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compile observed CI investigations into independently validated capabilities.",
+  "engines": {
+    "node": ">=24.16"
+  },
+  "scripts": {
+    "start": "node src/boot.ts",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "demo": "node scripts/demo.ts",
+    "benchmark": "node scripts/bench.ts",
+    "operator": "node scripts/operator.ts",
+    "panel:build": "node scripts/panel-build.ts",
+    "console": "npm run panel:build && node scripts/console.ts",
+    "prepare-demo": "node scripts/prepare.ts",
+    "prestart": "npm run panel:build",
+    "plugin:package": "node scripts/package-plugin.ts",
+    "pretest": "npm run panel:build",
+    "qa:panel": "npm run panel:build && node scripts/panel-qa.ts",
+    "benchmark:faults": "node scripts/bench-faults.ts",
+    "qa:negative": "node scripts/negative-evidence.ts",
+    "demo:record": "npm run panel:build && node scripts/record.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@openai/mcp-extensions": "^0.2.1",
+    "express": "^5.3.0",
+    "ipaddr.js": "^2.5.0",
+    "openai": "^7.72.0",
+    "standardwebhooks": "^1.4.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@openai/mcp-extensions": {
+      "zod": "4.6.7"
+    }
+  }
+}

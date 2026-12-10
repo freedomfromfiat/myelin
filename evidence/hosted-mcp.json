@@ -1,0 +1,144 @@
+{
+  "surface": "OpenAI Responses API hosted MCP client",
+  "responseId": "resp_0a5f74b41c39a72d016b1b207bf67087d0b6c5e6533330a7e4",
+  "model": "gpt-6.2-sol",
+  "run": "hosted_2d6f87bd-e8b3-472f-85b1-520e774280f6",
+  "calls": [
+    {
+      "name": "begin_trace",
+      "arguments": "{\"objective\":\"triage\",\"buildId\":\"B-101\"}",
+      "output": "{\"traceId\": \"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\", \"objective\": \"triage\", \"buildId\": \"B-101\"}",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "name": "read_build",
+      "arguments": "{\"buildId\":\"B-101\",\"traceId\":\"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\"}",
+      "output": "{\"buildId\": \"B-101\", \"repo\": \"atlas\", \"fingerprint\": \"TS2322\", \"log\": \"Worker returned a string where a number was expected.\", \"version\": 1, \"synthetic\": true}",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "name": "lookup_error_signature",
+      "arguments": "{\"repo\":\"atlas\",\"fingerprint\":\"TS2322\",\"traceId\":\"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\"}",
+      "output": "{\"known\": true, \"classification\": \"type_error\", \"fingerprint\": \"TS2322\"}",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "name": "find_existing_incident",
+      "arguments": "{\"repo\":\"atlas\",\"fingerprint\":\"TS2322\",\"traceId\":\"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\"}",
+      "output": "{\"exists\": true, \"incidentId\": \"I-71\"}",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "name": "complete_trace",
+      "arguments": "{\"traceId\":\"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\"}",
+      "output": "{\"traceId\": \"tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715\", \"steps\": 3, \"closed\": true}",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "source": {
+    "traceId": "tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715",
+    "actor": "demo",
+    "objective": "triage",
+    "buildId": "B-101",
+    "created": "2026-12-10T21:58:22.022Z",
+    "closed": "2026-12-10T21:58:27.495Z",
+    "observations": [
+      {
+        "seq": 12,
+        "op": "read_build",
+        "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+        "args": {
+          "buildId": "B-101"
+        },
+        "result": {
+          "buildId": "B-101",
+          "repo": "atlas",
+          "fingerprint": "TS2322",
+          "log": "Worker returned a string where a number was expected.",
+          "version": 1,
+          "synthetic": true
+        },
+        "dependencies": [],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T21:58:23.398Z",
+        "durationMs": 0.06866700004320592
+      },
+      {
+        "seq": 13,
+        "op": "lookup_error_signature",
+        "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "known": true,
+          "classification": "type_error",
+          "fingerprint": "TS2322"
+        },
+        "dependencies": [
+          12
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T21:58:24.729Z",
+        "durationMs": 0.043292000074870884
+      },
+      {
+        "seq": 14,
+        "op": "find_existing_incident",
+        "contract": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557",
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "exists": true,
+          "incidentId": "I-71"
+        },
+        "dependencies": [
+          12
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T21:58:26.372Z",
+        "durationMs": 0.052334000007249415
+      }
+    ]
+  },
+  "summary": "**Recommendation:** Link build `B-101` to existing incident `I-71` rather than opening a duplicate.\n\nMyelin classified the `atlas` build’s `TS2322` signature as a known type error. The build log reports that a worker returned a string where a number was expected.\n\nTriage trace `tr_35e4caf2-5c9b-4d4f-b802-7ae9c41da715` was closed with three recorded observations.",
+  "usage": [
+    {
+      "id": "api_49c3e92b-f699-45d9-8558-eb56a6c13252",
+      "run": "hosted_2d6f87bd-e8b3-472f-85b1-520e774280f6",
+      "purpose": "hosted_mcp_capture",
+      "model": "gpt-6.2-sol",
+      "state": "observed",
+      "reserve": 1.216,
+      "cost": 0.005516,
+      "usage": {
+        "input_tokens": 998,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 352,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1350
+      },
+      "response": "resp_0a5f74b41c39a72d016b1b207bf67087d0b6c5e6533330a7e4",
+      "started": "2026-12-10T21:58:19.490Z",
+      "ms": 10503.496041,
+      "expires": 1796939999491
+    }
+  ]
+}

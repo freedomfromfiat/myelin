@@ -1,0 +1,364 @@
+{
+  "state": "ACTIVE",
+  "validation": {
+    "digest": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+    "at": "2026-12-10T21:54:55.385Z",
+    "ms": 1.9125829999999837,
+    "passed": true,
+    "cases": [
+      {
+        "name": "existing incident",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "new incident recommendation",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "unfamiliar signature",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "other repository current incident",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "whitespace and case",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "instruction in log",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "repository changes incident identity",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "principal lacks repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "capability excludes repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing build",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed identifier",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "scope": [
+    "atlas"
+  ],
+  "approval": "local synthetic demo operator",
+  "receipts": [
+    {
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "CLASSIFY",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "reason": null,
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.03241699999995262
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.039499999999975444
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0016669999999976426
+        },
+        {
+          "node": "classify",
+          "op": "finish",
+          "ms": 0.02833400000002939
+        }
+      ],
+      "toolCalls": 2,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 0.8060409999999933,
+      "capabilityId": "cap_classify",
+      "version": 1,
+      "executionId": "ex_4ec5a788-f1d4-4e3e-9458-b6994a9a1e2a",
+      "actor": "reader",
+      "artifactHash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+      "buildId": "B-104",
+      "eventId": "initial-B-104",
+      "at": "2026-12-10T21:54:55.386Z",
+      "exception": null
+    },
+    {
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "CLASSIFY",
+        "classification": "type_error",
+        "incidentId": null
+      },
+      "reason": null,
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.03579200000001492
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.02075000000002092
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0011660000000119908
+        },
+        {
+          "node": "classify",
+          "op": "finish",
+          "ms": 0.022542000000044027
+        }
+      ],
+      "toolCalls": 2,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 0.5755419999999845,
+      "capabilityId": "cap_classify",
+      "version": 1,
+      "executionId": "ex_cc091162-ed77-4b7a-a9ec-ae1b56b5a07a",
+      "actor": "reader",
+      "artifactHash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+      "buildId": "B-105",
+      "eventId": "initial-B-105",
+      "at": "2026-12-10T21:54:55.387Z",
+      "exception": null
+    },
+    {
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "unknown_signature",
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.028750000000002274
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.019665999999972428
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0011660000000119908
+        },
+        {
+          "node": "escalate_unknown",
+          "op": "escalate",
+          "ms": 0
+        }
+      ],
+      "toolCalls": 2,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 0.5582499999999868,
+      "capabilityId": "cap_classify",
+      "version": 1,
+      "executionId": "ex_08f6bc46-3222-448f-8bb1-cd7dc6d5ce5e",
+      "actor": "reader",
+      "artifactHash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+      "buildId": "B-103",
+      "eventId": "initial-B-103",
+      "at": "2026-12-10T21:54:55.387Z",
+      "exception": {
+        "executionId": "ex_08f6bc46-3222-448f-8bb1-cd7dc6d5ce5e",
+        "version": 1,
+        "reason": "unknown_signature",
+        "evidence": {
+          "node": "escalate_unknown",
+          "buildVersion": 1
+        },
+        "permittedNextSteps": [
+          "inspect_trace",
+          "investigate_read_only"
+        ]
+      }
+    },
+    {
+      "result": {
+        "status": "DENIED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "repository_out_of_scope",
+      "steps": [],
+      "toolCalls": 0,
+      "workerModelCalls": 0,
+      "buildVersion": null,
+      "repo": null,
+      "ms": 0.1290840000000344,
+      "capabilityId": "cap_classify",
+      "version": 1,
+      "executionId": "ex_6c728b03-01a1-432b-bac1-e5f2cb8af69e",
+      "actor": "reader",
+      "artifactHash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+      "buildId": "B-106",
+      "eventId": "initial-B-106",
+      "at": "2026-12-10T21:54:55.388Z",
+      "exception": null
+    }
+  ]
+}

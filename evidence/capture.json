@@ -1,0 +1,192 @@
+[
+  {
+    "run": "capture_dfb20ee1-8924-4209-bfaf-25fe3312139b",
+    "objective": "triage",
+    "traceId": "tr_25d898d9-5efe-4db6-a53b-9d218b502823",
+    "ms": 4905.944708999999,
+    "usage": [
+      {
+        "id": "api_cda25699-6b74-4795-b307-3dde6e71f0a4",
+        "run": "capture_dfb20ee1-8924-4209-bfaf-25fe3312139b",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.0358,
+        "cost": 0.001134,
+        "usage": {
+          "input_tokens": 462,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 483
+        },
+        "response": "resp_0d546e38234aaeb9016b1b1e82a40887d19bf190031ff5da56",
+        "started": "2026-12-10T21:49:54.061Z",
+        "ms": 1967.355958,
+        "expires": 1796939494062
+      },
+      {
+        "id": "api_f116c8a3-2048-4a5e-9084-d893003b6bb1",
+        "run": "capture_dfb20ee1-8924-4209-bfaf-25fe3312139b",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.038185,
+        "cost": 0.001718,
+        "usage": {
+          "input_tokens": 534,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 65,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 599
+        },
+        "response": "resp_0d546e38234aaeb9016b1b1e841c9487d1b308d4923d8843b2",
+        "started": "2026-12-10T21:49:56.034Z",
+        "ms": 1564.0217080000002,
+        "expires": 1796939496034
+      },
+      {
+        "id": "api_0f227b20-218a-4dee-bf3d-09bc1853cb82",
+        "run": "capture_dfb20ee1-8924-4209-bfaf-25fe3312139b",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.042255,
+        "cost": 0.001742,
+        "usage": {
+          "input_tokens": 651,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 44,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 695
+        },
+        "response": "resp_0d546e38234aaeb9016b1b1e85ace487d1bc1767cdafe2648c",
+        "started": "2026-12-10T21:49:57.602Z",
+        "ms": 1335.6689590000005,
+        "expires": 1796939497602
+      }
+    ]
+  },
+  {
+    "run": "capture_16d504ec-1b84-465a-bee3-940e71c3543d",
+    "objective": "classify",
+    "traceId": "tr_312cc103-2bbe-4927-a632-d41516757961",
+    "ms": 4323.576875000001,
+    "usage": [
+      {
+        "id": "api_4a668fc8-d332-41da-a72f-e384d079ce15",
+        "run": "capture_16d504ec-1b84-465a-bee3-940e71c3543d",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.03577,
+        "cost": 0.001132,
+        "usage": {
+          "input_tokens": 461,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 482
+        },
+        "response": "resp_0caaebc61f447bdd016b1b1e87066887d097c72688422eda0e",
+        "started": "2026-12-10T21:49:58.956Z",
+        "ms": 1010.3223339999995,
+        "expires": 1796939498956
+      },
+      {
+        "id": "api_876581b6-b5d8-40ab-8ec3-da507f5c6cdd",
+        "run": "capture_16d504ec-1b84-465a-bee3-940e71c3543d",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.038105,
+        "cost": 0.001332,
+        "usage": {
+          "input_tokens": 531,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 558
+        },
+        "response": "resp_0caaebc61f447bdd016b1b1e88711487d0a275e6e2d9447257",
+        "started": "2026-12-10T21:49:59.969Z",
+        "ms": 1851.0060829999993,
+        "expires": 1796939499969
+      },
+      {
+        "id": "api_73efd0ce-9e1e-42d9-a5e6-e44615240fce",
+        "run": "capture_16d504ec-1b84-465a-bee3-940e71c3543d",
+        "purpose": "capture",
+        "model": "gpt-6.2-sol",
+        "state": "observed",
+        "reserve": 0.040285,
+        "cost": 0.001468,
+        "usage": {
+          "input_tokens": 589,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 618
+        },
+        "response": "resp_0caaebc61f447bdd016b1b1e89e8e887d0aca45beaa18f4fb6",
+        "started": "2026-12-10T21:50:01.822Z",
+        "ms": 1445.2627919999995,
+        "expires": 1796939501822
+      }
+    ]
+  }
+]

@@ -1,0 +1,226 @@
+{
+  "lifecycle": "DRAFT",
+  "artifact": {
+    "id": "cap_classify",
+    "version": 1,
+    "created": "2026-12-10T21:52:51.953Z",
+    "objective": "classify",
+    "workflow": {
+      "name": "classify_failed_build",
+      "input": {
+        "buildId": "build_id"
+      },
+      "entry": "build",
+      "maxSteps": 4,
+      "nodes": [
+        {
+          "id": "build",
+          "op": "read_build",
+          "buildId": "input.buildId",
+          "next": "signature"
+        },
+        {
+          "id": "signature",
+          "op": "lookup_error_signature",
+          "repo": "build.repo",
+          "fingerprint": "build.fingerprint",
+          "next": "check_known"
+        },
+        {
+          "id": "check_known",
+          "op": "branch",
+          "test": "signature.known",
+          "yes": "classify",
+          "no": "escalate_unknown"
+        },
+        {
+          "id": "classify",
+          "op": "finish",
+          "action": "CLASSIFY",
+          "classification": "signature.classification",
+          "incidentId": null,
+          "postcondition": "known_signature"
+        },
+        {
+          "id": "escalate_unknown",
+          "op": "escalate",
+          "reason": "unknown_signature"
+        }
+      ]
+    },
+    "inputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "buildId": {
+          "type": "string",
+          "pattern": "^B-[0-9]{3,6}$"
+        }
+      },
+      "required": [
+        "buildId"
+      ],
+      "additionalProperties": false
+    },
+    "outputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "DENIED",
+            "UNKNOWN",
+            "ESCALATED",
+            "CANCELLED"
+          ]
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "CLASSIFY",
+                "LINK_INCIDENT",
+                "RECOMMEND_OPEN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "incidentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "classification",
+        "incidentId"
+      ],
+      "additionalProperties": false
+    },
+    "toolContracts": {
+      "read_build": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+      "lookup_error_signature": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe"
+    },
+    "requiredPermissions": [
+      "ci:read"
+    ],
+    "resourceScope": [
+      "atlas",
+      "beacon"
+    ],
+    "limits": {
+      "steps": 4,
+      "deadlineMs": 1500,
+      "retries": 0
+    },
+    "provenance": {
+      "traceId": "tr_312cc103-2bbe-4927-a632-d41516757961",
+      "traceHash": "afba4dc51b597a705509eda26fcfe1ba490ede0262a4b4ba1d7539079d4bd52a",
+      "observationIds": [
+        7,
+        8
+      ],
+      "model": "gpt-6.2-astra",
+      "responseId": "resp_0061a6fb8aa5463b016b1b1f2f668087d085a2639a70e324e5",
+      "usageRun": "compilation_e6138e92-227c-4122-b63b-5d7dbe97e74e"
+    },
+    "contentHash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3"
+  },
+  "source": {
+    "traceId": "tr_312cc103-2bbe-4927-a632-d41516757961",
+    "actor": "operator",
+    "objective": "classify",
+    "buildId": "B-102",
+    "created": "2026-12-10T21:49:58.946Z",
+    "closed": "2026-12-10T21:50:03.268Z",
+    "observations": [
+      {
+        "seq": 7,
+        "op": "read_build",
+        "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+        "args": {
+          "buildId": "B-102"
+        },
+        "result": {
+          "buildId": "B-102",
+          "repo": "atlas",
+          "fingerprint": "LOCK-DRIFT",
+          "log": "Dependency graph differs from lockfile.",
+          "version": 1,
+          "synthetic": true
+        },
+        "dependencies": [],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T21:49:59.967Z",
+        "durationMs": 0.06016699999963748
+      },
+      {
+        "seq": 8,
+        "op": "lookup_error_signature",
+        "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "LOCK-DRIFT"
+        },
+        "result": {
+          "known": true,
+          "classification": "dependency_drift",
+          "fingerprint": "LOCK-DRIFT"
+        },
+        "dependencies": [
+          7
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-10T21:50:01.821Z",
+        "durationMs": 0.056125000000065484
+      }
+    ]
+  },
+  "compilationUsage": [
+    {
+      "id": "api_4c6b4a91-ede6-4427-9374-262237b4544f",
+      "run": "compilation_e6138e92-227c-4122-b63b-5d7dbe97e74e",
+      "purpose": "compile",
+      "model": "gpt-6.2-astra",
+      "state": "observed",
+      "reserve": 0.28014,
+      "cost": 0.019456,
+      "usage": {
+        "input_tokens": 1112,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 264,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1376
+      },
+      "response": "resp_0061a6fb8aa5463b016b1b1f2f668087d085a2639a70e324e5",
+      "started": "2026-12-10T21:52:47.276Z",
+      "ms": 4676.518583000001,
+      "expires": 1796939667276
+    }
+  ]
+}

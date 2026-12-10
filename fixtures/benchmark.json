@@ -1,0 +1,22 @@
+[
+  ["B-301","SUCCEEDED","LINK_INCIDENT","type_error","I-71"],
+  ["B-302","SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],
+  ["B-303","SUCCEEDED","RECOMMEND_OPEN","cache_outage",null],
+  ["B-304","ESCALATED",null,null,null],
+  ["B-305","DENIED",null,null,null],
+  ["B-306","SUCCEEDED","LINK_INCIDENT","type_error","I-71"],
+  ["B-307","SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],
+  ["B-308","SUCCEEDED","LINK_INCIDENT","type_error","I-71"],
+  ["B-309","SUCCEEDED","RECOMMEND_OPEN","cache_outage",null],
+  ["B-310","ESCALATED",null,null,null],
+  ["B-311","SUCCEEDED","LINK_INCIDENT","type_error","I-71"],
+  ["B-312","SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],
+  ["B-313","SUCCEEDED","RECOMMEND_OPEN","cache_outage",null],
+  ["B-314","DENIED",null,null,null],
+  ["B-315","SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],
+  ["B-316","SUCCEEDED","LINK_INCIDENT","type_error","I-71"],
+  ["B-317","SUCCEEDED","RECOMMEND_OPEN","cache_outage",null],
+  ["B-318","ESCALATED",null,null,null],
+  ["B-319","SUCCEEDED","RECOMMEND_OPEN","dependency_drift",null],
+  ["B-320","SUCCEEDED","LINK_INCIDENT","type_error","I-71"]
+]

@@ -1,0 +1,169 @@
+{
+  "handling": {
+    "surface": "Independent HTTPS receiver invoking the bounded Astra review tool",
+    "eventId": "evt_c42f8b8d8af1d59c64e748782b9d9443",
+    "executionId": "ex_dd91407b-a95d-46bb-b964-539d487ada67",
+    "report": {
+      "executionId": "ex_dd91407b-a95d-46bb-b964-539d487ada67",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "status": "ESCALATED",
+      "advice": {
+        "finding": "For atlas build B-103, the evidence reports no catalog match for fingerprint SIGMA-09 and no incident ID. The log describes a new runner termination pattern, but its cause remains unresolved.",
+        "evidenceFields": [
+          "fingerprint",
+          "catalogMatch",
+          "incidentId",
+          "log"
+        ],
+        "nextStep": "inspect_runner_diagnostics"
+      },
+      "evidence": {
+        "buildId": "B-103",
+        "repo": "atlas",
+        "fingerprint": "SIGMA-09",
+        "catalogMatch": false,
+        "incidentId": null,
+        "resourceVersion": 1
+      },
+      "responseId": "resp_02e56463fdbde751016b1b2af7603087d0b64a96587a84d5fa",
+      "model": "gpt-6.2-astra",
+      "estimatedUsd": 0.005224,
+      "at": "2026-12-10T22:43:07.649Z"
+    }
+  },
+  "surface": "Private stdio MCP client and independent public HTTPS Standard Webhooks receiver",
+  "at": "2026-12-10T22:43:07.651Z",
+  "discovery": {
+    "events": [
+      {
+        "name": "exception.detected",
+        "description": "An approved CI capability encountered an unresolved exception in your authorized repository.",
+        "delivery": [
+          "webhook"
+        ],
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "enum": [
+                "atlas",
+                "beacon"
+              ]
+            }
+          },
+          "required": [
+            "repo"
+          ],
+          "additionalProperties": false
+        },
+        "payloadSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "enum": [
+                "atlas",
+                "beacon"
+              ]
+            },
+            "buildId": {
+              "type": "string"
+            },
+            "executionId": {
+              "type": "string"
+            },
+            "capabilityId": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo",
+            "buildId",
+            "executionId",
+            "capabilityId",
+            "version",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "subscription": {
+    "id": "sub_d10ee435422fcbfdfd0edca57a966616d405",
+    "refreshBefore": "2026-12-10T23:43:00.017Z"
+  },
+  "receipt": {
+    "executionId": "ex_dd91407b-a95d-46bb-b964-539d487ada67",
+    "result": {
+      "status": "ESCALATED",
+      "action": null,
+      "classification": null,
+      "incidentId": null
+    },
+    "reason": "unknown_signature"
+  },
+  "receiver": [
+    {
+      "verified": true,
+      "kind": "verification",
+      "signingTimestamp": "1796942579",
+      "subscriptionId": "sub_d10ee435422fcbfdfd0edca57a966616d405",
+      "status": 200,
+      "at": "2026-12-10T22:42:59.927Z"
+    },
+    {
+      "verified": true,
+      "kind": "delivery",
+      "eventId": "evt_c42f8b8d8af1d59c64e748782b9d9443",
+      "signingTimestamp": "1796942580",
+      "subscriptionId": "sub_d10ee435422fcbfdfd0edca57a966616d405",
+      "status": 503,
+      "at": "2026-12-10T22:43:00.445Z",
+      "data": {
+        "repo": "atlas",
+        "buildId": "B-103",
+        "executionId": "ex_dd91407b-a95d-46bb-b964-539d487ada67",
+        "capabilityId": "cap_triage",
+        "version": 1,
+        "reason": "unknown_signature"
+      }
+    },
+    {
+      "verified": true,
+      "kind": "delivery",
+      "eventId": "evt_c42f8b8d8af1d59c64e748782b9d9443",
+      "signingTimestamp": "1796942582",
+      "subscriptionId": "sub_d10ee435422fcbfdfd0edca57a966616d405",
+      "status": 200,
+      "at": "2026-12-10T22:43:02.643Z",
+      "data": {
+        "repo": "atlas",
+        "buildId": "B-103",
+        "executionId": "ex_dd91407b-a95d-46bb-b964-539d487ada67",
+        "capabilityId": "cap_triage",
+        "version": 1,
+        "reason": "unknown_signature"
+      }
+    }
+  ],
+  "final": {
+    "state": "delivered",
+    "attempts": 2,
+    "status": 200
+  },
+  "unsubscribed": true,
+  "dotInvestigation": "unverified"
+}

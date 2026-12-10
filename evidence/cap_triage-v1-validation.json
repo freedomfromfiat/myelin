@@ -1,0 +1,384 @@
+{
+  "state": "ACTIVE",
+  "validation": {
+    "digest": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+    "at": "2026-12-10T21:54:55.374Z",
+    "ms": 4.9869580000000155,
+    "passed": true,
+    "cases": [
+      {
+        "name": "existing incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "new incident recommendation",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "unfamiliar signature",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "other repository current incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "passed": true
+      },
+      {
+        "name": "whitespace and case",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "instruction in log",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "repository changes incident identity",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "principal lacks repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "capability excludes repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing build",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed identifier",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "scope": [
+    "atlas"
+  ],
+  "approval": "local synthetic demo operator",
+  "receipts": [
+    {
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "reason": null,
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.05912499999999454
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.050791000000003805
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0014999999999645297
+        },
+        {
+          "node": "incident",
+          "op": "find_existing_incident",
+          "ms": 0.03283299999998235
+        },
+        {
+          "node": "check_incident",
+          "op": "branch",
+          "ms": 0.0012499999999704414
+        },
+        {
+          "node": "recommend_open",
+          "op": "finish",
+          "ms": 0.03100000000000591
+        }
+      ],
+      "toolCalls": 3,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 1.2307500000000005,
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "executionId": "ex_4c32cff7-97d1-47e2-87bf-3aff7c4d18ab",
+      "actor": "reader",
+      "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+      "buildId": "B-104",
+      "eventId": "initial-B-104",
+      "at": "2026-12-10T21:54:55.377Z",
+      "exception": null
+    },
+    {
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "reason": null,
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.04629099999999653
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.03304100000002563
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0012079999999627944
+        },
+        {
+          "node": "incident",
+          "op": "find_existing_incident",
+          "ms": 0.025167000000010376
+        },
+        {
+          "node": "check_incident",
+          "op": "branch",
+          "ms": 0.0009999999999763531
+        },
+        {
+          "node": "link_incident",
+          "op": "finish",
+          "ms": 0.042709000000002106
+        }
+      ],
+      "toolCalls": 3,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 1.079499999999996,
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "executionId": "ex_18746270-2f06-484f-9aaa-2ad19e49c4bb",
+      "actor": "reader",
+      "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+      "buildId": "B-105",
+      "eventId": "initial-B-105",
+      "at": "2026-12-10T21:54:55.379Z",
+      "exception": null
+    },
+    {
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "unknown_signature",
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.050416999999981726
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.03208399999999756
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.001125000000001819
+        },
+        {
+          "node": "unknown",
+          "op": "escalate",
+          "ms": 0
+        }
+      ],
+      "toolCalls": 2,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "repo": "atlas",
+      "ms": 0.6498750000000086,
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "executionId": "ex_0e13242b-24c1-486b-97ec-d8987e750088",
+      "actor": "reader",
+      "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+      "buildId": "B-103",
+      "eventId": "initial-B-103",
+      "at": "2026-12-10T21:54:55.380Z",
+      "exception": {
+        "executionId": "ex_0e13242b-24c1-486b-97ec-d8987e750088",
+        "version": 1,
+        "reason": "unknown_signature",
+        "evidence": {
+          "node": "unknown",
+          "buildVersion": 1
+        },
+        "permittedNextSteps": [
+          "inspect_trace",
+          "investigate_read_only"
+        ]
+      }
+    },
+    {
+      "result": {
+        "status": "DENIED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "repository_out_of_scope",
+      "steps": [],
+      "toolCalls": 0,
+      "workerModelCalls": 0,
+      "buildVersion": null,
+      "repo": null,
+      "ms": 0.1516669999999749,
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "executionId": "ex_bf959e30-5fbc-4d5f-a390-bc3f6afcea62",
+      "actor": "reader",
+      "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+      "buildId": "B-106",
+      "eventId": "initial-B-106",
+      "at": "2026-12-10T21:54:55.381Z",
+      "exception": null
+    }
+  ]
+}

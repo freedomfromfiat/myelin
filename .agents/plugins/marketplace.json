@@ -1,0 +1,10 @@
+{
+  "name": "myelin-local",
+  "interface": {"displayName":"Myelin"},
+  "plugins": [{
+    "name": "myelin",
+    "source": {"source":"local","path":"./plugins/myelin"},
+    "policy": {"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category": "Developer Tools"
+  }]
+}

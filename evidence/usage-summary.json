@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-10T22:45:28.540Z",
+  "boundary": "Application Responses ledger. Separate Codex development usage is unavailable.",
+  "configuredCeilingUsd": 25,
+  "requests": 146,
+  "observed": 146,
+  "rejected": 0,
+  "uncertainOrReserved": 0,
+  "estimatedUsd": 0.521894,
+  "outstandingReservationUsd": 0,
+  "byPurpose": {
+    "baseline": {
+      "requests": 72,
+      "observed": 72,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.106718,
+      "outstandingReservationUsd": 0
+    },
+    "bounded_exception_review": {
+      "requests": 2,
+      "observed": 2,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.009848,
+      "outstandingReservationUsd": 0
+    },
+    "capture": {
+      "requests": 12,
+      "observed": 12,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.016922,
+      "outstandingReservationUsd": 0
+    },
+    "compile": {
+      "requests": 5,
+      "observed": 5,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.116192,
+      "outstandingReservationUsd": 0
+    },
+    "exception_reinvestigation": {
+      "requests": 12,
+      "observed": 12,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.070848,
+      "outstandingReservationUsd": 0
+    },
+    "fault_baseline": {
+      "requests": 11,
+      "observed": 11,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.01589,
+      "outstandingReservationUsd": 0
+    },
+    "hosted_mcp_capture": {
+      "requests": 1,
+      "observed": 1,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.005516,
+      "outstandingReservationUsd": 0
+    },
+    "same_model_baseline": {
+      "requests": 31,
+      "observed": 31,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.17996,
+      "outstandingReservationUsd": 0
+    }
+  }
+}
