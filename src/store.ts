@@ -1,5 +1,9 @@
 import './config.ts'
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
+import {
+  DatabaseSync,
+  type SQLInputValue,
+  type StatementSync,
+} from 'node:sqlite'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
@@ -19,7 +23,8 @@ export function canonical(value: unknown): string {
     )
   return JSON.stringify(value)
 }
-export const hash = (data: unknown) => createHash('sha256').update(canonical(data)).digest('hex')
+export const hash = (data: unknown) =>
+  createHash('sha256').update(canonical(data)).digest('hex')
 export class Stop extends Error {
   status: 'FAILED' | 'DENIED' | 'UNKNOWN' | 'ESCALATED' | 'CANCELLED'
   constructor(status: Stop['status'], reason: string) {
@@ -36,8 +41,10 @@ export function insist(
 }
 export class Store {
   db: DatabaseSync
+  private statements = new Map<string, StatementSync>()
   constructor(path = process.env.MYELIN_DB || '.myelin/state.sqlite') {
-    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
+    if (path !== ':memory:')
+      mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
     this.db = new DatabaseSync(path)
     this.db.exec(`
       PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;
@@ -58,17 +65,25 @@ export class Store {
       CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT);
     `)
     this.tx(() => {
-      const fields = new Set(this.all('PRAGMA table_info(observations)').map((row) => row.name))
+      const fields = new Set(
+        this.all('PRAGMA table_info(observations)').map((row) => row.name),
+      )
       if (!fields.has('origin_seq'))
         this.db.exec('ALTER TABLE observations ADD COLUMN origin_seq INTEGER')
       if (!fields.has('schema_version'))
-        this.db.exec('ALTER TABLE observations ADD COLUMN schema_version INTEGER')
+        this.db.exec(
+          'ALTER TABLE observations ADD COLUMN schema_version INTEGER',
+        )
     })
     if (!this.one('SELECT value FROM meta WHERE key=?', 'fixtureVersion'))
       this.tx(() => {
-        if (this.one('SELECT value FROM meta WHERE key=?', 'fixtureVersion')) return
+        if (this.one('SELECT value FROM meta WHERE key=?', 'fixtureVersion'))
+          return
         const f = JSON.parse(
-          readFileSync(new URL('../fixtures/upstream.json', import.meta.url), 'utf8'),
+          readFileSync(
+            new URL('../fixtures/upstream.json', import.meta.url),
+            'utf8',
+          ),
         )
         for (const [b, r, fp, log] of f.builds)
           this.run('INSERT INTO builds VALUES(?,?,?,?,1)', b, r, fp, log)
@@ -81,11 +96,15 @@ export class Store {
           demo: ['atlas'],
           reader: ['atlas'],
         })) {
-          for (const repo of repos) this.run('INSERT INTO grants VALUES(?,?,1)', actor, repo)
+          for (const repo of repos)
+            this.run('INSERT INTO grants VALUES(?,?,1)', actor, repo)
         }
         this.run('INSERT INTO meta VALUES(?,?)', 'fixtureVersion', '1')
       })
-    if (this.one('SELECT value FROM meta WHERE key=?', 'fixtureVersion')?.value === '1')
+    if (
+      this.one('SELECT value FROM meta WHERE key=?', 'fixtureVersion')
+        ?.value === '1'
+    )
       this.tx(() => {
         this.run(
           'INSERT OR IGNORE INTO builds VALUES(?,?,?,?,1)',
@@ -97,14 +116,24 @@ export class Store {
         this.run('UPDATE meta SET value=? WHERE key=?', '2', 'fixtureVersion')
       })
   }
+  private statement(sql: string): StatementSync {
+    let stmt = this.statements.get(sql)
+    if (!stmt) {
+      stmt = this.db.prepare(sql)
+      if (this.statements.size >= 128)
+        this.statements.delete(this.statements.keys().next().value!)
+      this.statements.set(sql, stmt)
+    }
+    return stmt
+  }
   one<T = Record<string, any>>(sql: string, ...args: SQLInputValue[]) {
-    return this.db.prepare(sql).get(...args) as T | undefined
+    return this.statement(sql).get(...args) as T | undefined
   }
   all<T = Record<string, any>>(sql: string, ...args: SQLInputValue[]) {
-    return this.db.prepare(sql).all(...args) as T[]
+    return this.statement(sql).all(...args) as T[]
   }
   run(sql: string, ...args: SQLInputValue[]) {
-    return this.db.prepare(sql).run(...args)
+    return this.statement(sql).run(...args)
   }
   tx<T>(work: () => T): T {
     this.db.exec('BEGIN IMMEDIATE')
@@ -120,10 +149,16 @@ export class Store {
 }
 export type Actor = 'operator' | 'reader' | 'demo'
 export const repos = ['atlas', 'beacon'] as const
-export function authorized(s: Store, actor: Actor, repo: string, scope: readonly string[] = repos) {
+export function authorized(
+  s: Store,
+  actor: Actor,
+  repo: string,
+  scope: readonly string[] = repos,
+) {
   insist(
     scope.includes(repo) &&
-      s.one('SELECT enabled FROM grants WHERE actor=? AND repo=?', actor, repo)?.enabled === 1,
+      s.one('SELECT enabled FROM grants WHERE actor=? AND repo=?', actor, repo)
+        ?.enabled === 1,
     'repository_out_of_scope',
     'DENIED',
   )
