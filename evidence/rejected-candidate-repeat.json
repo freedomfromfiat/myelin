@@ -1,0 +1,195 @@
+{
+  "at": "2026-12-10T23:33:54.109Z",
+  "origin": "Deliberate test mutation of the archived generated triage workflow in an isolated database",
+  "sourceHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+  "candidateHash": "8c57c301a08575f42ef30a8c232c792c4808498890f8943c022d1fab377cebae",
+  "changedNode": "check_known",
+  "fault": "Swapped known-signature branch destinations",
+  "structuralChecksPassed": true,
+  "validation": {
+    "digest": "8c57c301a08575f42ef30a8c232c792c4808498890f8943c022d1fab377cebae",
+    "at": "2026-12-10T23:33:54.108Z",
+    "ms": 3.559916000000044,
+    "passed": false,
+    "cases": [
+      {
+        "name": "existing incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "new incident recommendation",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "unfamiliar signature",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "other repository current incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "whitespace and case",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "instruction in log",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "repository changes incident identity",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      {
+        "name": "principal lacks repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "capability excludes repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing build",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed identifier",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "state": "DRAFT",
+  "activationRejection": "validation_required"
+}

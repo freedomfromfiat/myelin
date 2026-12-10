@@ -8,7 +8,9 @@ The myelin analogy describes how practice makes a pathway more efficient. Here t
 
 On 20 held-out synthetic builds, the conventional agent and compiled worker each completed 15 tasks, escalated three and denied two. The agent made 58 model requests. The worker made zero. Counting initial capture, compilation and Astra reinvestigation, Myelin delivered **1.73 correctly completed tasks per 1,000 billed tokens**, versus **0.44** for the conventional agent. A handwritten implementation also used zero inference and ran faster. [Measured results](evidence/benchmark-20.json)
 
-[Watch the one-minute demonstration](submission/myelin-demo.mp4) · [Run the demonstration](DEMO.md) · [Build status](BUILD_STATUS.md) · [Submission checklist](SUBMISSION.md)
+The upload video is retained locally at `submission/myelin-demo.mp4`. [Recording evidence](evidence/recording.json) · [Run the demonstration](DEMO.md) · [Build status](BUILD_STATUS.md) · [Submission checklist](SUBMISSION.md)
+
+The same workload with three evidence-bound Astra reviews cost **$0.045202** including discovery and compilation, against **$0.086182** for the individual agent. A one-call Sol bulk job cost **$0.0099225**. The generated ChatGPT v2 graph processed **10,000 requests in 5.315 seconds** on one M1 Pro using 20 distinct inputs. [Performance, caveats and judge questions](PERFORMANCE.md)
 
 ## Run from a fresh checkout
 
@@ -115,6 +117,16 @@ The generated triage graph reads the build, checks its signature and branches on
 - **Security boundaries.** The operator endpoint validates OAuth audience, expiry, PKCE and server-side grants. Browser changes use an authenticated operator session, a one-time form and a digest of the displayed terms. Active access is rechecked during work. The public endpoint omits billable, administrative and subscription tools. Secrets stay off the frontend and out of the evidence exports. The local data directory holds SQLite state and a protected encryption key. Build logs are untrusted input. [OAuth implementation](src/oauth.ts) · [Security and privacy guidance](https://developers.openai.com/plugins/guides/security-privacy)
 - **Events.** `exception.detected` supports `events/list`, `events/subscribe` and `events/unsubscribe`. The service verifies a signed HTTPS challenge, encrypts subscription secrets, grants a bounded expiry and persists deliveries. It resolves and checks destination addresses at connection time, pins the connection and verifies TLS against the original hostname. Retries preserve event identity and sign again. Access and filters are checked before delivery. An independent public HTTPS receiver verified a 503 followed by a signed 200 for one event. On a second delivery, the independent receiver used the exception’s execution ID to invoke a real Astra review and persisted its diagnostic recommendation. Live Dot completion is a separate, pending host check. [Receiver-triggered review](evidence/event-investigation.json) [Protocol](https://developers.openai.com/plugins/build/mcp-events) · [Receiver evidence](evidence/event-delivery.json)
 - **Costs.** The shared application ledger reserves conservative request costs before dispatch and reconciles returned token usage. The default ceiling is $25, with up to four in-flight calls, 95-second request deadlines, bounded output and zero SDK retries. Ambiguous charges retain the reservation. Create `.myelin/STOP_BILLING` or set `MYELIN_STOP_BILLING=1` to stop new billable work. The ledger survives restarts. Its ceiling covers this application’s requests. For development, the project’s Codex thread exposes token counters, including cache reads, writes and reasoning. Its service tier and cache-write TTL breakdown are unavailable. The separate development snapshot applies standard-tier short-context prices under both TTL assumptions and includes the application subtotal. Actual organization billing is outside this ledger. [Combined estimate](evidence/development-budget.json) [Ledger snapshot](evidence/usage-summary.json) · [Meter and prices](src/ai.ts) · [OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
+
+## Current deployment and recovery
+
+The authenticated MCP endpoint is `https://genres-communities-boulder-hill.trycloudflare.com/operator/mcp`. The live Node server listens on loopback port 4317. The existing Cloudflare process forwards public HTTPS to that port. Keep both processes and this Mac running during judging. The running host serves the protected build. The bounded SQLite statement optimization was verified on an isolated checkout. The stable traces and approvals are in the host’s ignored `.myelin` directory.
+
+On this machine, start `npm start` to recover the Node process against its existing state. The original forwarding command is below. Starting a fresh quick tunnel normally produces a different hostname. Set `MYELIN_PUBLIC_ORIGIN` in the local `.myelin/connection.env` to that new HTTPS origin, restart Node and reconnect through the private plugin installation flow so OAuth issuer and endpoint match. Rebuild the package with the new operator URL. A clean clone can reproduce the demonstration using archived, independently revalidated traces and graphs. The personal OAuth grant and private database stay on the original host.
+
+```sh
+/Users/arvinbhangu/.local/lib/openai-tunnel-client/0.0.11/cloudflared tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:4317
+```
 
 ## Benchmark and reproducibility
 

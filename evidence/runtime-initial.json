@@ -1,0 +1,325 @@
+{
+  "at": "2026-12-10T23:21:54.808Z",
+  "revision": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+  "command": "node scripts/frontier-runtime.ts initial",
+  "environment": {
+    "node": "v24.20.0",
+    "os": "darwin 27.0.0",
+    "cpu": "Apple M1 Pro",
+    "logicalCpus": 10,
+    "ramBytes": 17179869184
+  },
+  "method": "Independent on-disk SQLite databases. Twenty distinct held-out fixtures repeated in a fixed balanced sequence. Every evaluation has a new event ID; all compiled receipts independently queried after reopening. Direct runtime excludes transport. Matched serial MCP and handwritten arms include local stdio. CPU and sampled RSS are for the harness, excluding its child MCP server. Wall time includes in-process observation overhead. Nearest-rank quantiles. Final 10k uses highest throughput at 1k. No external performance or model service was load tested.",
+  "rawFile": "evidence/runtime-initial-samples.csv.gz",
+  "rows": [
+    {
+      "arm": "runtime",
+      "n": 100,
+      "concurrency": 1,
+      "profile": false,
+      "wallMs": 211.3793330000001,
+      "perSecond": 473.0831466858681,
+      "medianMs": 1.2405840000000126,
+      "p95Ms": 5.999125000000049,
+      "p99Ms": 10.512625000000071,
+      "cpuUserMs": 118.226,
+      "cpuSystemMs": 36.255,
+      "rssStart": 117440512,
+      "sampledPeakRss": 136069120,
+      "diskBytes": 274432,
+      "correct": 100,
+      "incorrect": 0,
+      "outcomes": {
+        "SUCCEEDED": 75,
+        "ESCALATED": 15,
+        "DENIED": 10
+      },
+      "domainReads": 255,
+      "workerCalls": 0,
+      "persistedReceipts": 100,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 1000,
+      "concurrency": 1,
+      "profile": false,
+      "wallMs": 794.1288330000001,
+      "perSecond": 1259.241521583186,
+      "medianMs": 0.7555839999999989,
+      "p95Ms": 1.3015000000000327,
+      "p99Ms": 1.944582999999966,
+      "cpuUserMs": 609.466,
+      "cpuSystemMs": 132.339,
+      "rssStart": 136773632,
+      "sampledPeakRss": 137543680,
+      "diskBytes": 1277952,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "SUCCEEDED": 750,
+        "ESCALATED": 150,
+        "DENIED": 100
+      },
+      "domainReads": 2550,
+      "workerCalls": 0,
+      "persistedReceipts": 1000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 1000,
+      "concurrency": 4,
+      "profile": false,
+      "wallMs": 737.3950420000001,
+      "perSecond": 1356.1252016120823,
+      "medianMs": 3.030040999999983,
+      "p95Ms": 4.669292000000041,
+      "p99Ms": 5.947709000000032,
+      "cpuUserMs": 577.802,
+      "cpuSystemMs": 123.493,
+      "rssStart": 137805824,
+      "sampledPeakRss": 140345344,
+      "diskBytes": 1277952,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "ESCALATED": 150,
+        "DENIED": 100,
+        "SUCCEEDED": 750
+      },
+      "domainReads": 2550,
+      "workerCalls": 0,
+      "persistedReceipts": 1000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 1000,
+      "concurrency": 16,
+      "profile": false,
+      "wallMs": 665.079209,
+      "perSecond": 1503.5803051242276,
+      "medianMs": 11.914749999999913,
+      "p95Ms": 14.680749999999989,
+      "p99Ms": 17.278833000000304,
+      "cpuUserMs": 550.102,
+      "cpuSystemMs": 99.595,
+      "rssStart": 144654336,
+      "sampledPeakRss": 146800640,
+      "diskBytes": 1277952,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "DENIED": 100,
+        "ESCALATED": 150,
+        "SUCCEEDED": 750
+      },
+      "domainReads": 2550,
+      "workerCalls": 0,
+      "persistedReceipts": 1000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 1000,
+      "concurrency": 64,
+      "profile": false,
+      "wallMs": 722.6667079999997,
+      "perSecond": 1383.7637584932172,
+      "medianMs": 51.77241600000025,
+      "p95Ms": 61.171957999999904,
+      "p99Ms": 62.22404200000028,
+      "cpuUserMs": 607.458,
+      "cpuSystemMs": 122.334,
+      "rssStart": 146833408,
+      "sampledPeakRss": 192086016,
+      "diskBytes": 1298432,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "DENIED": 100,
+        "ESCALATED": 150,
+        "SUCCEEDED": 750
+      },
+      "domainReads": 2550,
+      "workerCalls": 0,
+      "persistedReceipts": 1000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 10000,
+      "concurrency": 16,
+      "profile": false,
+      "wallMs": 6676.077917,
+      "perSecond": 1497.88545375361,
+      "medianMs": 11.552166999999827,
+      "p95Ms": 15.485082999999577,
+      "p99Ms": 18.14849999999933,
+      "cpuUserMs": 5427.481,
+      "cpuSystemMs": 989.542,
+      "rssStart": 192266240,
+      "sampledPeakRss": 244563968,
+      "diskBytes": 11370496,
+      "correct": 10000,
+      "incorrect": 0,
+      "outcomes": {
+        "DENIED": 1000,
+        "ESCALATED": 1500,
+        "SUCCEEDED": 7500
+      },
+      "domainReads": 25500,
+      "workerCalls": 0,
+      "persistedReceipts": 10000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "handwritten",
+      "n": 1000,
+      "concurrency": 1,
+      "profile": false,
+      "wallMs": 1067.614791,
+      "perSecond": 936.6674276433849,
+      "medianMs": 0.9815410000010161,
+      "p95Ms": 1.7521250000008877,
+      "p99Ms": 3.2329159999990225,
+      "cpuUserMs": 155.263,
+      "cpuSystemMs": 31.933,
+      "rssStart": 241598464,
+      "sampledPeakRss": 243187712,
+      "diskBytes": 1155072,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "SUCCEEDED": 750,
+        "ESCALATED": 150,
+        "DENIED": 100
+      },
+      "domainReads": 2650,
+      "workerCalls": 0,
+      "persistedReceipts": 0,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "mcp",
+      "n": 1000,
+      "concurrency": 1,
+      "profile": false,
+      "wallMs": 940.9404169999998,
+      "perSecond": 1062.7665492234885,
+      "medianMs": 0.913749999999709,
+      "p95Ms": 1.4767910000009579,
+      "p99Ms": 2.0890830000007554,
+      "cpuUserMs": 87.63,
+      "cpuSystemMs": 10.522,
+      "rssStart": 243515392,
+      "sampledPeakRss": 246185984,
+      "diskBytes": 1282048,
+      "correct": 1000,
+      "incorrect": 0,
+      "outcomes": {
+        "SUCCEEDED": 750,
+        "ESCALATED": 150,
+        "DENIED": 100
+      },
+      "domainReads": 2550,
+      "workerCalls": 0,
+      "persistedReceipts": 1000,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {}
+    },
+    {
+      "arm": "runtime",
+      "n": 100,
+      "concurrency": 1,
+      "profile": true,
+      "wallMs": 81.11887500000012,
+      "perSecond": 1232.7587136779184,
+      "medianMs": 0.8089589999999589,
+      "p95Ms": 1.1719169999996666,
+      "p99Ms": 1.2648329999992711,
+      "cpuUserMs": 64.059,
+      "cpuSystemMs": 15.154,
+      "rssStart": 246644736,
+      "sampledPeakRss": 246759424,
+      "diskBytes": 274432,
+      "correct": 100,
+      "incorrect": 0,
+      "outcomes": {
+        "SUCCEEDED": 75,
+        "ESCALATED": 15,
+        "DENIED": 10
+      },
+      "domainReads": 255,
+      "workerCalls": 0,
+      "persistedReceipts": 100,
+      "incidentIds": [
+        "I-71",
+        "I-82"
+      ],
+      "businessOperations": 0,
+      "sqlProfile": {
+        "dedup lookup": {
+          "calls": 200,
+          "ms": 1.993785000004209
+        },
+        "capability reads": {
+          "calls": 700,
+          "ms": 7.916343999990204
+        },
+        "domain and other SQL": {
+          "calls": 805,
+          "ms": 4.859453999972175
+        },
+        "actor authorization": {
+          "calls": 1095,
+          "ms": 6.790378000028795
+        },
+        "receipt insert": {
+          "calls": 100,
+          "ms": 0.8441240000029211
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "at": "2026-12-10T23:25:03.610Z",
+  "revision": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+  "command": "node scripts/frontier-resilience.ts",
+  "method": "Isolated databases, no API credentials. Repeated event calls interleave on a single connection. The separate cross-thread test races six SQLite connections. All scoped reviews are authorized locally in the fixture. The 100 commits execute serially. Classification expectations are independently derived from the held-out labels and classification-only objective. Mixes reuse held-out IDs, with new event identities and fresh reads.",
+  "storm": {
+    "calls": 1000,
+    "concurrency": 32,
+    "receipts": 1,
+    "wallMs": 111.04195900000002
+  },
+  "differentEvents": {
+    "count": 100,
+    "distinctEvents": 100,
+    "uniqueIncidentIds": 1,
+    "initialIncidents": 2,
+    "incidents": 3,
+    "operations": 1,
+    "writeReceipts": 100,
+    "duplicateEffects": 0,
+    "reconciledAfterTimeout": true
+  },
+  "afterRevocation": {
+    "newRun": "DENIED",
+    "completedWrites": 0,
+    "replayAndWriteRejected": true
+  },
+  "classify": {
+    "hash": "e02c5806ab1c574dd8b7479ca59b2e30452f79e722bcc243223dd16bde49e9b3",
+    "matched": 20,
+    "rows": [
+      {
+        "build": "B-301",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-302",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "dependency_drift",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-303",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "cache_outage",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-304",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "result": {
+          "status": "ESCALATED",
+          "action": null,
+          "classification": null,
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-305",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "result": {
+          "status": "DENIED",
+          "action": null,
+          "classification": null,
+          "incidentId": null
+        },
+        "domainReads": 0
+      },
+      {
+        "build": "B-306",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-307",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "dependency_drift",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-308",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-309",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "cache_outage",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-310",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "result": {
+          "status": "ESCALATED",
+          "action": null,
+          "classification": null,
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-311",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-312",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "dependency_drift",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-313",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "cache_outage",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-314",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "result": {
+          "status": "DENIED",
+          "action": null,
+          "classification": null,
+          "incidentId": null
+        },
+        "domainReads": 0
+      },
+      {
+        "build": "B-315",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "dependency_drift",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-316",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-317",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "cache_outage",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "cache_outage",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-318",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "result": {
+          "status": "ESCALATED",
+          "action": null,
+          "classification": null,
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-319",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "dependency_drift",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "dependency_drift",
+          "incidentId": null
+        },
+        "domainReads": 2
+      },
+      {
+        "build": "B-320",
+        "expected": [
+          "SUCCEEDED",
+          "CLASSIFY",
+          "type_error",
+          null
+        ],
+        "result": {
+          "status": "SUCCEEDED",
+          "action": "CLASSIFY",
+          "classification": "type_error",
+          "incidentId": null
+        },
+        "domainReads": 2
+      }
+    ]
+  },
+  "mixes": [
+    {
+      "tasks": 100,
+      "unfamiliar": 0,
+      "observed": {
+        "DENIED": 10,
+        "SUCCEEDED": 90
+      },
+      "workerCalls": 0
+    },
+    {
+      "tasks": 100,
+      "unfamiliar": 5,
+      "observed": {
+        "ESCALATED": 5,
+        "DENIED": 10,
+        "SUCCEEDED": 85
+      },
+      "workerCalls": 0
+    },
+    {
+      "tasks": 100,
+      "unfamiliar": 15,
+      "observed": {
+        "ESCALATED": 15,
+        "DENIED": 10,
+        "SUCCEEDED": 75
+      },
+      "workerCalls": 0
+    },
+    {
+      "tasks": 100,
+      "unfamiliar": 40,
+      "observed": {
+        "ESCALATED": 40,
+        "DENIED": 10,
+        "SUCCEEDED": 50
+      },
+      "workerCalls": 0
+    },
+    {
+      "tasks": 100,
+      "unfamiliar": 80,
+      "observed": {
+        "ESCALATED": 80,
+        "DENIED": 10,
+        "SUCCEEDED": 10
+      },
+      "workerCalls": 0
+    }
+  ]
+}

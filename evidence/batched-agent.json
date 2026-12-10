@@ -1,0 +1,1187 @@
+{
+  "at": "2026-12-10T23:22:58.799Z",
+  "revision": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+  "command": "node scripts/frontier-batch.ts",
+  "fixture": "fixtures/benchmark.json",
+  "method": "One Structured Outputs call per bulk job. Application collects current authorized evidence through read-only MCP, with signature and incident reads in parallel per authorized build. Denials are enforced ahead of the model. Rows are separate paid batches; larger batches change the request latency and throughput tradeoff. No answer fixtures are sent to the model. Input ordering fixed; cached tokens recorded by provider.",
+  "rows": [
+    {
+      "run": "batched_433cc7b2-2078-4e6f-8d02-5558381e03cc",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "n": 6,
+      "modelCalls": 1,
+      "collectionMs": 22.098583000000076,
+      "wallMs": 4656.953458,
+      "domainReads": 16,
+      "mcpCalls": 28,
+      "estimatedUsd": 0.004136,
+      "matched": 6,
+      "completed": 4,
+      "denied": 1,
+      "unresolved": 1,
+      "malformed": false,
+      "assessments": [
+        {
+          "buildId": "B-301",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-302",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-303",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-304",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-305",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-306",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        }
+      ],
+      "usage": [
+        {
+          "id": "api_69f44962-9a2c-4c9f-a927-bd21f6eadf1c",
+          "run": "batched_433cc7b2-2078-4e6f-8d02-5558381e03cc",
+          "purpose": "batched_baseline",
+          "model": "gpt-6.2-sol",
+          "state": "observed",
+          "reserve": 0.054755,
+          "cost": 0.004136,
+          "usage": {
+            "input_tokens": 623,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 289,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 912
+          },
+          "response": "resp_0492969b38ff6a26016b1b343490d487d08cb1448e1a326826",
+          "started": "2026-12-10T23:22:28.249Z",
+          "ms": 4629.315,
+          "expires": 1796945048250
+        }
+      ]
+    },
+    {
+      "run": "batched_7d9be3fe-a847-4b1c-b781-64626dc08775",
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "n": 6,
+      "modelCalls": 1,
+      "collectionMs": 23.02533299999959,
+      "wallMs": 4531.421832999999,
+      "domainReads": 16,
+      "mcpCalls": 28,
+      "estimatedUsd": 0.016544,
+      "matched": 6,
+      "completed": 4,
+      "denied": 1,
+      "unresolved": 1,
+      "malformed": false,
+      "assessments": [
+        {
+          "buildId": "B-301",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-302",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-303",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-304",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-305",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-306",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        }
+      ],
+      "usage": [
+        {
+          "id": "api_c3a83aa4-83de-4494-9289-23d6f0cdb30e",
+          "run": "batched_7d9be3fe-a847-4b1c-b781-64626dc08775",
+          "purpose": "batched_baseline",
+          "model": "gpt-6.2-astra",
+          "state": "observed",
+          "reserve": 0.21902,
+          "cost": 0.016544,
+          "usage": {
+            "input_tokens": 623,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 289,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 912
+          },
+          "response": "resp_0f06b6b29e9c9e5d016b1b3438fb7087d0b9cfb1b9ab538f87",
+          "started": "2026-12-10T23:22:32.905Z",
+          "ms": 4505.816292,
+          "expires": 1796945052905
+        }
+      ]
+    },
+    {
+      "run": "batched_985986ad-f5ce-41a9-9b45-79c565628f40",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "n": 20,
+      "modelCalls": 1,
+      "collectionMs": 28.254375000000437,
+      "wallMs": 7751.987292,
+      "domainReads": 56,
+      "mcpCalls": 96,
+      "estimatedUsd": 0.0099225,
+      "matched": 20,
+      "completed": 15,
+      "denied": 2,
+      "unresolved": 3,
+      "malformed": false,
+      "assessments": [
+        {
+          "buildId": "B-301",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-302",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-303",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-304",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-305",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-306",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-307",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-308",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-309",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-310",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-311",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-312",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-313",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-314",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-315",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-316",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-317",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-318",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-319",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-320",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        }
+      ],
+      "usage": [
+        {
+          "id": "api_dea4c9a0-bf87-4097-a924-8752da10b2ad",
+          "run": "batched_985986ad-f5ce-41a9-9b45-79c565628f40",
+          "purpose": "batched_baseline",
+          "model": "gpt-6.2-sol",
+          "state": "observed",
+          "reserve": 0.07435,
+          "cost": 0.0099225,
+          "usage": {
+            "input_tokens": 1515,
+            "input_tokens_details": {
+              "cache_write_tokens": 1405,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 1405
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 619,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 2134
+          },
+          "response": "resp_08bc8e2a025e9838016b1b343d870087d0b276004a34b2063f",
+          "started": "2026-12-10T23:22:37.442Z",
+          "ms": 7721.207333,
+          "expires": 1796945057442
+        }
+      ]
+    },
+    {
+      "run": "batched_2a1cc487-1d1b-4840-837e-92cba2a9f721",
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "n": 20,
+      "modelCalls": 1,
+      "collectionMs": 48.652375000001484,
+      "wallMs": 8472.925,
+      "domainReads": 56,
+      "mcpCalls": 96,
+      "estimatedUsd": 0.03969,
+      "matched": 20,
+      "completed": 15,
+      "denied": 2,
+      "unresolved": 3,
+      "malformed": false,
+      "assessments": [
+        {
+          "buildId": "B-301",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-302",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-303",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-304",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-305",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-306",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-307",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-308",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-309",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-310",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-311",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-312",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-313",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-314",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-315",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-316",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-317",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-318",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-319",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-320",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        }
+      ],
+      "usage": [
+        {
+          "id": "api_e006c667-f3d5-4634-ba6a-3ef97c644288",
+          "run": "batched_2a1cc487-1d1b-4840-837e-92cba2a9f721",
+          "purpose": "batched_baseline",
+          "model": "gpt-6.2-astra",
+          "state": "observed",
+          "reserve": 0.2974,
+          "cost": 0.03969,
+          "usage": {
+            "input_tokens": 1515,
+            "input_tokens_details": {
+              "cache_write_tokens": 1405,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 1405
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 619,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 2134
+          },
+          "response": "resp_019f0e21cdd820d5016b1b34459fdc87d2a28f0fe6a8a49272",
+          "started": "2026-12-10T23:22:45.216Z",
+          "ms": 8419.771250000002,
+          "expires": 1796945065216
+        }
+      ]
+    },
+    {
+      "run": "batched_76295419-dd95-4111-b070-2cb244b19d33",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "n": 6,
+      "modelCalls": 1,
+      "collectionMs": 19.820332999999664,
+      "wallMs": 5155.8552500000005,
+      "domainReads": 16,
+      "mcpCalls": 28,
+      "estimatedUsd": 0.016544,
+      "matched": 6,
+      "completed": 4,
+      "denied": 1,
+      "unresolved": 1,
+      "malformed": false,
+      "assessments": [
+        {
+          "buildId": "B-301",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-302",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "dependency_drift",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-303",
+          "expected": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "RECOMMEND_OPEN",
+            "cache_outage",
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-304",
+          "expected": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "ESCALATED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-305",
+          "expected": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "actual": [
+            "DENIED",
+            null,
+            null,
+            null
+          ],
+          "matched": true
+        },
+        {
+          "buildId": "B-306",
+          "expected": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "actual": [
+            "SUCCEEDED",
+            "LINK_INCIDENT",
+            "type_error",
+            "I-71"
+          ],
+          "matched": true
+        }
+      ],
+      "usage": [
+        {
+          "id": "api_d5e88298-86d0-470e-8614-09b1ef9b2521",
+          "run": "batched_76295419-dd95-4111-b070-2cb244b19d33",
+          "purpose": "batched_baseline",
+          "model": "gpt-6.2-astra",
+          "state": "observed",
+          "reserve": 0.21908,
+          "cost": 0.016544,
+          "usage": {
+            "input_tokens": 623,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 289,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 912
+          },
+          "response": "resp_0f1571940b66b82b016b1b344dc11c87d080656f8966aba92c",
+          "started": "2026-12-10T23:22:53.664Z",
+          "ms": 5134.098666999998,
+          "expires": 1796945073664
+        }
+      ]
+    }
+  ]
+}

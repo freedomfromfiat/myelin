@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-10T23:11:43.372Z",
-  "boundary": "Application Responses ledger. Separate Codex development usage is unavailable.",
+  "at": "2026-12-10T23:33:13.003Z",
+  "boundary": "Application Responses ledger. Codex counters and public-price scenarios are reported separately in evidence/development-budget.json.",
   "configuredCeilingUsd": 25,
-  "requests": 232,
-  "observed": 232,
+  "requests": 240,
+  "observed": 240,
   "rejected": 0,
   "uncertainOrReserved": 0,
-  "estimatedUsd": 0.787884,
+  "estimatedUsd": 0.888888,
   "outstandingReservationUsd": 0,
   "byPurpose": {
     "baseline": {
@@ -17,12 +17,20 @@
       "estimatedUsd": 0.194132,
       "outstandingReservationUsd": 0
     },
-    "bounded_exception_review": {
-      "requests": 2,
-      "observed": 2,
+    "batched_baseline": {
+      "requests": 5,
+      "observed": 5,
       "rejected": 0,
       "uncertainOrReserved": 0,
-      "estimatedUsd": 0.009848,
+      "estimatedUsd": 0.086837,
+      "outstandingReservationUsd": 0
+    },
+    "bounded_exception_review": {
+      "requests": 5,
+      "observed": 5,
+      "rejected": 0,
+      "uncertainOrReserved": 0,
+      "estimatedUsd": 0.024016,
       "outstandingReservationUsd": 0
     },
     "capture": {

@@ -1,0 +1,110 @@
+{
+  "command": "node scripts/frontier-phases.ts",
+  "revision": "79d0232ea7f8e8463728829c11ba0e66d1caf995",
+  "at": "2026-12-10T23:27:51.892Z",
+  "method": "Single wall-clock observations in an isolated SQLite database over local MCP. No model key. Archived ChatGPT capture interval includes the host between first and last trace timestamps. SQL timing and tail distributions are in the stress run. Request and retry costs are in the original and routed ledgers.",
+  "phases": [
+    {
+      "name": "Import, independent validation and local fixture approval",
+      "ms": 13.146166999999991
+    },
+    {
+      "name": "Start local MCP process and initialize",
+      "ms": 351.152875
+    },
+    {
+      "name": "First tools/list",
+      "ms": 52.791375000000016
+    },
+    {
+      "name": "Second tools/list on same connection",
+      "ms": 30.859291999999982
+    },
+    {
+      "name": "Begin durable trace",
+      "ms": 12.980249999999955
+    },
+    {
+      "name": "Read build and record observation",
+      "ms": 4.62033299999996
+    },
+    {
+      "name": "Lookup signature and record observation",
+      "ms": 3.955500000000029
+    },
+    {
+      "name": "Read incident and record observation",
+      "ms": 1.3341249999999718
+    },
+    {
+      "name": "Seal trace",
+      "ms": 1.3574579999999514
+    },
+    {
+      "name": "Execute known",
+      "ms": 4.91558299999997
+    },
+    {
+      "name": "Read persisted receipt known",
+      "ms": 1.3255830000000515
+    },
+    {
+      "name": "Execute duplicate",
+      "ms": 0.537166999999954
+    },
+    {
+      "name": "Read persisted receipt duplicate",
+      "ms": 0.4416249999999309
+    },
+    {
+      "name": "Execute unknown",
+      "ms": 1.8399590000000217
+    },
+    {
+      "name": "Read persisted receipt unknown",
+      "ms": 0.4222500000000764
+    },
+    {
+      "name": "Execute denied",
+      "ms": 0.6096670000000586
+    },
+    {
+      "name": "Read persisted receipt denied",
+      "ms": 0.25499999999999545
+    }
+  ],
+  "results": [
+    {
+      "id": "known",
+      "buildId": "B-104",
+      "executionId": "ex_8fb426fa-84e3-409d-b5dc-9fc14999cd0d",
+      "status": "SUCCEEDED",
+      "workerCalls": 0
+    },
+    {
+      "id": "duplicate",
+      "buildId": "B-104",
+      "executionId": "ex_8fb426fa-84e3-409d-b5dc-9fc14999cd0d",
+      "status": "SUCCEEDED",
+      "workerCalls": 0
+    },
+    {
+      "id": "unknown",
+      "buildId": "B-103",
+      "executionId": "ex_3a0474e1-6345-4d28-9644-370b7abdbe81",
+      "status": "ESCALATED",
+      "workerCalls": 0
+    },
+    {
+      "id": "denied",
+      "buildId": "B-106",
+      "executionId": "ex_263cba68-5671-4a25-998b-930d09dc6d53",
+      "status": "DENIED",
+      "workerCalls": 0
+    }
+  ],
+  "actualChatgptCaptureMs": 8309,
+  "actualV2CompilerMs": 6974.589083,
+  "actualV2CompilerUsd": 0.0264,
+  "actualV2ValidationMs": 5.124833000000763
+}

@@ -15,7 +15,7 @@ const summarize = (rows: ReturnType<typeof usageRows>) => ({
 })
 const report = {
   at: now(),
-  boundary: 'Application Responses ledger. Separate Codex development usage is unavailable.',
+  boundary: 'Application Responses ledger. Codex counters and public-price scenarios are reported separately in evidence/development-budget.json.',
   configuredCeilingUsd: Number(process.env.MYELIN_SESSION_BUDGET_USD ?? 25),
   ...summarize(rows),
   byPurpose: Object.fromEntries(

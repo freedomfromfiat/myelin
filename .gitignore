@@ -15,3 +15,4 @@ node_modules/
 .cloudflared/
 submission/*.mp4
 submission/*.mov
+submission/SUBMISSION.md

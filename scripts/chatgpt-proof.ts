@@ -53,7 +53,7 @@ try {
     }
   }
   const connections = s.all(
-    "SELECT at,route,status,rpc,tool,trace FROM connection_checks WHERE route IN ('/authorize','/link','/token','/operator/mcp') AND (trace IS NULL OR trace=?) ORDER BY seq",
+    "SELECT at,route,status,rpc,tool,trace FROM connection_checks WHERE route IN ('/authorize','/link','/token','/operator/mcp') AND (route!='/operator/mcp' OR status=200) AND (trace IS NULL OR trace=?) ORDER BY seq",
     traceId,
   )
   const receipts = s
@@ -76,6 +76,12 @@ try {
     openTool: connections.some((x) => x.tool === 'open_myelin'),
     appOnlyRefresh: connections.some((x) => x.tool === 'inspect_workspace'),
     receipts: panelReceipts,
+    changesSincePanelOpened: panelStart
+      ? s.all(
+          "SELECT t.at,t.action,t.status,json_extract(a.details,'$.version') AS version,json_extract(r.result,'$.state') AS state,json_extract(r.result,'$.scope') AS newScope FROM change_attempts t JOIN approvals a ON a.id=t.preview JOIN change_receipts r ON r.preview=t.preview WHERE t.at>=? AND t.action IN ('activate','scope','disable') ORDER BY t.seq",
+          panelStart,
+        )
+      : [],
   }
   const report = {
     at: now(),

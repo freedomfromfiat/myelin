@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T23:08:59.055Z",
+  "at": "2026-12-10T23:31:31.410Z",
   "host": "User-confirmed private ChatGPT plugin installation and submitted B-101 investigation",
   "upstream": "Synthetic CI",
   "connection": "Paired OAuth over HTTPS",
@@ -135,14 +135,6 @@
       "trace": null
     },
     {
-      "at": "2026-12-10T23:01:43.831Z",
-      "route": "/operator/mcp",
-      "status": 401,
-      "rpc": null,
-      "tool": null,
-      "trace": null
-    },
-    {
       "at": "2026-12-10T23:01:44.024Z",
       "route": "/operator/mcp",
       "status": 200,
@@ -269,6 +261,54 @@
       "rpc": "tools/call",
       "tool": "inspect_workspace",
       "trace": null
+    },
+    {
+      "at": "2026-12-10T23:17:10.327Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
+    },
+    {
+      "at": "2026-12-10T23:17:13.464Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
+    },
+    {
+      "at": "2026-12-10T23:21:43.267Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
+    },
+    {
+      "at": "2026-12-10T23:21:47.253Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
+    },
+    {
+      "at": "2026-12-10T23:21:54.116Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
+    },
+    {
+      "at": "2026-12-10T23:27:44.665Z",
+      "route": "/operator/mcp",
+      "status": 200,
+      "rpc": "tools/call",
+      "tool": "inspect_workspace",
+      "trace": null
     }
   ],
   "hostPanel": {
@@ -330,7 +370,8 @@
         "at": "2026-12-10T23:03:29.565Z",
         "exception": null
       }
-    ]
+    ],
+    "changesSincePanelOpened": []
   },
   "artifact": {
     "id": "cap_triage",

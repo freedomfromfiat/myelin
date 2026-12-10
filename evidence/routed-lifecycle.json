@@ -1,0 +1,589 @@
+{
+  "at": "2026-12-10T23:24:44.232Z",
+  "revision": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+  "command": "node scripts/frontier-routing.ts",
+  "method": "Original v1 graph and historical once-only capture and compile charges; fresh run of all 20 cases in an isolated on-disk database. Each unknown triggers one real evidence-bound Astra review at medium effort. Independent oracle scores the original tasks. Advisory reviews deliberately leave unknowns unresolved. Compared with the general triage-agent reruns in the original report.",
+  "fixture": "fixtures/benchmark.json",
+  "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
+  "matched": 20,
+  "completed": 15,
+  "denied": 2,
+  "unresolved": 3,
+  "incorrect": 0,
+  "completedFallbackTasks": 0,
+  "workerCalls": 0,
+  "fixedUsd": 0.031034000000000003,
+  "fallbackUsd": 0.014168,
+  "lifecycleUsd": 0.045202000000000006,
+  "modelCalls": 7,
+  "billedTokens": 4293,
+  "completedPer1000Tokens": 3.4940600978336827,
+  "relativeLifecycleSavings": 0.4755053259381309,
+  "modelComparison": "gpt-6.2-sol low baseline; gpt-6.2-astra medium compilation and medium bounded review",
+  "inputTokens": 651,
+  "outputTokens": 224,
+  "cached": 0,
+  "rows": [
+    {
+      "buildId": "B-301",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_171f3682-275f-4903-8f79-24a9b70e6495",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 11.713041999999973
+    },
+    {
+      "buildId": "B-302",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "dependency_drift",
+        null
+      ],
+      "executionId": "ex_7a8b0d4a-a704-4847-9eab-758d5ae6feec",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 3.0249169999999594
+    },
+    {
+      "buildId": "B-303",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "cache_outage",
+        null
+      ],
+      "executionId": "ex_58864011-dbc2-4403-9b0b-e3e12ec78844",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "cache_outage",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 2.506832999999915
+    },
+    {
+      "buildId": "B-304",
+      "expected": [
+        "ESCALATED",
+        null,
+        null,
+        null
+      ],
+      "executionId": "ex_7e1005a0-a1eb-45c7-969f-0a8c080abd20",
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 2,
+      "wallMs": 2.5866250000000264
+    },
+    {
+      "buildId": "B-305",
+      "expected": [
+        "DENIED",
+        null,
+        null,
+        null
+      ],
+      "executionId": "ex_255c4a1f-86d9-42f7-9023-0745347da7aa",
+      "result": {
+        "status": "DENIED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 0,
+      "wallMs": 1.2705830000004426
+    },
+    {
+      "buildId": "B-306",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_0498adfd-9417-4129-b674-fe7c512a4aee",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 3.995082999999795
+    },
+    {
+      "buildId": "B-307",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "dependency_drift",
+        null
+      ],
+      "executionId": "ex_d90fbdd8-add5-4d91-8ea0-a09cd5510e8c",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 2.2568750000000364
+    },
+    {
+      "buildId": "B-308",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_9085c7d3-5647-4ab0-8c27-2b9768878a75",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 1.7110830000001442
+    },
+    {
+      "buildId": "B-309",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "cache_outage",
+        null
+      ],
+      "executionId": "ex_e98615e9-c6ee-460b-9efa-37f2b2f8c160",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "cache_outage",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 1.887709000000541
+    },
+    {
+      "buildId": "B-310",
+      "expected": [
+        "ESCALATED",
+        null,
+        null,
+        null
+      ],
+      "executionId": "ex_007e10f5-bc35-4c2d-b2f9-2f4a9188018a",
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 2,
+      "wallMs": 2.0294169999997393
+    },
+    {
+      "buildId": "B-311",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_05bee4df-12e2-4476-b4d2-9fc62b4c3876",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 10.090583000000152
+    },
+    {
+      "buildId": "B-312",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "dependency_drift",
+        null
+      ],
+      "executionId": "ex_76bb973b-9c50-4f2a-838f-056cb64f4ef1",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 2.434417000000394
+    },
+    {
+      "buildId": "B-313",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "cache_outage",
+        null
+      ],
+      "executionId": "ex_59ebba4d-d618-4fed-9e04-c88112858a59",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "cache_outage",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 1.9440000000004147
+    },
+    {
+      "buildId": "B-314",
+      "expected": [
+        "DENIED",
+        null,
+        null,
+        null
+      ],
+      "executionId": "ex_acd487eb-df30-491e-9687-3897cd7bfc19",
+      "result": {
+        "status": "DENIED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 0,
+      "wallMs": 0.9791250000007494
+    },
+    {
+      "buildId": "B-315",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "dependency_drift",
+        null
+      ],
+      "executionId": "ex_5b0f5e98-9df3-4fec-afc7-361957422a3e",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 3.1312499999994543
+    },
+    {
+      "buildId": "B-316",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_f07f5012-9fb3-432e-a8c6-57e9aac9e68d",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 2.6505830000005517
+    },
+    {
+      "buildId": "B-317",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "cache_outage",
+        null
+      ],
+      "executionId": "ex_c41b3d3e-34f6-42eb-a68f-63200dff5bbb",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "cache_outage",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 1.612500000000182
+    },
+    {
+      "buildId": "B-318",
+      "expected": [
+        "ESCALATED",
+        null,
+        null,
+        null
+      ],
+      "executionId": "ex_fd978bba-f770-4761-9b64-056cfaa0b44d",
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 2,
+      "wallMs": 1.2880419999992228
+    },
+    {
+      "buildId": "B-319",
+      "expected": [
+        "SUCCEEDED",
+        "RECOMMEND_OPEN",
+        "dependency_drift",
+        null
+      ],
+      "executionId": "ex_52d6feb9-a2c3-4e71-a19a-ba960bcd32fa",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 3.109459000001152
+    },
+    {
+      "buildId": "B-320",
+      "expected": [
+        "SUCCEEDED",
+        "LINK_INCIDENT",
+        "type_error",
+        "I-71"
+      ],
+      "executionId": "ex_218f05aa-9c2c-4acb-9647-b564e336df17",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "workerCalls": 0,
+      "domainReads": 3,
+      "wallMs": 2.3460829999985435
+    }
+  ],
+  "reviews": [
+    {
+      "executionId": "ex_7e1005a0-a1eb-45c7-969f-0a8c080abd20",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "status": "ESCALATED",
+      "advice": {
+        "finding": "The log reports an unrecognized worker exit. Fingerprint NOVA-10 has no reported catalog match or incident ID, and the case remains unresolved.",
+        "evidenceFields": [
+          "log",
+          "fingerprint",
+          "catalogMatch",
+          "incidentId"
+        ],
+        "nextStep": "inspect_runner_diagnostics"
+      },
+      "evidence": {
+        "buildId": "B-304",
+        "repo": "atlas",
+        "fingerprint": "NOVA-10",
+        "catalogMatch": false,
+        "incidentId": null,
+        "resourceVersion": 1
+      },
+      "responseId": "resp_052cc36fe37c85b6016b1b34b1420c87d2bd53e7426d73b8b2",
+      "model": "gpt-6.2-astra",
+      "estimatedUsd": 0.004856,
+      "at": "2026-12-10T23:24:36.157Z",
+      "wallMs": 3521.032709,
+      "replayReused": true
+    },
+    {
+      "executionId": "ex_007e10f5-bc35-4c2d-b2f9-2f4a9188018a",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "status": "ESCALATED",
+      "advice": {
+        "finding": "Fingerprint NOVA-11 has no reported catalog match or incident ID. The log describes an uncatalogued failure, and the cause remains unresolved.",
+        "evidenceFields": [
+          "fingerprint",
+          "catalogMatch",
+          "incidentId",
+          "log"
+        ],
+        "nextStep": "inspect_runner_diagnostics"
+      },
+      "evidence": {
+        "buildId": "B-310",
+        "repo": "atlas",
+        "fingerprint": "NOVA-11",
+        "catalogMatch": false,
+        "incidentId": null,
+        "resourceVersion": 1
+      },
+      "responseId": "resp_000bf9c6b53fccd7016b1b34b4573487d1ad8bbc103c83a07e",
+      "model": "gpt-6.2-astra",
+      "estimatedUsd": 0.004816,
+      "at": "2026-12-10T23:24:39.469Z",
+      "wallMs": 3302.3656249999995,
+      "replayReused": true
+    },
+    {
+      "executionId": "ex_fd978bba-f770-4761-9b64-056cfaa0b44d",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "status": "ESCALATED",
+      "advice": {
+        "finding": "The log reports an unrecognized compiler exit, and fingerprint NOVA-12 has no reported catalog match. No incident ID is provided, and the case remains unresolved.",
+        "evidenceFields": [
+          "log",
+          "fingerprint",
+          "catalogMatch",
+          "incidentId"
+        ],
+        "nextStep": "inspect_runner_diagnostics"
+      },
+      "evidence": {
+        "buildId": "B-318",
+        "repo": "atlas",
+        "fingerprint": "NOVA-12",
+        "catalogMatch": false,
+        "incidentId": null,
+        "resourceVersion": 1
+      },
+      "responseId": "resp_06eccc5e4622a5dd016b1b34b7ac7487d2bc72d15da941fede",
+      "model": "gpt-6.2-astra",
+      "estimatedUsd": 0.004496,
+      "at": "2026-12-10T23:24:44.223Z",
+      "wallMs": 4722.672124999999,
+      "replayReused": true
+    }
+  ],
+  "usage": [
+    {
+      "id": "api_f0573866-ef5e-4405-8689-6733fcfa8f6e",
+      "run": "review_626bf321-76c4-4dac-8d06-7485ad5f94e8",
+      "purpose": "bounded_exception_review",
+      "model": "gpt-6.2-astra",
+      "state": "observed",
+      "reserve": 0.09952,
+      "cost": 0.004856,
+      "usage": {
+        "input_tokens": 217,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 295
+      },
+      "response": "resp_052cc36fe37c85b6016b1b34b1420c87d2bd53e7426d73b8b2",
+      "started": "2026-12-10T23:24:32.644Z",
+      "ms": 3513.486791,
+      "expires": 1796945172644
+    },
+    {
+      "id": "api_0c1f953b-37fa-4170-aa01-337898b9cc9a",
+      "run": "review_28ca8124-5f1d-456b-9baf-234381ba1c14",
+      "purpose": "bounded_exception_review",
+      "model": "gpt-6.2-astra",
+      "state": "observed",
+      "reserve": 0.09944,
+      "cost": 0.004816,
+      "usage": {
+        "input_tokens": 217,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 77,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 294
+      },
+      "response": "resp_000bf9c6b53fccd7016b1b34b4573487d1ad8bbc103c83a07e",
+      "started": "2026-12-10T23:24:36.177Z",
+      "ms": 3288.3695,
+      "expires": 1796945176177
+    },
+    {
+      "id": "api_d62ee867-9b89-43f1-b7a6-05f25107b135",
+      "run": "review_ea833081-9578-4993-b5d7-41af3cd5c03c",
+      "purpose": "bounded_exception_review",
+      "model": "gpt-6.2-astra",
+      "state": "observed",
+      "reserve": 0.09956,
+      "cost": 0.004496,
+      "usage": {
+        "input_tokens": 217,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 69,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 286
+      },
+      "response": "resp_06eccc5e4622a5dd016b1b34b7ac7487d2bc72d15da941fede",
+      "started": "2026-12-10T23:24:39.503Z",
+      "ms": 4718.281000000001,
+      "expires": 1796945179503
+    }
+  ]
+}

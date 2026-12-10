@@ -1,6 +1,6 @@
 # Demonstrate Myelin in one minute
 
-**Reason once. Execute at scale.** The recording uses the actual MCP Apps reference bridge in Chrome, the actual paired ChatGPT B-101 trace and its generated Astra v2 artifact. Validation, activation, fresh executions and the scope change ran against a disposable database. The recorded webhook delivery came from a separate receiver test. The voiceover is synthesized. [60-second video](submission/myelin-demo.mp4) · [Captions](submission/myelin-demo.vtt) · [Recording receipts](evidence/recording.json)
+**Reason once. Execute at scale.** The recording uses the actual MCP Apps reference bridge in Chrome, the actual paired ChatGPT B-101 trace and its generated Astra v2 artifact. Validation, activation, fresh executions and the scope change ran against a disposable database. The recorded webhook delivery came from a separate receiver test. The voiceover is synthesized. 60-second video at local path `submission/myelin-demo.mp4` · [Captions](submission/myelin-demo.vtt) · [Recording receipts](evidence/recording.json)
 
 ## Presenter script
 
@@ -11,7 +11,7 @@
 | 17–26 s | Show **Validation**, then the activation preview and operator approval. | “Eleven independent fixtures checked both repositories, unfamiliar signatures and denied access. The operator reviews this exact version and authorizes Atlas.” |
 | 26–38 s | Execute B-104. Open its persisted recommendation, then show the measured comparison. | “A new build gets a verified recommendation. Across twenty held-out builds, both systems completed fifteen, escalated three and denied two. Sol made fifty-eight model calls. The compiled worker made zero.” |
 | 38–49 s | Change Atlas to Beacon. Open and approve the exact terms, refresh, and execute B-104 again. | “Change the approved repository to Beacon. The same build now returns denied. Myelin enforces the new scope on the server.” |
-| 49–56 s | Execute B-108 in Beacon. Open **Receipts**. Show the separately labeled signed event test. If the actual Dot ran, show its investigation and thread. | “A new Beacon fingerprint escalates. Separately, an HTTPS receiver verified the signed event and its retry.” |
+| 49–56 s | Execute B-108 in Beacon. Open **Receipts**. Show the separately labeled signed event test. If the actual Dot ran, show its investigation and thread. | “A new Beacon fingerprint escalates. In a separate test, a signed event triggered an Astra investigation.” |
 | 56–60 s | Display **Myelin — Reason once. Execute at scale. Make intelligence compound.** | “OpenAI is scaling the production of intelligence. Myelin scales its utilization.” |
 
 For a live event whose investigator has responded, replace the receiver sentence with the actual Dot’s evidence. The paired ChatGPT panel also opened the real native resource, refreshed through its app-only tool and executed B-104. [Live ChatGPT evidence](evidence/chatgpt-live.json) [Hosted agent capture](evidence/hosted-mcp.json) · [Event evidence](evidence/event-delivery.json)
@@ -95,3 +95,12 @@ A hosted OpenAI trace can also be collected with `node scripts/hosted-mcp.ts HTT
 The recording uses the real ChatGPT-derived v2 worker trial and the first measured Sol comparison. The complete lifecycle headline uses the separately measured v1 acquisition, whose worker-side API usage is fully observable. A separate final-code repeat on the same 20 builds produced the same 15 completions, three escalations and two denials, with 59 Sol requests and zero compiled worker requests. [Repetition](evidence/benchmark-20-repeat.json)
 
 The training builds are B-101 and B-102. Independent validation uses B-201 through B-207 plus boundary, permission and malformed cases. B-301 through B-320 are held out for benchmarking. Public MCP schema validation rejects malformed tool arguments directly. Interpreter validation additionally checks the malformed-input outcome. [Validation fixtures](fixtures/validation.json) · [Held-out answers](fixtures/benchmark.json)
+
+
+## Submission playback and native follow-up
+
+The final local upload is `/Users/arvinbhangu/Desktop/myelin/submission/myelin-demo.mp4`. SHA-256 is `c30b6235ec4771d3326006fcd8f7bd5918f3f50f0200e5439aed836c9cd922b2`. The H.264 video and AAC voiceover each decode for 60.000 seconds. The file is 1,824,084 bytes and has a measured mean audio level of −16.3 dB and a peak of −1.9 dB. The local reference host label is visible. The actual spoken script is in the captions. [Captions](submission/myelin-demo.vtt) · [Receipt provenance](evidence/recording.json)
+
+In the paired ChatGPT panel select **Refresh evidence → CI incident triage · v2 → Activate → Open operator approval → Approve and apply change**. Refresh and execute **B-104** with Atlas approved. Change the repository selections to Beacon alone, select **Review scope change**, approve, refresh and execute **B-104** again. The two receipts should show **SUCCEEDED** and **DENIED**. With Beacon still enabled, **B-108** should return **ESCALATED**. [Portal evidence so far](evidence/chatgpt-live.json)
+
+For the native event test open the Dot conversation in ChatGPT web, with Myelin installed and enabled. In the Work experience use the cloud environment. Send **Monitor Myelin’s exception.detected event for the atlas repository. When an event arrives, investigate its build using Myelin’s read tools, cite the execution ID, explain the evidence, and recommend a response. Leave permissions and incidents unchanged.** The server must record an active, verified Atlas subscription. The local operator can run `node scripts/live-dot.ts --trigger --watch` on the original demo host. A matching subscription triggers one synthetic exception. Record the signed delivery, matching investigation, Dot-authored reply and Work conversation URL separately. [Official MCP Events test sequence](https://developers.openai.com/plugins/build/mcp-events) · [Dots](https://learn.chatgpt.com/docs/dots)

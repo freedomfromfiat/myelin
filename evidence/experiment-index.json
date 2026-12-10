@@ -1,0 +1,131 @@
+{
+  "environment": {
+    "node": "v24.20.0",
+    "os": "darwin 27.0.0",
+    "cpu": "Apple M1 Pro",
+    "logicalCpus": 10,
+    "ramBytes": 17179869184
+  },
+  "fixture": "fixtures/benchmark.json",
+  "fixtureSha256": "bc8487fad1c0867037435af173219ea76af12da14632ddc2260778b547eaa339",
+  "modelSettings": {
+    "individualAgent": "gpt-6.2-sol or gpt-6.2-astra, low effort, parallel tool calls enabled",
+    "compiler": "gpt-6.2-astra, medium effort, Structured Outputs",
+    "generalFallback": "gpt-6.2-astra, low effort",
+    "boundedReview": "gpt-6.2-astra, medium effort",
+    "bulk": "gpt-6.2-sol and gpt-6.2-astra at low effort plus a six-build Astra medium run"
+  },
+  "revisionNotes": "Runtime base is the available Git revision, not a claim the tree was clean. The original 20 and fault runs preceded the initial Git commit. The protected live code evolved on the initial local snapshot before it was committed at 9f71bb7. The before-scale runner first entered Git in 79d0232. Runner fingerprints identify the released, formatted reproduction scripts. The baseline CLI writes its default measurement path; use a separate checkout for repetitions. Original and repeated runs use identical fixture IDs and distinct paid responses.",
+  "results": [
+    {
+      "experiment": "individualSolInitial",
+      "path": "evidence/benchmark-20.json",
+      "at": "2026-12-10T22:00:53.914Z",
+      "runtimeBaseCommit": null,
+      "command": "npm run benchmark -- 20",
+      "runner": "scripts/bench.ts",
+      "releaseRunnerSha256": "a913a5e612172779ada9f96f346d236b8a25bded14d488a9614ac3702354951f",
+      "evidenceSha256": "079e6ca6dddfa18bcbcdafcf3eae6cf23ea54f85b443a11a164e5691db396219"
+    },
+    {
+      "experiment": "individualSolRepeat",
+      "path": "evidence/benchmark-20-repeat.json",
+      "at": "2026-12-10T22:51:38.639Z",
+      "runtimeBaseCommit": "c06300cc1c90764b043581ade03e075b3dff48c7",
+      "command": "npm run benchmark -- 20",
+      "runner": "scripts/bench.ts",
+      "releaseRunnerSha256": "a913a5e612172779ada9f96f346d236b8a25bded14d488a9614ac3702354951f",
+      "evidenceSha256": "dec5395edd3f7dae014397be4f2dd2de01114c8cb4f8b177ad85d25628113b07"
+    },
+    {
+      "experiment": "faults",
+      "path": "evidence/benchmark-faults.json",
+      "at": "2026-12-10T22:23:22.818Z",
+      "runtimeBaseCommit": null,
+      "command": "npm run benchmark:faults",
+      "runner": "scripts/bench-faults.ts",
+      "releaseRunnerSha256": "d58d69f4165e576ba099ba7f5fcc7bf0a017f91b9e8700c317a34cb4ab38f63a",
+      "evidenceSha256": "8af79a08b7fdceab9cf71d36f63db0272fdda9b344f5f6c81e053d1c086fd40f"
+    },
+    {
+      "experiment": "chatgptHeldout",
+      "path": "evidence/benchmark-chatgpt-v2.json",
+      "at": "2026-12-10T23:08:13.992Z",
+      "runtimeBaseCommit": "c06300cc1c90764b043581ade03e075b3dff48c7",
+      "command": "node scripts/chatgpt-bench.ts",
+      "runner": "scripts/chatgpt-bench.ts",
+      "releaseRunnerSha256": "de6d0110a4eb37eda247b370af92f2e5c3428adfa392cf338941e48758552d58",
+      "evidenceSha256": "f0aed6925c175a4900c88671a830aec13fa7721974b22b2b554ba74dc1d02217"
+    },
+    {
+      "experiment": "capturedPhases",
+      "path": "evidence/phase-profile.json",
+      "at": "2026-12-10T23:27:51.892Z",
+      "runtimeBaseCommit": "79d0232ea7f8e8463728829c11ba0e66d1caf995",
+      "command": "node scripts/frontier-phases.ts",
+      "runner": "scripts/frontier-phases.ts",
+      "releaseRunnerSha256": "1547b820b1a6264d83b8e7a3e39db613c4be296d5eb7a761b2ca2bf4355860de",
+      "evidenceSha256": "516f251dc4d6c0b0cbccd6360112ff96e269c88646288502c4a22e911f563076"
+    },
+    {
+      "experiment": "scalingBefore",
+      "path": "evidence/runtime-initial.json",
+      "at": "2026-12-10T23:21:54.808Z",
+      "runtimeBaseCommit": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+      "command": "node scripts/frontier-runtime.ts initial",
+      "runner": "scripts/frontier-runtime.ts",
+      "releaseRunnerSha256": "04ef085d4b551c13964f9c376cd1106d2f9dfe91b47d182c35e9e808e2af24d2",
+      "evidenceSha256": "3cf4d49f913dd12561a3a1c9c81bf18278b942a50d4a18262082c829aeab2237"
+    },
+    {
+      "experiment": "scalingAfter",
+      "path": "evidence/runtime-prepared.json",
+      "at": "2026-12-10T23:23:55.529Z",
+      "runtimeBaseCommit": "79d0232ea7f8e8463728829c11ba0e66d1caf995",
+      "command": "node scripts/frontier-runtime.ts prepared",
+      "runner": "scripts/frontier-runtime.ts",
+      "releaseRunnerSha256": "04ef085d4b551c13964f9c376cd1106d2f9dfe91b47d182c35e9e808e2af24d2",
+      "evidenceSha256": "94f93da78cdb6dd95f2134c8d7084564ff013440c163065d84fcd7e794ef9683"
+    },
+    {
+      "experiment": "strongBatch",
+      "path": "evidence/batched-agent.json",
+      "at": "2026-12-10T23:22:58.799Z",
+      "runtimeBaseCommit": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+      "command": "node scripts/frontier-batch.ts",
+      "runner": "scripts/frontier-batch.ts",
+      "releaseRunnerSha256": "660d8d023834cde0a2d7266f5adc8470f85223a23da914b33daa9dc5cc533179",
+      "evidenceSha256": "d3888f1615ee921cc108cd2b4c7cbdad152e619480357e67a0375f2b23e08775"
+    },
+    {
+      "experiment": "boundedRoute",
+      "path": "evidence/routed-lifecycle.json",
+      "at": "2026-12-10T23:24:44.232Z",
+      "runtimeBaseCommit": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+      "command": "node scripts/frontier-routing.ts",
+      "runner": "scripts/frontier-routing.ts",
+      "releaseRunnerSha256": "9955608ea635a96854503f1f80c2cd472d77d8e8cc78ed12542545f80ae69c2b",
+      "evidenceSha256": "68e099a34af90d95428676037848290ecc617c96e93dfc92859083c1cec0829b"
+    },
+    {
+      "experiment": "resilience",
+      "path": "evidence/frontier-resilience.json",
+      "at": "2026-12-10T23:25:03.610Z",
+      "runtimeBaseCommit": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+      "command": "node scripts/frontier-resilience.ts",
+      "runner": "scripts/frontier-resilience.ts",
+      "releaseRunnerSha256": "b59c3445d816d1fb791bfea1c7a5c894a000578cb3b7e6a878d8f2cfda2db784",
+      "evidenceSha256": "68e5c698b42bb11775b671b5f8421b767e1123d041fc943bfc78d037f6522ca3"
+    },
+    {
+      "experiment": "costModel",
+      "path": "evidence/amortization.json",
+      "at": "2026-12-10T23:26:51.391Z",
+      "runtimeBaseCommit": "79d0232ea7f8e8463728829c11ba0e66d1caf995",
+      "command": "node scripts/frontier-economics.ts",
+      "runner": "scripts/frontier-economics.ts",
+      "releaseRunnerSha256": "da92a56d76c7e6cd56e8975a1f7f3645e74a91ceb5442b8ed0c3224669fd4a92",
+      "evidenceSha256": "9c733c5efe6cb4d8062a2844b4cf6dbef5a88d96366d4c4b7347473e59856514"
+    }
+  ]
+}
