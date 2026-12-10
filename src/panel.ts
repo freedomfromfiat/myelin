@@ -6,9 +6,9 @@ import {
   type OpenAIUiResourceMetadata,
 } from '@openai/mcp-extensions/server'
 import { z } from 'zod'
-import { capability, receipt } from './capabilities.ts'
+import { inspectCapability, receipt } from './capabilities.ts'
 import { trace, Repo } from './tools.ts'
-import { authorized, type Actor, type Store } from './store.ts'
+import { authorized, Stop, type Actor, type Store } from './store.ts'
 import type { ToolRegistrar } from './mcp.ts'
 import { KeySchema, CapabilitySchema, ReceiptSchema, Loose } from './contracts.ts'
 export const panelUri = 'ui://myelin/capability-review-v1'
@@ -29,6 +29,7 @@ export const PanelData = z.object({
   source: z
     .object({
       traceId: z.string(),
+      acquisition: z.string(),
       buildId: z.string(),
       closed: z.string().nullable(),
       observations: z.array(Loose),
@@ -53,27 +54,44 @@ export function panelData(
   origin?: string,
 ) {
   const catalog = s.all(
-    'SELECT id AS capabilityId,version,state FROM caps ORDER BY CASE id WHEN ? THEN 0 ELSE 1 END, version DESC',
+    "SELECT id AS capabilityId,version,state FROM caps WHERE ?='operator' OR (state='ACTIVE' AND EXISTS (SELECT 1 FROM json_each(caps.scope) JOIN grants ON grants.repo=json_each.value WHERE actor=? AND enabled=1)) ORDER BY CASE id WHEN ? THEN 0 ELSE 1 END, version DESC",
+    actor,
+    actor,
     'cap_triage',
   )
   const k = selection ?? catalog[0]
-  const c = k ? capability(s, { capabilityId: k.capabilityId, version: k.version }) : null
+  const c = k
+    ? inspectCapability(s, actor, { capabilityId: k.capabilityId, version: k.version })
+    : null
   let source = null
   if (c) {
     // Only expose source observations when the viewing principal can read their repository.
-    const t = trace(s, 'operator', c.artifact.provenance.traceId)
-    const b = s.one('SELECT repo FROM builds WHERE id=?', t.buildId)
     try {
+      const t = trace(s, actor, c.artifact.provenance.traceId)
+      const b = s.one('SELECT repo FROM builds WHERE id=?', t.buildId)
       if (b) {
         authorized(s, actor, b.repo, actor === 'operator' ? c.artifact.resourceScope : c.scope)
+        let acquisition = 'Recorded MCP investigation'
+        const proofPath = new URL('../evidence/chatgpt-live.json', import.meta.url)
+        if (existsSync(proofPath)) {
+          const proof = JSON.parse(readFileSync(proofPath, 'utf8'))
+          if (
+            proof.source.traceId === t.traceId &&
+            proof.artifact.provenance.traceHash === c.artifact.provenance.traceHash
+          )
+            acquisition = 'ChatGPT · authenticated MCP'
+        }
         source = {
+          acquisition,
           traceId: t.traceId,
           buildId: t.buildId,
           closed: t.closed,
           observations: t.observations,
         }
       }
-    } catch {}
+    } catch (error) {
+      if (!(error instanceof Stop && error.status === 'DENIED')) throw error
+    }
   }
   const receipts = c
     ? s
@@ -94,17 +112,19 @@ export function panelData(
         })
     : []
   let benchmark = null
-  const file = new URL('../evidence/benchmark-20.json', import.meta.url)
-  if (c && existsSync(file)) {
+  for (const name of ['benchmark-20.json', 'benchmark-chatgpt-v2.json']) {
+    const file = new URL('../evidence/' + name, import.meta.url)
+    if (!c || !existsSync(file)) continue
     const b = JSON.parse(readFileSync(file, 'utf8'))
-    if (b.artifactHash === c.artifact.contentHash)
-      benchmark = {
-        caseCount: b.caseCount,
-        at: b.at,
-        arms: b.arms,
-        lifecycle: b.lifecycle,
-        artifactHash: b.artifactHash,
-      }
+    if (b.artifactHash !== c.artifact.contentHash) continue
+    benchmark = {
+      caseCount: b.caseCount,
+      at: b.at,
+      arms: b.arms,
+      lifecycle: b.lifecycle,
+      artifactHash: b.artifactHash,
+    }
+    break
   }
   let eventProof = null
   const proofFile = new URL('../evidence/event-delivery.json', import.meta.url)

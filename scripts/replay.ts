@@ -34,14 +34,15 @@ export function importTrace(s: Store, t: ReturnType<typeof trace>) {
   }
   insist(hash(trace(s, 'operator', t.traceId)) === hash(t), 'stored_trace_integrity')
 }
-export function importCandidate(s: Store, objective: 'triage' | 'classify') {
-  const file = JSON.parse(
-    readFileSync(new URL('../evidence/cap_' + objective + '-v1.json', import.meta.url), 'utf8'),
-  )
+export function importCandidate(s: Store, objective: 'triage' | 'classify', version: 1 | 2 = 1) {
+  insist(version === 1 || objective === 'triage', 'unsupported_recorded_version')
+  const path =
+    version === 2 ? '../evidence/chatgpt-live.json' : '../evidence/cap_' + objective + '-v1.json'
+  const file = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
   const { contentHash, ...body } = file.artifact as Artifact
   insist(
     body.id === 'cap_' + objective &&
-      body.version === 1 &&
+      body.version === version &&
       hash(body) === contentHash &&
       hash(file.source) === body.provenance.traceHash,
     'evidence_integrity',
@@ -70,8 +71,8 @@ export function importCandidate(s: Store, objective: 'triage' | 'classify') {
   })
   return k
 }
-export async function prepare(s: Store, objective: 'triage' | 'classify') {
-  const k = importCandidate(s, objective)
+export async function prepare(s: Store, objective: 'triage' | 'classify', version: 1 | 2 = 1) {
+  const k = importCandidate(s, objective, version)
   if (capability(s, k).state === 'DRAFT') {
     const v = await validate(s, 'operator', k)
     insist(v.passed, 'independent_validation_failed')

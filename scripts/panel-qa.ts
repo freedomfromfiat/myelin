@@ -72,7 +72,6 @@ try {
     })),
     pageErrors: errors,
     overflow,
-    chatgptHost: 'unverified',
   }
   writeFileSync('evidence/panel-qa.json', JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify(result))

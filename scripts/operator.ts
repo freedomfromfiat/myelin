@@ -15,6 +15,13 @@ switch (action) {
     console.log('Single-use code for the Myelin OAuth consent page (expires in five minutes)')
     console.log(pairing(s))
     process.exit(0)
+  case 'connection':
+    result = s.one("SELECT name FROM sqlite_master WHERE type='table' AND name='connection_checks'")
+      ? s.all(
+          'SELECT at,route,status,rpc,tool,trace FROM connection_checks ORDER BY seq DESC LIMIT 30',
+        )
+      : []
+    break
   case 'list':
     result = s.all('SELECT id,version,state,scope,digest FROM caps ORDER BY id,version')
     break

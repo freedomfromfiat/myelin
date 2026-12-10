@@ -13,6 +13,7 @@ async function server() {
   const s = new Store(':memory:')
   await prepare(s, 'triage')
   const { app } = httpApp(s, issuer)
+  assert.equal(app.get('trust proxy'), 'loopback')
   const server = await new Promise<ReturnType<typeof app.listen>>((resolve, reject) => {
     const listener = app.listen(0, '127.0.0.1', () => resolve(listener))
     listener.once('error', reject)
@@ -168,6 +169,11 @@ test('OAuth discovery, PKCE, audience validation, explicit approval, event catal
     const unsupported = await fetch(h.base + '/mcp')
     assert.equal(unsupported.status, 405)
     assert.equal(unsupported.headers.get('allow'), 'POST')
+    assert.equal(
+      h.s.one("SELECT status FROM connection_checks WHERE route='/operator/mcp' ORDER BY seq DESC")
+        ?.status,
+      401,
+    )
     const prm = await (
       await fetch(h.base + '/.well-known/oauth-protected-resource/operator/mcp')
     ).json()

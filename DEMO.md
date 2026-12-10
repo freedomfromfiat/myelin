@@ -1,12 +1,12 @@
 # Demonstrate Myelin in one minute
 
-**Reason once. Execute at scale.** The recording uses the actual MCP Apps reference bridge in Chrome, a previously captured Sol trace and its generated Astra artifact. Validation, activation, fresh executions and the scope change ran against a disposable database. The recorded webhook delivery came from a separate receiver test. The voiceover is synthesized. [60-second video](submission/myelin-demo.mp4) · [Captions](submission/myelin-demo.vtt) · [Recording receipts](evidence/recording.json)
+**Reason once. Execute at scale.** The recording uses the actual MCP Apps reference bridge in Chrome, the actual paired ChatGPT B-101 trace and its generated Astra v2 artifact. Validation, activation, fresh executions and the scope change ran against a disposable database. The recorded webhook delivery came from a separate receiver test. The voiceover is synthesized. [60-second video](submission/myelin-demo.mp4) · [Captions](submission/myelin-demo.vtt) · [Recording receipts](evidence/recording.json)
 
 ## Presenter script
 
 | Time | Show | Say |
 | --- | --- | --- |
-| 0–9 s | With the private ChatGPT plugin installed, show its completed B-101 tool calls. The supplied recording opens on the actual stored source trace. | “Why should an agent rediscover the same procedure? Sol read build 101, classified the failure and found its incident. Myelin captured those calls.” |
+| 0–9 s | Show ChatGPT’s completed B-101 tool calls. The supplied recording opens on that exact stored trace, labeled **ChatGPT · authenticated MCP**. | “Why should an agent rediscover the same procedure? ChatGPT read build 101, classified the failure and found its incident. Myelin captured those calls.” |
 | 9–17 s | In **Graph**, select the build node, then the signature branch. The source trace and generated node fields are inspectable. | “Astra compiled that trace into this graph. The build ID is an input. Known signatures branch on current incident state. Unfamiliar signatures escalate.” |
 | 17–26 s | Show **Validation**, then the activation preview and operator approval. | “Eleven independent fixtures checked both repositories, unfamiliar signatures and denied access. The operator reviews this exact version and authorizes Atlas.” |
 | 26–38 s | Execute B-104. Open its persisted recommendation, then show the measured comparison. | “A new build gets a verified recommendation. Across twenty held-out builds, both systems completed fifteen, escalated three and denied two. Sol made fifty-eight model calls. The compiled worker made zero.” |
@@ -14,7 +14,7 @@
 | 49–56 s | Execute B-108 in Beacon. Open **Receipts**. Show the separately labeled signed event test. If the actual Dot ran, show its investigation and thread. | “A new Beacon fingerprint escalates. Separately, an HTTPS receiver verified the signed event and its retry.” |
 | 56–60 s | Display **Myelin — Reason once. Execute at scale. Make intelligence compound.** | “OpenAI is scaling the production of intelligence. Myelin scales its utilization.” |
 
-For a live event whose investigator has responded, replace the receiver sentence with the actual Dot’s evidence. The reference-host recording and HTTPS delivery evidence are the verified fallbacks. [Hosted agent capture](evidence/hosted-mcp.json) · [Event evidence](evidence/event-delivery.json)
+For a live event whose investigator has responded, replace the receiver sentence with the actual Dot’s evidence. The paired ChatGPT panel also opened the real native resource, refreshed through its app-only tool and executed B-104. [Live ChatGPT evidence](evidence/chatgpt-live.json) [Hosted agent capture](evidence/hosted-mcp.json) · [Event evidence](evidence/event-delivery.json)
 
 ## Exact ChatGPT prompts
 
@@ -79,13 +79,19 @@ B-304 contains the unknown `NOVA-10` fingerprint. Look for a verified webhook de
 | Stop new model charges | `touch .myelin/STOP_BILLING`. Existing compiled execution, validation and the offline replay continue. |
 | Reproduce the video | On macOS with Chrome, the Samantha voice, `ffmpeg` and `ffprobe`, run `npm run demo:record`. Use `MYELIN_FFMPEG` and `MYELIN_FFPROBE` for explicit binary paths. The recorder asserts media duration, renders the panel through the MCP bridge and saves the actual receipt IDs. |
 
+To trigger and collect a live subscribed Dot test from the paired deployment, use `node scripts/live-dot.ts --trigger --watch`. It waits for an authorized Atlas subscription and suppresses duplicate trigger events. Rerun it after the Dot responds to collect matching MCP read traces.
+
+The ChatGPT acquisition has trace ID `tr_2baaafa5-a022-4bb6-bd03-4aed2415b7ea`. Use `npm run prepare-demo -- --chatgpt` to revalidate and review the same v2 artifact in a fresh workspace.
+
 A hosted OpenAI trace can also be collected with `node scripts/hosted-mcp.ts HTTPS_MCP_URL` while this checkout serves that endpoint. It is billable and writes `evidence/hosted-mcp.json`. To reproduce the independent webhook test, set `MYELIN_CLOUDFLARED` to a working cloudflared binary and run `node scripts/event-proof.ts`. The script runs a temporary challenge receiver, verifies signatures, exercises 503 → 200, unsubscribes and closes the receiver. Append `--investigate` to have the verified delivery itself trigger a bounded Astra review through MCP. [Actual event-triggered investigation](evidence/event-investigation.json) [Live MCP demonstration](evidence/live-mcp-demo.json)
 
 ## Numbers to use on stage
 
 - **15 completed out of 20**, with three unresolved escalations and two correct denials in each full-size arm. Zero incorrect outcomes.
-- **58 Sol requests versus zero worker requests.** Median task wall time was 4.45 seconds for Sol, 7.84 ms for the compiled path and 3.79 ms for the handwritten path.
+- **58 Sol requests versus zero worker requests.** In the first trial median task wall time was 4.45 seconds for Sol, 7.84 ms for compiled v1 and 3.79 ms for the handwritten path. The separately measured ChatGPT-derived v2 had a 1.41 ms worker median.
 - **3.89× as many correct completions per 1,000 billed tokens** across the measured full lifecycle as the conventional Sol agent. Capture, compilation, validation and three unresolved Astra fallback investigations are included.
 - **$0.084170 full lifecycle versus $0.086182 conventional.** The small cost difference and the measured 19-task break-even estimate depend on the observed exception mix. [Per-case and aggregate results](evidence/benchmark-20.json)
+
+The recording uses the real ChatGPT-derived v2 worker trial and the first measured Sol comparison. The complete lifecycle headline uses the separately measured v1 acquisition, whose worker-side API usage is fully observable. A separate final-code repeat on the same 20 builds produced the same 15 completions, three escalations and two denials, with 59 Sol requests and zero compiled worker requests. [Repetition](evidence/benchmark-20-repeat.json)
 
 The training builds are B-101 and B-102. Independent validation uses B-201 through B-207 plus boundary, permission and malformed cases. B-301 through B-320 are held out for benchmarking. Public MCP schema validation rejects malformed tool arguments directly. Interpreter validation additionally checks the malformed-input outcome. [Validation fixtures](fixtures/validation.json) · [Held-out answers](fixtures/benchmark.json)

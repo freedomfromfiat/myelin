@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-10T22:45:28.540Z",
+  "at": "2026-12-10T23:11:43.372Z",
   "boundary": "Application Responses ledger. Separate Codex development usage is unavailable.",
   "configuredCeilingUsd": 25,
-  "requests": 146,
-  "observed": 146,
+  "requests": 232,
+  "observed": 232,
   "rejected": 0,
   "uncertainOrReserved": 0,
-  "estimatedUsd": 0.521894,
+  "estimatedUsd": 0.787884,
   "outstandingReservationUsd": 0,
   "byPurpose": {
     "baseline": {
-      "requests": 72,
-      "observed": 72,
+      "requests": 131,
+      "observed": 131,
       "rejected": 0,
       "uncertainOrReserved": 0,
-      "estimatedUsd": 0.106718,
+      "estimatedUsd": 0.194132,
       "outstandingReservationUsd": 0
     },
     "bounded_exception_review": {
@@ -34,19 +34,19 @@
       "outstandingReservationUsd": 0
     },
     "compile": {
-      "requests": 5,
-      "observed": 5,
+      "requests": 6,
+      "observed": 6,
       "rejected": 0,
       "uncertainOrReserved": 0,
-      "estimatedUsd": 0.116192,
+      "estimatedUsd": 0.142592,
       "outstandingReservationUsd": 0
     },
     "exception_reinvestigation": {
-      "requests": 12,
-      "observed": 12,
+      "requests": 21,
+      "observed": 21,
       "rejected": 0,
       "uncertainOrReserved": 0,
-      "estimatedUsd": 0.070848,
+      "estimatedUsd": 0.123984,
       "outstandingReservationUsd": 0
     },
     "fault_baseline": {
@@ -66,11 +66,11 @@
       "outstandingReservationUsd": 0
     },
     "same_model_baseline": {
-      "requests": 31,
-      "observed": 31,
+      "requests": 48,
+      "observed": 48,
       "rejected": 0,
       "uncertainOrReserved": 0,
-      "estimatedUsd": 0.17996,
+      "estimatedUsd": 0.279,
       "outstandingReservationUsd": 0
     }
   }

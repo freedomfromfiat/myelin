@@ -12,7 +12,7 @@ import { startConsole } from './console.ts'
 const work = mkdtempSync(join(tmpdir(), 'myelin-record-')),
   db = join(work, 'record.sqlite'),
   s = new Store(db)
-const k = importCandidate(s, 'triage')
+const k = importCandidate(s, 'triage', 2)
 assert.equal((await validate(s, 'operator', k)).passed, true)
 const ffmpeg = process.env.MYELIN_FFMPEG || 'ffmpeg',
   ffprobe = process.env.MYELIN_FFPROBE || 'ffprobe'
@@ -20,7 +20,7 @@ const segments = [
   [
     0,
     9,
-    'Why should an agent rediscover the same procedure? These are Sol’s recorded MCP calls. It read build one oh one, classified the failure, and found its incident.',
+    'Why should an agent rediscover the same procedure? These are Chat G P T’s recorded M C P calls. It read build one oh one, classified the failure, and found its incident.',
   ],
   [
     9,
@@ -45,7 +45,7 @@ const segments = [
   [
     49,
     56,
-    'A new Beacon fingerprint escalates. Separately, an HTTPS receiver verified the signed event and its retry.',
+    'A new Beacon fingerprint escalates. In a separate test, a signed event triggered an Astra investigation.',
   ],
   [56, 60, 'OpenAI is scaling the production of intelligence. Myelin scales its utilization.'],
 ] as const
@@ -264,9 +264,10 @@ try {
     recordedAt: now(),
     host: 'Myelin local host using the official MCP Apps AppBridge in Chrome',
     source:
-      'Actual previously captured Sol MCP trace and Astra artifact; validation and UI actions executed in a fresh synthetic database.',
+      'Actual previously captured authenticated ChatGPT MCP trace and its Astra-compiled v2 artifact. Validation and UI actions ran in a fresh synthetic database.',
     narration: 'macOS Samantha synthesized voice',
-    chatgptHost: 'unverified',
+    chatgptHost:
+      'Verified separately through OAuth, actual trace calls, the native resource, app-only refresh and a panel execution receipt.',
     dotHandling: 'unverified',
     capturedFrames: used.length,
     media,

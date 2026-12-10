@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T22:45:31.042Z",
+  "at": "2026-12-10T23:13:42.008Z",
   "transport": "Streamable HTTP",
   "url": "https://genres-communities-boulder-hill.trycloudflare.com/mcp",
   "server": {
@@ -19,7 +19,7 @@
     "open_myelin",
     "inspect_workspace"
   ],
-  "traceId": "tr_67ab58c5-fd66-4458-a7cc-51a40a76733d",
+  "traceId": "tr_2ad49a17-1aaa-4c68-83a4-809cd4aae928",
   "signature": {
     "known": true,
     "classification": "type_error",
@@ -30,15 +30,15 @@
     "incidentId": "I-71"
   },
   "source": {
-    "traceId": "tr_67ab58c5-fd66-4458-a7cc-51a40a76733d",
+    "traceId": "tr_2ad49a17-1aaa-4c68-83a4-809cd4aae928",
     "actor": "demo",
     "objective": "triage",
     "buildId": "B-101",
-    "created": "2026-12-10T22:45:30.155Z",
-    "closed": "2026-12-10T22:45:31.005Z",
+    "created": "2026-12-10T23:13:41.640Z",
+    "closed": "2026-12-10T23:13:41.980Z",
     "observations": [
       {
-        "seq": 18,
+        "seq": 24,
         "op": "read_build",
         "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
         "schemaVersion": 1,
@@ -55,11 +55,11 @@
         },
         "dependencies": [],
         "outcome": "SUCCEEDED",
-        "at": "2026-12-10T22:45:30.398Z",
-        "durationMs": 0.4196670000019367
+        "at": "2026-12-10T23:13:41.785Z",
+        "durationMs": 0.7966669999950682
       },
       {
-        "seq": 19,
+        "seq": 25,
         "op": "lookup_error_signature",
         "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
         "schemaVersion": 1,
@@ -73,14 +73,14 @@
           "fingerprint": "TS2322"
         },
         "dependencies": [
-          18
+          24
         ],
         "outcome": "SUCCEEDED",
-        "at": "2026-12-10T22:45:30.516Z",
-        "durationMs": 0.4032500000030268
+        "at": "2026-12-10T23:13:41.863Z",
+        "durationMs": 1.0070829999967827
       },
       {
-        "seq": 20,
+        "seq": 26,
         "op": "find_existing_incident",
         "contract": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557",
         "schemaVersion": 1,
@@ -93,16 +93,16 @@
           "incidentId": "I-71"
         },
         "dependencies": [
-          18
+          24
         ],
         "outcome": "SUCCEEDED",
-        "at": "2026-12-10T22:45:30.676Z",
-        "durationMs": 0.15683400000125403
+        "at": "2026-12-10T23:13:41.924Z",
+        "durationMs": 0.4107499999954598
       }
     ]
   },
   "receipt": {
-    "executionId": "ex_6a0be7b9-f5bc-4a68-b014-113288aaf650",
+    "executionId": "ex_46ae439d-81b9-49cf-9705-8ca6c62a5f58",
     "capabilityId": "cap_triage",
     "version": 1,
     "artifactHash": "c420bbd553691b6015ce6ee0764379960a76dd1d1f029b59c38b989b16fd21c2",
@@ -110,7 +110,7 @@
     "buildId": "B-105",
     "repo": "atlas",
     "eventId": null,
-    "at": "2026-12-10T22:45:31.300Z",
+    "at": "2026-12-10T23:13:42.153Z",
     "result": {
       "status": "SUCCEEDED",
       "action": "LINK_INCIDENT",
@@ -122,38 +122,38 @@
       {
         "node": "build",
         "op": "read_build",
-        "ms": 0.16287499999452848
+        "ms": 0.37854199999856064
       },
       {
         "node": "signature",
         "op": "lookup_error_signature",
-        "ms": 0.12770799999998417
+        "ms": 0.2876669999968726
       },
       {
         "node": "check_known",
         "op": "branch",
-        "ms": 0.009458000000449829
+        "ms": 0.013082999998005107
       },
       {
         "node": "incident",
         "op": "find_existing_incident",
-        "ms": 0.07070899999962421
+        "ms": 0.13095800000155577
       },
       {
         "node": "check_incident",
         "op": "branch",
-        "ms": 0.0035829999978886917
+        "ms": 0.016042000002926216
       },
       {
         "node": "link_incident",
         "op": "finish",
-        "ms": 0.14720800000213785
+        "ms": 0.30170799999905284
       }
     ],
     "toolCalls": 3,
     "workerModelCalls": 0,
     "buildVersion": 1,
-    "ms": 3.3265420000025188,
+    "ms": 7.267083000006096,
     "exception": null
   },
   "entrypoint": {
@@ -176,7 +176,7 @@
   "panel": {
     "uri": "ui://myelin/capability-review-v1",
     "mimeType": "text/html;profile=mcp-app",
-    "bytes": 546453
+    "bytes": 546514
   },
   "pages": {
     "/": 200,
@@ -199,5 +199,5 @@
     }
   },
   "client": "Official TypeScript MCP client",
-  "chatgptWeb": "unverified"
+  "verificationBoundary": "Official TypeScript MCP client. Separate ChatGPT host evidence is in chatgpt-live.json."
 }

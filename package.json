@@ -23,7 +23,8 @@
     "qa:panel": "npm run panel:build && node scripts/panel-qa.ts",
     "benchmark:faults": "node scripts/bench-faults.ts",
     "qa:negative": "node scripts/negative-evidence.ts",
-    "demo:record": "npm run panel:build && node scripts/record.ts"
+    "demo:record": "npm run panel:build && node scripts/record.ts",
+    "qa:oauth-browser": "node scripts/oauth-browser-qa.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.5.0",

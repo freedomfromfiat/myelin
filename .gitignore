@@ -6,3 +6,12 @@ node_modules/
 .DS_Store
 .myelin/
 *.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+*.log
+.cloudflared/
+submission/*.mp4
+submission/*.mov

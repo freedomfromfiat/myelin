@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T22:45:32.095Z",
+  "at": "2026-12-10T23:12:39.577Z",
   "surface": "Official MCP Apps AppBridge in Chrome, isolated local operator",
   "viewports": [
     1000,
@@ -15,17 +15,16 @@
   ],
   "receipts": [
     {
-      "id": "ex_f2543969-5c20-49da-a039-0f64cbbf8e33",
+      "id": "ex_c10c49f5-e16a-4ad1-8e1b-bcbada7f9254",
       "build": "B-104",
       "status": "SUCCEEDED"
     },
     {
-      "id": "ex_25d730e3-050a-4e74-903b-c7f96740e217",
+      "id": "ex_dae64e54-af01-464d-ada9-a56ebdfad1f8",
       "build": "B-104",
       "status": "DENIED"
     }
   ],
   "pageErrors": [],
-  "overflow": false,
-  "chatgptHost": "unverified"
+  "overflow": false
 }

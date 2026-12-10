@@ -84,7 +84,7 @@ try {
       pages,
       protectedEndpoint: { status: protectedResponse.status, challenge, metadata },
       client: 'Official TypeScript MCP client',
-      chatgptWeb: 'unverified',
+      verificationBoundary: 'Official TypeScript MCP client. Separate ChatGPT host evidence is in chatgpt-live.json.',
     }
     writeFileSync('evidence/https-deployment.json', JSON.stringify(proof, null, 2) + '\n')
   }

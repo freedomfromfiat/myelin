@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { compile } from '../src/compiler.ts'
+import { panelData } from '../src/panel.ts'
 import { checkGraph } from '../src/ir.ts'
 import { Store, hash } from '../src/store.ts'
 import { prepare, importCandidate } from '../scripts/replay.ts'
@@ -405,6 +406,23 @@ test('an escalation rechecks current access before returning evidence and persis
     assert.deepEqual(r.steps, [])
     assert.deepEqual(r.exception?.permittedNextSteps, ['request_authorized_review'])
     assert.deepEqual(receipt(s, 'reader', r.executionId).result, r.result)
+  } finally {
+    s.db.close()
+  }
+})
+
+test('public review shares approved graphs and keeps operator traces and inactive candidates private', async () => {
+  const s = new Store(':memory:')
+  try {
+    importCandidate(s, 'triage')
+    assert.equal(panelData(s, 'demo').catalog.length, 0)
+    assert.throws(() => panelData(s, 'demo', key), /capability_unavailable/)
+    await prepare(s, 'triage')
+    assert.equal(panelData(s, 'demo').selected?.state, 'ACTIVE')
+    assert.equal(panelData(s, 'demo').source, null)
+    assert.equal(panelData(s, 'operator').source?.traceId, source.source.traceId)
+    s.run("UPDATE grants SET enabled=0 WHERE actor='demo'")
+    assert.equal(panelData(s, 'demo').catalog.length, 0)
   } finally {
     s.db.close()
   }

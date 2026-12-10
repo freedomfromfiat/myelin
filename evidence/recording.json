@@ -1,11 +1,11 @@
 {
-  "recordedAt": "2026-12-10T22:33:28.992Z",
+  "recordedAt": "2026-12-10T23:10:21.466Z",
   "host": "Myelin local host using the official MCP Apps AppBridge in Chrome",
-  "source": "Actual previously captured Sol MCP trace and Astra artifact; validation and UI actions executed in a fresh synthetic database.",
+  "source": "Actual previously captured authenticated ChatGPT MCP trace and its Astra-compiled v2 artifact. Validation and UI actions ran in a fresh synthetic database.",
   "narration": "macOS Samantha synthesized voice",
-  "chatgptHost": "unverified",
+  "chatgptHost": "Verified separately through OAuth, actual trace calls, the native resource, app-only refresh and a panel execution receipt.",
   "dotHandling": "unverified",
-  "capturedFrames": 49,
+  "capturedFrames": 52,
   "media": {
     "programs": [],
     "streams": [
@@ -22,22 +22,22 @@
     ],
     "format": {
       "duration": "60.000000",
-      "size": "1813850"
+      "size": "1824084"
     }
   },
   "outcomes": [
     {
-      "executionId": "ex_42bd0026-4576-4f9c-83dd-b85e50e68ba5",
+      "executionId": "ex_ce5d2acf-3e8c-4126-b4a6-f29ac76beecb",
       "buildId": "B-104",
       "status": "SUCCEEDED"
     },
     {
-      "executionId": "ex_861b088d-59e8-4ddb-838f-aa54143c71c9",
+      "executionId": "ex_9ef22c04-3d16-4c6c-b3db-60e4d13fd672",
       "buildId": "B-104",
       "status": "DENIED"
     },
     {
-      "executionId": "ex_4c4b8d2f-99ef-47c1-9442-ca9202715811",
+      "executionId": "ex_9c322341-6459-47db-bff9-c876ea5b15aa",
       "buildId": "B-108",
       "status": "ESCALATED"
     }

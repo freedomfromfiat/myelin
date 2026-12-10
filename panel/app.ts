@@ -83,9 +83,11 @@ function graph() {
 function provenance() {
   const source = data!.source
   if (!source)
-    return '<section class="card"><h2>Source trace</h2><p>Source observations are outside this repository scope.</p></section>'
+    return '<section class="card"><h2>Source trace</h2><p>Source observations require access to the originating trace and repository.</p></section>'
   return (
-    '<section class="card source"><h2>Source trace</h2><p class="sub mono receipt-id">' +
+    '<section class="card source"><h2>Source trace</h2><p class="sub">' +
+    esc(source.acquisition) +
+    '</p><p class="sub mono receipt-id">' +
     esc(source.traceId) +
     '</p><p>' +
     esc(source.buildId) +

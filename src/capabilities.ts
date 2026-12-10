@@ -55,6 +55,20 @@ export function capability(s: Store, k: Key): Capability {
     validation: row.validation ? JSON.parse(row.validation) : null,
   }
 }
+export function inspectCapability(s: Store, actor: Actor, k: Key) {
+  const c = capability(s, k)
+  if (actor !== 'operator') {
+    const canRead =
+      c.state === 'ACTIVE' &&
+      c.scope.some(
+        (repo) =>
+          c.artifact.resourceScope.includes(repo) &&
+          s.one('SELECT enabled FROM grants WHERE actor=? AND repo=?', actor, repo)?.enabled === 1,
+      )
+    insist(canRead, 'capability_unavailable', 'DENIED')
+  }
+  return c
+}
 export function currentContracts(a: Artifact) {
   for (const [op, digest] of Object.entries(a.toolContracts))
     insist(contracts[op] === digest, 'tool_contract_changed', 'ESCALATED')

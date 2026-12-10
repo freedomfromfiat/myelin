@@ -59,12 +59,15 @@ const esc = (s: unknown) =>
     /[&<>"']/g,
     (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[t]!,
   )
-function page(res: Response, title: string, body: string) {
+function page(res: Response, title: string, body: string, allowChatGptReturn = false) {
+  const formDestinations = allowChatGptReturn ? "'self' https://chatgpt.com" : "'self'"
   res.set({
     'Cache-Control': 'no-store',
     'Referrer-Policy': 'same-origin',
     'Content-Security-Policy':
-      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+      "default-src 'none'; style-src 'unsafe-inline'; form-action " +
+      formDestinations +
+      "; frame-ancestors 'none'; base-uri 'none'",
     'X-Content-Type-Options': 'nosniff',
   })
   res
@@ -208,6 +211,7 @@ export function installOAuth(app: Express, s: Store, origin: string) {
         '<p>ChatGPT is requesting access to your synthetic repositories and Myelin capability controls. Changes require separate review. This connection expires in four hours.</p><p>In the repository terminal run <code>npm run operator -- pairing</code>, then enter the single-use code below.</p><form method="post" action="/link"><input type="hidden" name="flow" value="' +
           esc(flow) +
           '"><label>Pairing code<input type="password" name="code" autocomplete="one-time-code" required></label><button>Authorize ChatGPT</button></form>',
+        true,
       )
     },
     async challengeForAuthorizationCode(client, code) {

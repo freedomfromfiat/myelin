@@ -1,0 +1,25 @@
+{
+  "asOf": "2026-12-10T22:57:00.675Z",
+  "lastCodexCounterAt": "2026-12-10T22:56:17.014Z",
+  "threadId": "01a261e1-0d3e-7422-8283-7a27629127e0",
+  "model": "gpt-6.2-astra",
+  "largestObservedRequestInput": 243018,
+  "counters": {
+    "input": 35190626,
+    "cached": 34764284,
+    "cacheWrites": 414055,
+    "output": 171645,
+    "reasoningWithinOutput": 53769
+  },
+  "codexStandardUsd": {
+    "allWrites30m": 25.01036,
+    "allWrites12h": 29.15091
+  },
+  "applicationUsd": 0.761484,
+  "combinedStandardUsd": {
+    "allWrites30m": 25.771844,
+    "allWrites12h": 29.912394
+  },
+  "basis": "Observed counters for this development thread and application ledger. Codex service tier and cache-write TTL breakdown are absent from the thread. Both scenarios use public standard-tier short-context rates. Billed reasoning is already included in output. Other threads and actual organization charges are outside this estimate.",
+  "pricing": "https://developers.openai.com/api/docs/pricing"
+}

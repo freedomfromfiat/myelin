@@ -2,7 +2,7 @@ import { McpServer, type ServerContext } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { investigate, Investigation } from './exception.ts'
 import { compile } from './compiler.ts'
-import { capability, validate, receipt, run } from './capabilities.ts'
+import { inspectCapability, validate, receipt, run } from './capabilities.ts'
 import { preview, commit, Changes } from './approval.ts'
 import {
   KeySchema,
@@ -181,7 +181,7 @@ export function makeServer(s: Store, actor: Actor, host: HostOptions = {}) {
     KeySchema,
     CapabilitySchema,
     'read',
-    (a) => capability(s, a),
+    (a) => inspectCapability(s, actor, a),
   )
   addTool(
     'run_capability',

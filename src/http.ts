@@ -4,11 +4,93 @@ import { registerPublicPages } from './public-pages.ts'
 import { makeServer } from './mcp.ts'
 import { installOAuth, grantValid } from './oauth.ts'
 import { diskVault, eventService } from './events.ts'
-import { type Actor, type Store } from './store.ts'
+import { now, type Actor, type Store } from './store.ts'
+import { readOps } from './tools.ts'
 export function httpApp(store: Store, origin = process.env.MYELIN_PUBLIC_ORIGIN) {
   const app = express()
   app.disable('x-powered-by')
+  app.set('trust proxy', 'loopback')
   const events = eventService(store, diskVault())
+  // Keep enough private, bounded diagnostics to distinguish discovery, consent and real tool use.
+  // No URLs, request bodies, client-provided text, cookies, credentials, or headers are retained.
+  store.db.exec(
+    'CREATE TABLE IF NOT EXISTS connection_checks(seq INTEGER PRIMARY KEY,at TEXT,route TEXT,status INTEGER,rpc TEXT,tool TEXT,trace TEXT)',
+  )
+  const routes = new Set([
+    '/mcp',
+    '/operator/mcp',
+    '/authorize',
+    '/register',
+    '/link',
+    '/token',
+    '/revoke',
+    '/.well-known/oauth-authorization-server',
+    '/.well-known/oauth-protected-resource/operator/mcp',
+  ])
+  const methods = new Set([
+    'initialize',
+    'server/discover',
+    'tools/list',
+    'tools/call',
+    'resources/read',
+    'events/list',
+    'events/subscribe',
+    'events/unsubscribe',
+  ])
+  const names = new Set<string>([
+    ...readOps,
+    'begin_trace',
+    'complete_trace',
+    'get_execution_trace',
+    'open_myelin',
+    'inspect_workspace',
+    'preview_capability',
+    'run_capability',
+    'get_execution_receipt',
+    'compile_capability',
+    'validate_capability',
+    'investigate_exception',
+    'preview_change',
+    'activate_capability',
+    'disable_capability',
+    'change_scope',
+    'create_synthetic_incident',
+  ])
+  app.use((req, res, next) => {
+    const route = req.path
+    if (routes.has(route))
+      res.once('finish', () => {
+        const rpc = methods.has(req.body?.method) ? req.body.method : null
+        const tool =
+          rpc === 'tools/call' && names.has(req.body?.params?.name) ? req.body.params.name : null
+        const candidate = tool ? req.body.params.arguments?.traceId : null
+        try {
+          const trace =
+            typeof candidate === 'string' &&
+            /^tr_[a-f0-9-]{36}$/.test(candidate) &&
+            store.one('SELECT 1 AS found FROM traces WHERE id=?', candidate)
+              ? candidate
+              : null
+          store.tx(() => {
+            store.run(
+              'INSERT INTO connection_checks(at,route,status,rpc,tool,trace) VALUES(?,?,?,?,?,?)',
+              now(),
+              route,
+              res.statusCode,
+              rpc,
+              tool,
+              trace,
+            )
+            store.run(
+              'DELETE FROM connection_checks WHERE seq <= (SELECT max(seq)-160 FROM connection_checks)',
+            )
+          })
+        } catch {
+          /* Diagnostics cannot change a completed MCP or OAuth response. */
+        }
+      })
+    next()
+  })
   let since = 0,
     count = 0
   app.use((req, res, next) => {
