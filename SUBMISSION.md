@@ -69,6 +69,6 @@ The rubric gives equal weight to user value, use of plugins, technical execution
 
 ## Release revision
 
-The repository’s source archive fills in the exact commit used for this packet. The downloaded archive and local handoff copy display its full SHA. In a Git checkout the same value is available from `git rev-parse HEAD`.
+The source and measured evidence were independently verified on private GitHub at [69dbb2e09db2f39d892ef35fc614426098557283](https://github.com/freedomfromfiat/myelin/commit/69dbb2e09db2f39d892ef35fc614426098557283). A clean key-free clone at that SHA passed all 55 tests and reproduced the 20-case ChatGPT graph benchmark. The repository’s source archive fills in the exact commit used for this packet. The downloaded archive and local handoff copy at `submission/SUBMISSION.md` display its full SHA. In a Git checkout the same value is available from `git rev-parse HEAD`.
 
 `$Format:%H$`

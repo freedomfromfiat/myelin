@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-10T23:37:22.429503+00:00",
+  "repository": "https://github.com/freedomfromfiat/myelin",
+  "visibility": "PRIVATE",
+  "sourceAndEvidenceCommit": "69dbb2e09db2f39d892ef35fc614426098557283",
+  "verifiedBy": [
+    "git push succeeded",
+    "independent GitHub REST branch lookup returned matching SHA",
+    "fresh local clone without API key"
+  ],
+  "originalState": "No commits, empty main",
+  "originalPrivateFirstSnapshot": "c06300cc1c90764b043581ade03e075b3dff48c7",
+  "publishedSourceRoot": "3ba6f4436d2fd4937af6a6f1be790f4d1d122776",
+  "initialProtection": "Local original-history bundle and separate current movie in ignored private runtime directory; published ancestry omits movie",
+  "scanScope": "All reachable refs and reflogs including the original root, index blobs, intended untracked and working files, nested ZIP contents and decoded compressed CSV. Known credentials compared in memory. OAuth and pairing candidate strings compared to stored digests. Only counts and finding types reported.",
+  "lastPreCommitAudit": {
+    "historyBlobs": 148,
+    "worktreeFiles": 137,
+    "indexBlobs": 137,
+    "zipEntriesAcrossScans": 18,
+    "findings": 0
+  },
+  "excludedRuntime": [
+    "all .myelin SQLite state, journals, usage and grant tables",
+    "local .env, connection configuration, webhook encryption key and local runtime logs",
+    "local history backup, movies and private browser data",
+    "dependency and OS caches"
+  ],
+  "inspectedMedia": {
+    "asset": "submission/myelin-demo.mp4",
+    "sha256": "c30b6235ec4771d3326006fcd8f7bd5918f3f50f0200e5439aed836c9cd922b2",
+    "decodedSeconds": 60,
+    "width": 1280,
+    "height": 820,
+    "bytes": 1824084,
+    "audioMeanDb": -16.3,
+    "audioPeakDb": -1.9,
+    "preview": "Reference-host panel, real captured ChatGPT trace, synthetic logs, no visible credentials in inspected frames.",
+    "screenshot": "evidence/panel.png"
+  },
+  "deploymentCheck": {
+    "health": "200 synthetic Myelin",
+    "unauthenticatedOperator": "401",
+    "host": "genres-communities-boulder-hill.trycloudflare.com",
+    "existingProcessesPreserved": true
+  },
+  "scope": "Finite secret-pattern, known-value, filename and manual checks. No secrets identified. No remote collaborator grants, visibility changes, directory publication or entry submission."
+}

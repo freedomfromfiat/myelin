@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T23:21:16.428Z",
-  "revision": "9f71bb7d3960d265d5724c39f2490dd091dec2e9",
+  "at": "2026-12-10T23:35:25.132Z",
+  "revision": "69dbb2e09db2f39d892ef35fc614426098557283",
   "node": "24.20.0",
   "npm": "11.19.0",
   "credentialPresent": false,
@@ -13,47 +13,47 @@
     {
       "command": "git clone --quiet --local --no-hardlinks <source> <checkout>",
       "exit": 0,
-      "ms": 149
+      "ms": 155
     },
     {
       "command": "git rev-parse HEAD",
       "exit": 0,
-      "ms": 15
+      "ms": 14
     },
     {
       "command": "npm ci --offline --no-audit --no-fund",
       "exit": 0,
-      "ms": 2001
+      "ms": 2271
     },
     {
       "command": "npm run check",
       "exit": 0,
-      "ms": 368
+      "ms": 399
     },
     {
       "command": "npm run prepare-demo",
       "exit": 0,
-      "ms": 318
+      "ms": 370
     },
     {
       "command": "npm run prepare-demo -- --chatgpt",
       "exit": 0,
-      "ms": 315
+      "ms": 325
     },
     {
       "command": "node scripts/chatgpt-bench.ts",
       "exit": 0,
-      "ms": 699
+      "ms": 591
     },
     {
       "command": "npm test",
       "exit": 0,
-      "ms": 2080
+      "ms": 2013
     },
     {
       "command": "npm run demo",
       "exit": 0,
-      "ms": 709
+      "ms": 710
     },
     {
       "command": "npm --version",
