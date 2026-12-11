@@ -1,10 +1,12 @@
 # The first Myelin conversation
 
-Select the installed **Myelin** plugin in a new ChatGPT conversation. Enter this single prompt.
+**Already using the launch plugin?** Open the existing Myelin connection under **ChatGPT Plugins** and select **Refresh** once. The refreshed tool list includes `myelin_experiment`. [ChatGPT Plugins](https://chatgpt.com/plugins) · [Official metadata refresh steps](https://developers.openai.com/plugins/deploy/connect-chatgpt#refresh-metadata)
+
+Select **Myelin** in a new ChatGPT conversation. Enter this single prompt.
 
 > Show me why Myelin exists. Give me a problem to solve, teach AI how to handle it, and then show me what happens when the same kind of problem comes back.
 
-The first case is an update that broke a synthetic build. ChatGPT reads the build, identifies its failure signature and checks whether an incident already exists. The question it should bring back is **“Would you like to teach Myelin to handle the next one?”** The user supplies no build ID, tool name, program version or trace identifier.
+The panel opens with **Figure it out**. The first case is an update that broke a synthetic build. ChatGPT reads the build, identifies its failure signature and checks whether an incident already exists. After those reads the panel offers **Teach Myelin this procedure**. The user supplies no build ID, tool name, program version or trace identifier.
 
 ## A 60-second demonstration
 

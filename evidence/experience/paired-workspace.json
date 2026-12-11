@@ -1,0 +1,107 @@
+{
+  "observedAt": "2026-12-11T01:15:51.850229+00:00",
+  "surface": "Paired operator MCP endpoint. The server records authenticated calls. The client prompt, screen contents and ChatGPT conversation ID are unavailable.",
+  "workspace": "Shared synthetic CI",
+  "trace": {
+    "id": "tr_bb3213f7-df11-49ed-91f6-2e2b1ecd60cf",
+    "objective": "triage",
+    "build": "B-101",
+    "created": "2026-12-11T01:10:27.462Z",
+    "closed": "2026-12-11T01:10:31.063Z",
+    "reads": [
+      {
+        "op": "read_build",
+        "at": "2026-12-11T01:10:28.390Z",
+        "ms": 0.09562499995809048,
+        "outcome": "SUCCEEDED"
+      },
+      {
+        "op": "lookup_error_signature",
+        "at": "2026-12-11T01:10:29.301Z",
+        "ms": 0.09558299998752773,
+        "outcome": "SUCCEEDED"
+      },
+      {
+        "op": "find_existing_incident",
+        "at": "2026-12-11T01:10:30.336Z",
+        "ms": 0.6780840000137687,
+        "outcome": "SUCCEEDED"
+      }
+    ]
+  },
+  "candidate": {
+    "version": 4,
+    "stateWhenInspected": "VALIDATED",
+    "model": "gpt-6.2-astra",
+    "contentHash": "74c55887e2f1c0d5df4c06c6e4de46a8d6ba86c9fa6e70af916d7d242fac3080",
+    "checksPassed": 11,
+    "checksRun": 11
+  },
+  "subsequentReceipts": [
+    {
+      "executionId": "ex_a4a78c9d-8c7d-4b45-a8b3-da9aac859acb",
+      "at": "2026-12-11T01:11:22.174Z",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "buildId": "B-101",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "reason": null,
+      "ms": 7.078875000006519,
+      "workerModelCalls": 0
+    },
+    {
+      "executionId": "ex_e618d05a-600f-4dc7-bfc3-e941bef78db5",
+      "at": "2026-12-11T01:11:23.151Z",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "buildId": "B-102",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "reason": null,
+      "ms": 4.259667000034824,
+      "workerModelCalls": 0
+    },
+    {
+      "executionId": "ex_100d3a57-520f-47bd-8956-59d3ff075490",
+      "at": "2026-12-11T01:11:24.346Z",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "buildId": "B-103",
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "unknown_signature",
+      "ms": 2.945750000071712,
+      "workerModelCalls": 0
+    },
+    {
+      "executionId": "ex_5a06c127-31ce-4e5c-806f-61ef199d2e92",
+      "at": "2026-12-11T01:11:25.240Z",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "buildId": "B-104",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "RECOMMEND_OPEN",
+        "classification": "dependency_drift",
+        "incidentId": null
+      },
+      "reason": null,
+      "ms": 3.4743749999906868,
+      "workerModelCalls": 0
+    }
+  ],
+  "isolatedExperimentsAtInspection": 0
+}

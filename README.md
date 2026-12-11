@@ -10,7 +10,7 @@ Yesterday an agent investigated a failed software build. Today another build fai
 
 > Show me why Myelin exists. Give me a problem to solve, teach AI how to handle it, and then show me what happens when the same kind of problem comes back.
 
-Select Myelin in ChatGPT. It gives you a case, follows the investigation, and asks whether you want to make it repeatable. The experiment has its own data and permissions. [The 60-second and three-minute demonstrations](docs/first-experience.md)
+Select Myelin in a new ChatGPT conversation. If you installed the launch version, select **Refresh** on its existing ChatGPT Plugins connection first. The experiment gives you a case, follows the investigation, and asks whether you want to make it repeatable. It has its own data and permissions. [The 60-second and three-minute demonstrations](docs/first-experience.md)
 
 ## In ChatGPT
 
