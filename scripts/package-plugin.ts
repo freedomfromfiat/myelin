@@ -49,8 +49,8 @@ if (id) {
   manifest.apps = './.app.json'
   write('.codex-plugin/plugin.json', manifest)
 }
-mkdirSync('submission', { recursive: true })
-const dest = resolve('submission/myelin-plugin.zip')
+mkdirSync('.myelin/packages', { recursive: true })
+const dest = resolve('.myelin/packages/myelin-plugin.zip')
 const zipped = execFileSync('zip', ['-q', '-r', '-', '.'], {
   cwd: work,
   maxBuffer: 8 * 1024 * 1024,

@@ -1,6 +1,7 @@
 import { createInterface } from 'node:readline/promises'
 import { stdin, stdout } from 'node:process'
-import { pairing } from '../src/oauth.ts'
+import { withReview } from '../src/trials.ts'
+import { authTables, pairing } from '../src/oauth.ts'
 import { Store, hash, insist, id } from '../src/store.ts'
 import { approveLocally, terms, commit, reconcile, preview, Changes } from '../src/approval.ts'
 import { run, validate } from '../src/capabilities.ts'
@@ -10,6 +11,42 @@ const [action, resource, versionString, ...rest] = process.argv.slice(2)
 const k = { capabilityId: resource, version: Number(versionString) }
 let result: unknown
 switch (action) {
+  case 'disconnect': {
+    insist(stdin.isTTY && stdout.isTTY, 'interactive_terminal_required')
+    authTables(s)
+    const rows = s.all(
+      'SELECT id,expires FROM oauth_grants WHERE active=1 AND expires>? ORDER BY expires DESC',
+      Date.now(),
+    )
+    if (!rows.length) {
+      result = { activeConnections: 0 }
+      break
+    }
+    rows.forEach((row, i) =>
+      console.log(
+        i + 1 + '. Paired demo connection expiring ' + new Date(row.expires).toISOString(),
+      ),
+    )
+    const ui = createInterface({ input: stdin, output: stdout })
+    try {
+      const i = Number(await ui.question('Connection number to disconnect (Enter to cancel): ')) - 1
+      insist(Number.isInteger(i) && rows[i], 'cancelled', 'CANCELLED')
+      insist(
+        (await ui.question('Type DISCONNECT to stop new requests for this grant: ')) ===
+          'DISCONNECT',
+        'cancelled',
+        'CANCELLED',
+      )
+      result = {
+        disconnected:
+          s.run('UPDATE oauth_grants SET active=0 WHERE id=? AND active=1', rows[i].id).changes ===
+          1,
+      }
+    } finally {
+      ui.close()
+    }
+    break
+  }
   case 'pairing':
     insist(stdin.isTTY && stdout.isTTY, 'interactive_terminal_required')
     console.log('Single-use code for the Myelin OAuth consent page (expires in five minutes)')
@@ -47,13 +84,16 @@ switch (action) {
     result = preview(s, 'operator', {
       ...k,
       action: change,
-      repositories: change === 'scope' ? rest.slice(1) : undefined,
+      repositories:
+        change === 'scope' || (change === 'activate' && rest.length > 1)
+          ? rest.slice(1)
+          : undefined,
       executionId: change === 'create_incident' ? rest[1] : undefined,
     })
     break
   }
   case 'approve': {
-    const { d } = terms(s, 'operator', resource)
+    const { d } = withReview(s, 'local', resource, (db) => terms(db, 'operator', resource))
     console.log(JSON.stringify(d, null, 2))
     insist(stdin.isTTY && stdout.isTTY, 'interactive_terminal_required')
     const ui = createInterface({ input: stdin, output: stdout })
@@ -66,8 +106,10 @@ switch (action) {
     } finally {
       ui.close()
     }
-    approveLocally(s, resource, hash(d))
-    result = commit(s, 'operator', resource, d.action)
+    result = withReview(s, 'local', resource, (db) => {
+      approveLocally(db, resource, hash(d))
+      return commit(db, 'operator', resource, d.action)
+    })
     break
   }
   default:

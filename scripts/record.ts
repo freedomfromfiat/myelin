@@ -1,212 +1,164 @@
+// Record the actual MCP Apps reference host. Production state and launch movies are untouched.
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdtempSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
 import { setTimeout as delay } from 'node:timers/promises'
 import assert from 'node:assert/strict'
-import { Store, now } from '../src/store.ts'
+import { Store } from '../src/store.ts'
 import { importCandidate } from './replay.ts'
-import { validate } from '../src/capabilities.ts'
 import { startConsole } from './console.ts'
-const work = mkdtempSync(join(tmpdir(), 'myelin-record-')),
-  db = join(work, 'record.sqlite'),
+const work = mkdtempSync(join(tmpdir(), 'myelin-product-film-')),
+  db = join(work, 'state.sqlite'),
   s = new Store(db)
 const k = importCandidate(s, 'triage', 2)
-assert.equal((await validate(s, 'operator', k)).passed, true)
-const ffmpeg = process.env.MYELIN_FFMPEG || 'ffmpeg',
-  ffprobe = process.env.MYELIN_FFPROBE || 'ffprobe'
-const segments = [
-  [
-    0,
-    9,
-    'Why should an agent rediscover the same procedure? These are Chat G P T’s recorded M C P calls. It read build one oh one, classified the failure, and found its incident.',
-  ],
-  [
-    9,
-    17,
-    'Astra compiled that trace into this graph. The build I D is an input. Known signatures branch on current incident state. Unfamiliar signatures escalate.',
-  ],
-  [
-    17,
-    26,
-    'Eleven independent fixtures checked both repositories, unknown signatures and denied access. The operator reviews this exact version and authorizes Atlas.',
-  ],
-  [
-    26,
-    38,
-    'A new build now gets a verified recommendation. Across twenty held-out builds, both systems completed fifteen, escalated three and denied two. Sol made fifty-eight model calls. The compiled worker made zero.',
-  ],
-  [
-    38,
-    49,
-    'Change the approved repository to Beacon. Review and apply the change. The same build now returns denied. Myelin enforces the new scope on the server.',
-  ],
-  [
-    49,
-    56,
-    'A new Beacon fingerprint escalates. In a separate test, a signed event triggered an Astra investigation.',
-  ],
-  [56, 60, 'OpenAI is scaling the production of intelligence. Myelin scales its utilization.'],
-] as const
-const voices = segments.map(([start, end, words], i) => {
-  const file = join(work, 'voice-' + i + '.aiff')
-  execFileSync('/usr/bin/say', ['-v', 'Samantha', '-r', '178', '-o', file, words])
-  const duration = Number(
-    execFileSync(
-      ffprobe,
-      ['-v', 'quiet', '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
-      { encoding: 'utf8' },
-    ).trim(),
-  )
-  assert.ok(duration > 0)
-  return { file, rate: Math.max(1, duration / (end - start - 0.18)), seconds: end - start }
-})
 const host = await startConsole(db, 0),
-  browser = await chromium.launch({ channel: 'chrome', headless: true })
+  browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({
-  viewport: { width: 1280, height: 820 },
+  viewport: { width: 1100, height: 860 },
   deviceScaleFactor: 1,
   colorScheme: 'dark',
+  reducedMotion: 'reduce',
 })
-const frames: { file: string; t: number }[] = []
+const ffmpeg = process.env.MYELIN_FFMPEG || 'ffmpeg',
+  ffprobe = process.env.MYELIN_FFPROBE || 'ffprobe'
 try {
   await page.goto(host.bootstrapUrl)
-  const p = page.frameLocator('#panel')
-  await p.getByRole('heading', { name: 'CI incident triage' }).waitFor()
-  await p.getByRole('button', { name: 'Graph', exact: true }).click()
-  await p.getByText('Source trace', { exact: true }).waitFor()
-  await p.locator('.source summary').first().click()
+  const f = page.frameLocator('#panel')
+  await f.getByRole('heading', { name: 'Awaiting tests' }).waitFor()
   const cdp = await page.context().newCDPSession(page)
-  let start = performance.now()
-  let capturing = true
-  const save = (bytes: Buffer, t: number) => {
-    const file = join(work, 'frame-' + String(frames.length).padStart(5, '0') + '.jpg')
-    writeFileSync(file, bytes)
+  const frames: { file: string; t: number }[] = [],
+    cues: { start: number; end: number; text: string }[] = []
+  const start = performance.now()
+  const seconds = () => (performance.now() - start) / 1000
+  let filming = true
+  function capture(bytes: Buffer, t: number) {
+    const file = 'frame-' + String(frames.length).padStart(5, '0') + '.jpg'
+    writeFileSync(join(work, file), bytes)
     frames.push({ file, t })
   }
-  save(await page.screenshot({ type: 'jpeg', quality: 90 }), 0)
-  start = performance.now()
+  capture(await page.screenshot({ type: 'jpeg', quality: 90 }), 0)
   cdp.on('Page.screencastFrame', (ev) => {
-    if (capturing) save(Buffer.from(ev.data, 'base64'), (performance.now() - start) / 1000)
+    if (filming) capture(Buffer.from(ev.data, 'base64'), seconds())
     void cdp.send('Page.screencastFrameAck', { sessionId: ev.sessionId }).catch(() => {})
   })
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, everyNthFrame: 1 })
-  const at = async (seconds: number) => {
-    await delay(Math.max(0, start + seconds * 1000 - performance.now()))
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, everyNthFrame: 1 })
+  async function scene(text: string, action: () => Promise<unknown>, hold = 3500) {
+    const begin = seconds()
+    await action()
+    await delay(hold)
+    cues.push({ start: begin, end: seconds(), text })
   }
-  const clickTab = (name: string) => p.getByRole('button', { name, exact: true }).click()
-  async function review() {
-    await p.getByRole('button', { name: 'Open operator approval' }).click()
-    const approval = page.frameLocator('#approval')
-    await approval.getByRole('button', { name: 'Approve and apply change' }).click()
-    await approval.getByRole('heading', { name: 'Change recorded' }).waitFor()
-    await page.getByRole('button', { name: 'Return to panel' }).click()
-    await clickTab('Refresh evidence')
-  }
-  async function execute(build: string, expected: string) {
-    await p.getByRole('textbox', { name: 'Build ID' }).fill(build)
-    await clickTab('Execute')
-    await p.getByText(build + ' · ' + expected, { exact: true }).waitFor()
-  }
-  await at(4)
-  await p.locator('.source summary').first().click()
-  await p.locator('.source summary').last().click()
-  await at(9)
-  await p.locator('.source summary').last().click()
-  await p.locator('.graph-node.read_build').click()
-  await at(13)
-  await p.locator('.graph-node.branch').first().click()
-  await at(17)
-  await clickTab('Validation')
-  await p.getByText('11 / 11', { exact: true }).waitFor()
-  await at(20)
-  await clickTab('Overview')
-  await clickTab('Activate')
-  await at(22)
-  await review()
-  await at(26)
-  await execute('B-104', 'succeeded')
-  await at(30)
-  await clickTab('Receipts')
-  await p.getByRole('heading', { name: 'B-104' }).waitFor()
-  await at(33)
-  await clickTab('Overview')
-  await at(38)
-  await p.getByRole('checkbox', { name: 'atlas' }).uncheck()
-  await p.getByRole('checkbox', { name: 'beacon' }).check()
-  await clickTab('Review scope change')
-  await at(41)
-  await review()
-  await p.getByText('Approved for beacon', { exact: true }).waitFor()
-  await at(45)
-  await execute('B-104', 'denied')
-  await at(49)
-  await execute('B-108', 'escalated')
-  await at(52)
-  await clickTab('Receipts')
-  await p.getByRole('heading', { name: 'Recorded webhook test' }).waitFor()
-  await at(56)
-  await page.evaluate(() => {
-    document.body.innerHTML =
-      '<main style="height:100vh;display:grid;place-content:center;text-align:center;background:#101716;color:#f5f3eb;font:24px system-ui"><b style="font-size:85px;letter-spacing:-.075em">Myelin</b><p style="color:#99e0d5;margin:0">Reason once. Execute at scale.</p><p style="font-size:17px">Make intelligence compound.</p></main>'
-  })
-  await at(60)
-  capturing = false
+  await scene(
+    'A recorded ChatGPT investigation of synthetic build B-101. This walkthrough uses the local MCP Apps reference host.',
+    async () => {
+      const first = f.locator('#first > summary')
+      await first.click()
+      await first.scrollIntoViewIfNeeded()
+    },
+  )
+  await scene(
+    'Three observed reads became this eight-instruction program. The build ID is an input.',
+    async () => {
+      const g = f.locator('#program > summary')
+      await g.click()
+      await f.locator('.graph-node.read_build').click()
+    },
+  )
+  await scene(
+    'Myelin now runs the independent tests again. All eleven expected outcomes match.',
+    async () => {
+      await f.locator('#validate').click()
+      await f.getByRole('heading', { name: 'Awaiting approval' }).waitFor()
+      const t = f.locator('#tests > summary')
+      await t.click()
+      await t.scrollIntoViewIfNeeded()
+    },
+  )
+  await scene(
+    'The operator reviews the exact version and repository. Only the operator can grant permission.',
+    async () => {
+      await f.locator('#activate').click()
+      await page
+        .frameLocator('#approval')
+        .getByRole('button', { name: 'Approve and apply change' })
+        .waitFor()
+    },
+  )
+  await scene(
+    'With approval for atlas, the worker reads a new build. It recommends opening an incident.',
+    async () => {
+      const rev = page.frameLocator('#approval')
+      await rev.getByRole('button', { name: 'Approve and apply change' }).click()
+      await rev.getByRole('heading', { name: 'Change recorded' }).waitFor()
+      await page.getByRole('button', { name: 'Return to panel' }).click()
+      await f.locator('#run').click()
+      await f.locator('.result h3').first().waitFor()
+      await f.locator('.result').first().scrollIntoViewIfNeeded()
+    },
+  )
+  await scene(
+    'For an unfamiliar signature, the worker hands the case back for investigation.',
+    async () => {
+      await f.locator('#build').fill('B-103')
+      await f.locator('#run').click()
+      await f.getByRole('heading', { name: 'Needs investigation', exact: true }).first().waitFor()
+      await f.locator('.result').first().scrollIntoViewIfNeeded()
+    },
+  )
+  await scene(
+    'A build outside the approved scope stops here. The receipt contains the denial.',
+    async () => {
+      await f.locator('#build').fill('B-106')
+      await f.locator('#run').click()
+      await f.getByRole('heading', { name: 'Access denied', exact: true }).first().waitFor()
+      await f.locator('.result').first().scrollIntoViewIfNeeded()
+    },
+    4000,
+  )
+  filming = false
   await cdp.send('Page.stopScreencast')
-  const used = frames.filter((f) => f.t < 60)
+  const duration = seconds(),
+    clock = (s: number) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23)
+  const vtt =
+    'WEBVTT\n\n' +
+    cues.map((x) => clock(x.start) + ' --> ' + clock(x.end) + '\n' + x.text).join('\n\n') +
+    '\n'
+  writeFileSync(join(work, 'captions.vtt'), vtt)
   writeFileSync(
-    join(work, 'frames.ffconcat'),
+    join(work, 'frames.txt'),
     'ffconcat version 1.0\n' +
-      used
+      frames
         .map(
           (f, i) =>
-            "file '" + f.file + "'\nduration " + Math.max(0.001, (used[i + 1]?.t ?? 60) - f.t),
+            "file '" +
+            f.file +
+            "'\nduration " +
+            Math.max(0.001, (frames[i + 1]?.t ?? duration) - f.t),
         )
         .join('\n') +
       "\nfile '" +
-      used.at(-1)!.file +
+      frames.at(-1)!.file +
       "'\n",
   )
-  mkdirSync('submission', { recursive: true })
-  const audio =
-    voices
-      .map(
-        (v, i) =>
-          '[' +
-          (i + 1) +
-          ':a]atempo=' +
-          v.rate.toFixed(5) +
-          ',aresample=44100,apad,atrim=duration=' +
-          v.seconds +
-          '[a' +
-          i +
-          ']',
-      )
-      .join(';') +
-    ';' +
-    voices.map((_, i) => '[a' + i + ']').join('') +
-    'concat=n=' +
-    voices.length +
-    ':v=0:a=1[speech]'
+  const file = join(work, 'verified.mp4')
   execFileSync(ffmpeg, [
     '-hide_banner',
     '-loglevel',
     'error',
-    '-y',
     '-f',
     'concat',
     '-safe',
-    '0',
+    '1',
     '-i',
-    join(work, 'frames.ffconcat'),
-    ...voices.flatMap((v) => ['-i', v.file]),
-    '-filter_complex',
-    audio,
+    join(work, 'frames.txt'),
+    '-i',
+    join(work, 'captions.vtt'),
     '-map',
-    '0:v:0',
+    '0:v',
     '-map',
-    '[speech]',
+    '1:s',
     '-vf',
     'fps=24,format=yuv420p',
     '-c:v',
@@ -214,16 +166,16 @@ try {
     '-preset',
     'fast',
     '-crf',
-    '19',
-    '-c:a',
-    'aac',
-    '-b:a',
-    '128k',
+    '20',
+    '-c:s',
+    'mov_text',
+    '-metadata:s:s:0',
+    'language=eng',
     '-t',
-    '60',
+    duration.toFixed(3),
     '-movflags',
     '+faststart',
-    resolve('submission/myelin-demo.mp4'),
+    file,
   ])
   const media = JSON.parse(
     execFileSync(
@@ -232,49 +184,44 @@ try {
         '-v',
         'quiet',
         '-show_entries',
-        'format=duration,size:stream=codec_name,width,height,duration',
+        'format=duration,size:stream=codec_name,width,height',
         '-of',
         'json',
-        'submission/myelin-demo.mp4',
+        file,
       ],
       { encoding: 'utf8' },
     ),
   )
-  assert.ok(Math.abs(Number(media.format.duration) - 60) < 0.12)
-  assert.equal(media.streams.length, 2)
-  const stamp = (n: number) =>
-    '00:' +
-    String(Math.floor(n / 60)).padStart(2, '0') +
-    ':' +
-    String(n % 60).padStart(2, '0') +
-    '.000'
-  writeFileSync(
-    'submission/myelin-demo.vtt',
-    'WEBVTT\n\n' +
-      segments
-        .map(([a, b, t], i) => i + 1 + '\n' + stamp(a) + ' --> ' + stamp(b) + '\n' + t)
-        .join('\n\n') +
-      '\n',
+  assert.ok(
+    media.streams.some((v: any) => v.codec_name === 'h264') &&
+      media.streams.some((v: any) => v.codec_name === 'mov_text'),
   )
-  const outcomes = s.all('SELECT receipt FROM executions ORDER BY rowid').map((x) => {
-    const r = JSON.parse(x.receipt)
-    return { executionId: r.executionId, buildId: r.buildId, status: r.result.status }
-  })
-  const report = {
-    recordedAt: now(),
-    host: 'Myelin local host using the official MCP Apps AppBridge in Chrome',
-    source:
-      'Actual previously captured authenticated ChatGPT MCP trace and its Astra-compiled v2 artifact. Validation and UI actions ran in a fresh synthetic database.',
-    narration: 'macOS Samantha synthesized voice',
-    chatgptHost:
-      'Verified separately through OAuth, actual trace calls, the native resource, app-only refresh and a panel execution receipt.',
-    dotHandling: 'unverified',
-    capturedFrames: used.length,
-    media,
-    outcomes,
-  }
-  writeFileSync('evidence/recording.json', JSON.stringify(report, null, 2) + '\n')
-  console.log(JSON.stringify(report))
+  assert.ok(Math.abs(Number(media.format.duration) - duration) < 0.15)
+  const outcomes = s
+    .all('SELECT receipt FROM executions ORDER BY rowid')
+    .map((v) => JSON.parse(v.receipt).result.status)
+  assert.deepEqual(outcomes, ['SUCCEEDED', 'ESCALATED', 'DENIED'])
+  mkdirSync('submission', { recursive: true })
+  mkdirSync('evidence/experience', { recursive: true })
+  copyFileSync(file, resolve('submission/myelin-product-tour.mp4'))
+  writeFileSync('submission/myelin-product-tour.vtt', vtt)
+  writeFileSync(
+    'evidence/experience/product-tour.json',
+    JSON.stringify(
+      {
+        at: new Date().toISOString(),
+        host: 'Local Chrome reference host, genuine archived ChatGPT trace and v2 program, fresh isolated validation and operator approval. Captioned, silent.',
+        selection: k,
+        capturedFrames: frames.length,
+        outcomes,
+        media,
+        cues,
+      },
+      null,
+      2,
+    ) + '\n',
+  )
+  console.log({ file: 'submission/myelin-product-tour.mp4', media: media.format, outcomes })
 } finally {
   await browser.close()
   await host.close()

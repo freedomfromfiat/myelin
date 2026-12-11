@@ -99,6 +99,12 @@ async function verify(legacy: boolean) {
       code_challenge: createHash('sha256').update(verifier).digest('base64url'),
     })
     await page.goto(issuer + '/authorize?' + params)
+    if(!legacy) {
+      await page.getByLabel('Pairing code').fill('invalid-demo-code')
+      await page.getByRole('button',{name:'Authorize ChatGPT'}).click()
+      await page.getByRole('heading',{name:'Try another pairing code'}).waitFor()
+      assert.equal(s.one('SELECT count(*) AS n FROM oauth_grants')?.n,0)
+    }
     await page.getByLabel('Pairing code').fill(pairing(s))
     await page.getByRole('button', { name: 'Authorize ChatGPT' }).click()
     if (!legacy)
@@ -123,7 +129,7 @@ async function verify(legacy: boolean) {
       })
       tokenStatus = token.status
     }
-    return { consentRecorded, callbackReached: !!code, browserCspBlock, tokenStatus }
+    return { sameFlowRetry:!legacy, consentRecorded, callbackReached: !!code, browserCspBlock, tokenStatus }
   } finally {
     await context.close()
     server.closeAllConnections()
@@ -145,7 +151,7 @@ try {
     previous,
     current,
   }
-  writeFileSync('evidence/oauth-browser.json', JSON.stringify(proof, null, 2) + '\n')
+  writeFileSync('evidence/experience/oauth-browser.json', JSON.stringify(proof, null, 2) + '\n')
   console.log(JSON.stringify(proof))
 } finally {
   await browser.close()

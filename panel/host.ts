@@ -10,8 +10,10 @@ async function request(path: string, body?: unknown) {
   return res
 }
 try {
+  const trace = new URLSearchParams(location.search).get('traceId')
+  const selection = trace && /^tr_[a-f0-9-]{36}$/.test(trace) ? { traceId: trace } : {}
   const nonce = location.hash.slice(1)
-  history.replaceState({}, '', location.pathname)
+  history.replaceState({}, '', location.pathname + location.search)
   if (nonce) await request('/session', { nonce })
   const frame = document.querySelector<HTMLIFrameElement>('#panel')!
   const bridge = new AppBridge(
@@ -33,16 +35,20 @@ try {
     return {}
   }
   bridge.oninitialized = async () => {
-    const initial = await (await request('/tool', { name: 'open_myelin', arguments: {} })).json()
-    await bridge.sendToolInput({ arguments: {} })
+    const initial = await (
+      await request('/tool', { name: 'open_myelin', arguments: selection })
+    ).json()
+    await bridge.sendToolInput({ arguments: selection })
     await bridge.sendToolResult(initial)
     state.textContent = 'Connected'
   }
   const transport = new PostMessageTransport(frame.contentWindow!, frame.contentWindow!)
   await bridge.connect(transport)
   frame.srcdoc = await (await request('/resource')).text()
-  document.querySelector<HTMLButtonElement>('#close')!.onclick = () =>
+  document.querySelector<HTMLButtonElement>('#close')!.onclick = () => {
     document.querySelector<HTMLDialogElement>('dialog')!.close()
+    frame.focus()
+  }
 } catch (e) {
   state.textContent = e instanceof Error ? e.message : 'Connection failed'
 }

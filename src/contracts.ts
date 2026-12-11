@@ -63,7 +63,16 @@ export const ReceiptSchema = z.object({
   at: z.string(),
   result: Assessment,
   reason: z.string().nullable(),
-  steps: z.array(z.object({ node: z.string(), op: z.string(), ms: z.number() })),
+  steps: z.array(
+    z.object({
+      node: z.string(),
+      op: z.string(),
+      ms: z.number(),
+      inputs: Loose.optional(),
+      outputs: Loose.optional(),
+      next: z.string().optional(),
+    }),
+  ),
   toolCalls: z.number(),
   workerModelCalls: z.number(),
   buildVersion: z.number().nullable(),

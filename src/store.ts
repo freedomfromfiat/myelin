@@ -5,7 +5,7 @@ import {
   type StatementSync,
 } from 'node:sqlite'
 import { mkdirSync, readFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
 
 export const now = () => new Date().toISOString()
@@ -41,8 +41,10 @@ export function insist(
 }
 export class Store {
   db: DatabaseSync
+  readonly filename:string
   private statements = new Map<string, StatementSync>()
   constructor(path = process.env.MYELIN_DB || '.myelin/state.sqlite') {
+    this.filename=path===':memory:'?path:resolve(path)
     if (path !== ':memory:')
       mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
     this.db = new DatabaseSync(path)
@@ -62,9 +64,16 @@ export class Store {
       CREATE TABLE IF NOT EXISTS approved_terms(preview TEXT PRIMARY KEY,digest TEXT);
       CREATE TABLE IF NOT EXISTS change_receipts(preview TEXT PRIMARY KEY,beneficiary TEXT,action TEXT,result TEXT);
       CREATE TABLE IF NOT EXISTS change_attempts(seq INTEGER PRIMARY KEY,preview TEXT,actor TEXT,action TEXT,status TEXT,reason TEXT,at TEXT);
+      CREATE TABLE IF NOT EXISTS learning_jobs(id TEXT PRIMARY KEY,trace TEXT REFERENCES traces(id),stage TEXT,started TEXT,finished TEXT,outcome TEXT);
+      CREATE INDEX IF NOT EXISTS learning_by_trace ON learning_jobs(trace,started);
+      CREATE INDEX IF NOT EXISTS execution_by_version ON executions(cap,version,repo);
+      CREATE TABLE IF NOT EXISTS experiments(id TEXT PRIMARY KEY, owner TEXT NOT NULL,trace TEXT UNIQUE NOT NULL,request TEXT,created TEXT NOT NULL,cancelled INTEGER DEFAULT 0,UNIQUE(owner,request));
+      CREATE TABLE IF NOT EXISTS experiment_reviews(preview TEXT PRIMARY KEY,experiment TEXT REFERENCES experiments(id));
       CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT);
     `)
     this.tx(() => {
+      if(!this.all('PRAGMA table_info(learning_jobs)').some(row=>row.name==='version'))
+        this.db.exec('ALTER TABLE learning_jobs ADD COLUMN version INTEGER')
       const fields = new Set(
         this.all('PRAGMA table_info(observations)').map((row) => row.name),
       )

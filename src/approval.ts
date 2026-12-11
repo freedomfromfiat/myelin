@@ -22,7 +22,7 @@ export function preview(s: Store, actor: Actor, args: ChangeArgs) {
   operator(actor)
   const c = capability(s, args)
   const scope = [...new Set(args.repositories ?? c.scope)].sort()
-  insist(args.action === 'scope' || !args.repositories, 'unexpected_scope')
+  insist(['scope', 'activate'].includes(args.action) || !args.repositories, 'unexpected_scope')
   insist(args.action === 'create_incident' || !args.executionId, 'unexpected_execution')
   for (const repo of scope) {
     Repo.parse(repo)

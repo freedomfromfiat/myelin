@@ -18,6 +18,8 @@ import {
   InvalidScopeError,
 } from '@modelcontextprotocol/sdk/server/auth/errors.js'
 import { approveLocally, commit, terms } from './approval.ts'
+import { withReview } from './trials.ts'
+import { reviewBody, appliedBody } from './review-page.ts'
 import { diskVault } from './vault.ts'
 import { hash, id, insist, type Store } from './store.ts'
 
@@ -81,6 +83,16 @@ function page(res: Response, title: string, body: string, allowChatGptReturn = f
         body +
         '</main></html>',
     )
+}
+function pairForm(flow: string, retry = false) {
+  return (
+    (retry
+      ? '<p role="alert">That code was incorrect, expired or already used. Enter a fresh code below.</p>'
+      : '') +
+    '<p>ChatGPT will be able to read the synthetic builds, record investigations and request new procedures. Generating a program uses the operator’s API budget. Changing permissions or creating incidents requires a separate approval.</p><p>This connection lasts four hours. The operator can revoke it earlier.</p><p>Run <code>npm run operator -- pairing</code> in the Myelin terminal. Enter the single-use code here.</p><form method="post" action="/link"><input type="hidden" name="flow" value="' +
+    esc(flow) +
+    '"><label>Pairing code<input type="password" name="code" autocomplete="one-time-code" required></label><button>Authorize ChatGPT</button></form>'
+  )
 }
 function cookie(req: Request, name: string) {
   return (
@@ -205,14 +217,7 @@ export function installOAuth(app: Express, s: Store, origin: string) {
         Date.now() + 300000,
       )
       res.cookie('__Host-myelin-flow', nonce, { ...cookieOptions, maxAge: 300000 })
-      page(
-        res,
-        'Connect the demo operator',
-        '<p>ChatGPT is requesting access to your synthetic repositories and Myelin capability controls. Changes require separate review. This connection expires in four hours.</p><p>In the repository terminal run <code>npm run operator -- pairing</code>, then enter the single-use code below.</p><form method="post" action="/link"><input type="hidden" name="flow" value="' +
-          esc(flow) +
-          '"><label>Pairing code<input type="password" name="code" autocomplete="one-time-code" required></label><button>Authorize ChatGPT</button></form>',
-        true,
-      )
+      page(res, 'Connect Myelin to ChatGPT', pairForm(flow), true)
     },
     async challengeForAuthorizationCode(client, code) {
       return JSON.parse(codeRow(client, code).params).codeChallenge
@@ -329,7 +334,19 @@ export function installOAuth(app: Express, s: Store, origin: string) {
       res.set('Cache-Control', 'no-store').redirect(303, redirect)
     } catch {
       res.status(403)
-      page(res, 'Pairing failed', '<p>Start a fresh connection and use a current pairing code.</p>')
+      const same = s.one(
+        'SELECT id FROM oauth_flow WHERE id=? AND nonce=? AND expires>?',
+        String(req.body.flow),
+        digest(cookie(req, '__Host-myelin-flow')),
+        Date.now(),
+      )
+      if (same) page(res, 'Try another pairing code', pairForm(same.id, true), true)
+      else
+        page(
+          res,
+          'Connection request expired',
+          '<p>Return to ChatGPT and choose Connect again. You will get a new authorization window.</p>',
+        )
     }
   })
   const browserSession = (req: Request) => {
@@ -346,7 +363,8 @@ export function installOAuth(app: Express, s: Store, origin: string) {
     try {
       const session = browserSession(req),
         previewId = String(req.params.id),
-        { d } = terms(s, 'operator', previewId),
+        grant = s.one('SELECT grant_id FROM oauth_sessions WHERE digest=?', session)!.grant_id,
+        { d, a } = withReview(s, grant, previewId, (db) => terms(db, 'operator', previewId)),
         nonce = token()
       s.run(
         'INSERT INTO review_forms VALUES(?,?,?,?,?)',
@@ -358,12 +376,8 @@ export function installOAuth(app: Express, s: Store, origin: string) {
       )
       page(
         res,
-        'Review ' + d.action.replaceAll('_', ' '),
-        '<p>Verify the exact capability version, repository scope and proposed change.</p><pre>' +
-          esc(JSON.stringify(d, null, 2)) +
-          '</pre><form method="post"><input name="nonce" type="hidden" value="' +
-          nonce +
-          '"><button>Approve and apply change</button></form>',
+        'Review your permission',
+        reviewBody(d, nonce, Math.min(a.expires, Date.now() + 120000)),
       )
     } catch {
       res.status(403)
@@ -387,17 +401,14 @@ export function installOAuth(app: Express, s: Store, origin: string) {
         Date.now(),
       )
       insist(f, 'review_expired')
-      const { d } = terms(s, 'operator', previewId)
+      const grant = s.one('SELECT grant_id FROM oauth_sessions WHERE digest=?', session)!.grant_id
       s.run('DELETE FROM review_forms WHERE digest=?', f.digest)
-      approveLocally(s, previewId, f.terms)
-      const result = commit(s, 'operator', previewId, d.action)
-      page(
-        res,
-        'Change recorded',
-        '<pre>' +
-          esc(JSON.stringify(result, null, 2)) +
-          '</pre><p>Return to the conversation panel and refresh the capability.</p>',
-      )
+      const result = withReview(s, grant, previewId, (db) => {
+        const { d } = terms(db, 'operator', previewId)
+        approveLocally(db, previewId, f.terms)
+        return commit(db, 'operator', previewId, d.action)
+      })
+      page(res, 'Change recorded', appliedBody(result))
     } catch {
       res.status(403)
       page(res, 'Change blocked', '<p>Generate a fresh preview and review its current terms.</p>')

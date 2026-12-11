@@ -69,12 +69,22 @@ export function inspectCapability(s: Store, actor: Actor, k: Key) {
   }
   return c
 }
+export function reusable(s: Store, objective: 'triage' | 'classify' = 'triage'): Key {
+  const row = s.one(
+    "SELECT version,state FROM caps WHERE id=? AND state IN ('ACTIVE','DISABLED') ORDER BY version DESC LIMIT 1",
+    'cap_' + objective,
+  )
+  insist(row?.state === 'ACTIVE', 'no_approved_procedure', 'DENIED')
+  // A newer approval or revocation must never silently route to an older, wider version.
+  return { capabilityId: 'cap_' + objective, version: row.version }
+}
 export function currentContracts(a: Artifact) {
   for (const [op, digest] of Object.entries(a.toolContracts))
     insist(contracts[op] === digest, 'tool_contract_changed', 'ESCALATED')
 }
-export async function validate(s: Store, actor: Actor, k: Key) {
+export async function validate(s: Store, actor: Actor, k: Key, guard?: () => void) {
   operator(actor)
+  guard?.()
   const c = capability(s, k)
   insist(c.state === 'DRAFT', 'candidate_required')
   currentContracts(c.artifact)
@@ -120,6 +130,7 @@ export async function validate(s: Store, actor: Actor, k: Key) {
     cases,
   }
   s.tx(() => {
+    guard?.()
     const fresh = capability(s, k)
     insist(
       fresh.state === 'DRAFT' && fresh.artifact.contentHash === report.digest,

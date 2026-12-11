@@ -3,7 +3,14 @@ import { type Assessment, unresolved } from './assessment.ts'
 import { type Workflow, reference } from './ir.ts'
 import { authorized, insist, Stop, type Store, type Actor } from './store.ts'
 import { BuildId, normalize, read, type Objective } from './tools.ts'
-export type Step = { node: string; op: string; ms: number }
+export type Step = {
+  node: string
+  op: string
+  ms: number
+  inputs?: Record<string, unknown>
+  outputs?: Record<string, unknown>
+  next?: string
+}
 export type Evaluation = {
   result: Assessment
   reason: string | null
@@ -102,7 +109,7 @@ export async function evaluate(
       const n = nodes.get(cursor)
       insist(n, 'unknown_edge', 'ESCALATED')
       const t = performance.now()
-      const step = { node: n.id, op: n.op, ms: 0 }
+      const step: Step = { node: n.id, op: n.op, ms: 0 }
       steps.push(step)
       if (n.op === 'escalate') throw new Stop('ESCALATED', n.reason)
       if (n.op === 'finish') {
@@ -121,6 +128,8 @@ export async function evaluate(
         const predicate = value(n.test)
         insist(typeof predicate === 'boolean', 'predicate_type', 'ESCALATED')
         cursor = predicate ? n.yes : n.no
+        step.outputs = { matched: predicate }
+        step.next = cursor
       } else {
         const args =
           n.op === 'read_build'
@@ -128,6 +137,11 @@ export async function evaluate(
             : { repo: value(n.repo), fingerprint: value(n.fingerprint) }
         toolCalls++
         const output = read(s, actor, n.op, args, scope)
+        step.inputs = args
+        // Keep structured decision evidence. Free-form log text stays in the source adapter.
+        step.outputs = Object.fromEntries(
+          Object.entries(output).filter(([field]) => field !== 'log'),
+        )
         env.set(n.id, output)
         if (n.op === 'read_build') version = output.version
         cursor = n.next

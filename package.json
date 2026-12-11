@@ -1,6 +1,6 @@
 {
   "name": "myelin-execution",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Compile observed CI investigations into independently validated capabilities.",
@@ -24,7 +24,9 @@
     "benchmark:faults": "node scripts/bench-faults.ts",
     "qa:negative": "node scripts/negative-evidence.ts",
     "demo:record": "npm run panel:build && node scripts/record.ts",
-    "qa:oauth-browser": "node scripts/oauth-browser-qa.ts"
+    "qa:oauth-browser": "node scripts/oauth-browser-qa.ts",
+    "doctor": "node scripts/doctor.ts",
+    "qa:learning": "npm run panel:build && node scripts/experience-live.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.5.0",

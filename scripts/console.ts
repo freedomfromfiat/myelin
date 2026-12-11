@@ -5,14 +5,11 @@ import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
 import { Store, insist, hash } from '../src/store.ts'
 import { approveLocally, commit, terms } from '../src/approval.ts'
+import { withReview } from '../src/trials.ts'
+import { reviewBody, appliedBody } from '../src/review-page.ts'
 import { connect } from './client.ts'
 import { panelUri } from '../src/panel.ts'
 const random = () => randomBytes(32).toString('base64url')
-const escape = (s: unknown) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (t) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[t]!,
-  )
 export async function startConsole(db?: string, port = 4318) {
   const s = new Store(db),
     app = express()
@@ -84,10 +81,13 @@ export async function startConsole(db?: string, port = 4318) {
   })
   const visible = new Set([
     'open_myelin',
+    'myelin_experiment',
     'inspect_workspace',
     'run_capability',
     'preview_change',
     'get_execution_receipt',
+    'compile_capability',
+    'validate_capability',
   ])
   app.post('/tool', async (req, res) => {
     if (!visible.has(req.body.name)) {
@@ -105,20 +105,17 @@ export async function startConsole(db?: string, port = 4318) {
     body
   app.get('/review/:id', (req, res) => {
     try {
-      const { d } = terms(s, 'operator', req.params.id),
+      const { d, a } = withReview(s, 'local', req.params.id, (db) =>
+          terms(db, 'operator', String(req.params.id)),
+        ),
         nonce = random()
       forms.set(nonce, { id: req.params.id, digest: hash(d), expires: Date.now() + 120000 })
       res
         .type('html')
         .send(
           page(
-            '<h2>Approve ' +
-              escape(d.action.replaceAll('_', ' ')) +
-              '</h2><p>Local operator authorization</p><pre>' +
-              escape(JSON.stringify(d, null, 2)) +
-              '</pre><form method="post"><input type="hidden" name="nonce" value="' +
-              nonce +
-              '"><button>Approve and apply change</button></form>',
+            '<h1>Review your permission</h1>' +
+              reviewBody(d, nonce, Math.min(a.expires, Date.now() + 120000)),
           ),
         )
     } catch {
@@ -130,18 +127,12 @@ export async function startConsole(db?: string, port = 4318) {
     forms.delete(String(req.body.nonce))
     try {
       insist(f && f.id === req.params.id && f.expires > Date.now(), 'invalid_review')
-      const { d } = terms(s, 'operator', f.id)
-      approveLocally(s, f.id, f.digest)
-      const outcome = commit(s, 'operator', f.id, d.action)
-      res
-        .type('html')
-        .send(
-          page(
-            '<h2>Change recorded</h2><pre>' +
-              escape(JSON.stringify(outcome, null, 2)) +
-              '</pre><p>Return to the panel and refresh evidence.</p>',
-          ),
-        )
+      const outcome = withReview(s, 'local', f.id, (db) => {
+        const { d } = terms(db, 'operator', f.id)
+        approveLocally(db, f.id, f.digest)
+        return commit(db, 'operator', f.id, d.action)
+      })
+      res.type('html').send(page('<h2>Change recorded</h2>' + appliedBody(outcome)))
     } catch {
       res.status(403).send('Stale or unauthorized change')
     }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "myelin",
-  "version": "0.1.0",
-  "description": "Compile observed synthetic CI investigations into validated execution capabilities.",
+  "version": "0.2.0",
+  "description": "Turn a build investigation into tested software you can approve and reuse.",
   "author": {"name": "Myelin"},
   "keywords": ["ci", "incident-triage", "workflow-compilation", "mcp"]
 }

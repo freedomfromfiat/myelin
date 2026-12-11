@@ -1,6 +1,7 @@
 import express, { type RequestHandler } from 'express'
 import { createMcpHandler } from '@modelcontextprotocol/server'
 import { registerPublicPages } from './public-pages.ts'
+import { registerTry } from './try-page.ts'
 import { makeServer } from './mcp.ts'
 import { installOAuth, grantValid } from './oauth.ts'
 import { diskVault, eventService } from './events.ts'
@@ -43,6 +44,7 @@ export function httpApp(store: Store, origin = process.env.MYELIN_PUBLIC_ORIGIN)
     'complete_trace',
     'get_execution_trace',
     'open_myelin',
+    'myelin_experiment',
     'inspect_workspace',
     'preview_capability',
     'run_capability',
@@ -68,7 +70,8 @@ export function httpApp(store: Store, origin = process.env.MYELIN_PUBLIC_ORIGIN)
           const trace =
             typeof candidate === 'string' &&
             /^tr_[a-f0-9-]{36}$/.test(candidate) &&
-            store.one('SELECT 1 AS found FROM traces WHERE id=?', candidate)
+            (store.one('SELECT 1 AS found FROM traces WHERE id=?', candidate) ||
+              store.one('SELECT 1 AS found FROM experiments WHERE trace=?', candidate))
               ? candidate
               : null
           store.tx(() => {
@@ -114,8 +117,9 @@ export function httpApp(store: Store, origin = process.env.MYELIN_PUBLIC_ORIGIN)
     next()
   })
   registerPublicPages(app)
+  registerTry(app, store, origin)
   app.get('/health', (_, res) => {
-    res.json({ product: 'Myelin', upstream: 'synthetic' })
+    res.json({ product: 'Myelin', upstream: 'synthetic', serviceVersion: '0.2.0' })
   })
   const parse = express.json({ limit: '64kb', strict: true })
   function endpoint(actor: Actor): RequestHandler {
