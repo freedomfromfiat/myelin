@@ -20,7 +20,7 @@ export function trialControls(d: Data) {
       .map((o) => observedFinding(o.op, o.result, o.outcome))
       .join(' ') ?? ''
   if (g.phase === 'investigate')
-    return '<p>A team shipped an update. Its build failed. Can the team use an existing incident to understand what broke?</p><p>ChatGPT is using the build, signature and incident tools. Follow the recorded reads below.</p>'
+    return '<p>A team shipped an update. Its build failed. Has the team seen this problem before?</p><p>As ChatGPT checks the records, each finding appears below.</p>'
   if (g.phase === 'teach')
     return (
       '<p>' +

@@ -215,6 +215,21 @@ test('OAuth discovery, PKCE, audience validation, explicit approval, event catal
       )
       return p.result
     }
+    const guide = await submit('myelin_experiment', { action: 'start' })
+    assert.equal(guide.structuredContent.phase, 'investigate')
+    assert.equal(guide._meta['myelin/panel'].experiment.traceId, guide.structuredContent.traceId)
+    const seen = await submit('read_build', {
+      traceId: guide.structuredContent.traceId,
+      buildId: guide.structuredContent.buildId,
+    })
+    assert.equal(seen.structuredContent.fingerprint, 'TS2322')
+    const resumed = await submit('open_myelin', { traceId: guide.structuredContent.traceId })
+    assert.equal(resumed.structuredContent.source.observations.length, 1)
+    assert.equal(
+      h.s.one('SELECT count(*) n FROM observations WHERE trace=?', guide.structuredContent.traceId)
+        ?.n,
+      0,
+    )
     const init = await packet(
       await rpc(
         h.base,

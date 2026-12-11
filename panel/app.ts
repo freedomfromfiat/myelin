@@ -501,7 +501,7 @@ function render() {
     '<main>' +
     brand +
     '<h1>' +
-    h(d.experiment ? 'Can the second build investigate itself?' : name) +
+    h(d.experiment ? 'Can one investigation help solve the next?' : name) +
     '</h1><p class="lead">' +
     (d.experiment
       ? 'Start with a broken update. See what the team discovers, then decide what Myelin may reuse.'
