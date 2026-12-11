@@ -4,16 +4,16 @@ import { fileURLToPath } from 'node:url'
 const asset = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
 const sections = {
   '/privacy': {
-    title: 'Demo privacy',
-    lead: 'Data used by this preview',
+    title: 'Privacy',
+    lead: 'Data used by Myelin',
     body: 'The upstream repositories, builds, logs and incidents are synthetic. Myelin stores validated tool arguments, results, trace identifiers, execution receipts, approval records and timing in local SQLite. The operator connection stores time-limited OAuth grants and hashed bearer tokens. Webhook signing secrets are encrypted on disk. Enter only fixture identifiers and demo data.',
     note: 'The compiler sends selected structured observations to the OpenAI Responses API with application storage disabled. Sol and Astra benchmark sessions use the same synthetic tools. API response IDs and usage totals are retained for measurement. The HTTPS tunnel forwards requests to the local server. Ask the operator who supplied this demo connection to revoke access or remove local demo records.',
   },
   '/terms': {
-    title: 'Demo terms',
+    title: 'Terms of use',
     lead: 'Evaluating Myelin',
     body: 'Use this preview to investigate the supplied synthetic CI builds, inspect generated workflows and evaluate the recorded results. Local or paired operators can approve synthetic state changes. Each approval applies to the version, scope and exact action displayed.',
-    note: 'This hackathon preview runs on a temporary endpoint. Its availability depends on the local server and tunnel. Benchmark results describe the included fixtures and model runs. Use of ChatGPT and the OpenAI API is subject to the terms of those services.',
+    note: 'Your operator hosts this service and controls its availability. Benchmark results describe the included fixtures and model runs. Use of ChatGPT and the OpenAI API is subject to the terms of those services.',
   },
 } as const
 export function registerPublicPages(app: Express) {
@@ -26,12 +26,12 @@ export function registerPublicPages(app: Express) {
     }).sendFile(asset('showcase/index.html'))
   })
   app.get('/showcase/demo.mp4', (_req, res) => {
-    const latest = asset('submission/myelin-launch.mp4')
-    res.type('video/mp4').set('Cache-Control', 'no-cache').sendFile(existsSync(latest) ? latest : asset('submission/myelin-demo.mp4'))
+    const latest = asset('media/myelin-overview.mp4')
+    res.type('video/mp4').set('Cache-Control', 'no-cache').sendFile(existsSync(latest) ? latest : asset('media/myelin-investigation.mp4'))
   })
   app.get('/showcase/captions.vtt', (_req, res) => {
-    const launch = existsSync(asset('submission/myelin-launch.mp4'))
-    res.type('text/vtt').sendFile(asset(launch ? 'submission/myelin-launch.vtt' : 'submission/myelin-demo.vtt'))
+    const launch = existsSync(asset('media/myelin-overview.mp4'))
+    res.type('text/vtt').sendFile(asset(launch ? 'media/myelin-overview.vtt' : 'media/myelin-investigation.vtt'))
   })
   for (const [route, p] of Object.entries(sections)) {
     app.get(route, (_req, res) => {

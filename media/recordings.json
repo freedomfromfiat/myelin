@@ -1,0 +1,39 @@
+{
+  "recordings": [
+    {
+      "file": "myelin-investigation.mp4",
+      "sha256": "c30b6235ec4771d3326006fcd8f7bd5918f3f50f0200e5439aed836c9cd922b2",
+      "bytes": 1824084,
+      "seconds": 60.0,
+      "codecs": [
+        "h264",
+        "aac"
+      ],
+      "captions": "myelin-investigation.vtt"
+    },
+    {
+      "file": "myelin-overview.mp4",
+      "sha256": "8ca85d4323a627dd7458e75f9a6e1da02ea7aed74eeabcc43b3e45a9c12e384b",
+      "bytes": 1651149,
+      "seconds": 60.0,
+      "codecs": [
+        "h264",
+        "aac",
+        "mov_text"
+      ],
+      "captions": "myelin-overview.vtt"
+    },
+    {
+      "file": "myelin-product-tour.mp4",
+      "sha256": "ea0174e287896c81878806cb0fb4d24d569cc4ecbf0ba729dfb4f38aa2cb8d72",
+      "bytes": 597467,
+      "seconds": 26.878,
+      "codecs": [
+        "h264",
+        "mov_text"
+      ],
+      "captions": "myelin-product-tour.vtt"
+    }
+  ],
+  "overview": "The overview retains the original narration and recorded investigation footage. Its four website scenes show the current product copy."
+}

@@ -2,9 +2,9 @@
 
 ## Connect ChatGPT
 
-The private demo is already registered. In its ChatGPT conversation, ask **“Open Myelin and show me what it learned.”** Choose **Investigate failed software builds · v2** to inspect the recorded B-101 investigation. The historical ChatGPT trace and its immutable program are separate from later operator approvals.
+Start the service with the local setup in the README. For a ChatGPT connection, provide an HTTPS origin that you operate and set `MYELIN_PUBLIC_ORIGIN` to that origin before starting the server. Run `npm run doctor -- --public` to check it from outside the local process.
 
-For a new authorized installation, use **Plugins → Add custom MCP server**. Enter **Myelin**, choose **HTTPS**, and use `https://genres-communities-boulder-hill.trycloudflare.com/operator/mcp`. Select **OAuth** and dynamic registration. Leave client ID and secret empty. Use **Create as a plugin** and install it from Personal. Enter the five-minute single-use pairing code on Myelin’s consent page. Obtain it in the operator terminal with `npm run operator -- pairing`. A mistyped code can be replaced in the same unexpired window. An expired connection request needs a fresh Connect action in ChatGPT. [Official ChatGPT connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt)
+In **Plugins → Add custom MCP server**, enter **Myelin**, select **HTTPS**, and enter your configured origin followed by `/operator/mcp`. Choose **OAuth** with dynamic registration and leave the client ID and secret empty. Choose **Create as a plugin** and install it from Personal. Run `npm run operator -- pairing` in the operator terminal. Enter the five-minute, single-use code on Myelin’s consent page. A mistyped code can be replaced while the same connection request is valid. If it expires, start a fresh Connect action in ChatGPT. [ChatGPT connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt)
 
 The paired identity is a shared synthetic operator. It can read authorized demo repositories, capture investigations and request billable compilation and exception review. It can propose access changes. Applying a change requires the operator’s separate approval. The grant lasts up to four hours. Disconnect the plugin in ChatGPT, or run `npm run operator -- disconnect` in the server terminal and choose the specific grant. Keep pairing codes out of chats, recordings and issue reports.
 
@@ -54,20 +54,18 @@ npm run prepare-demo -- --chatgpt
 npm run console
 ```
 
-## Deployment and rollback
+## Deployment and recovery
 
-The live Node service listens on loopback port 4317. The existing Cloudflare quick tunnel forwards HTTPS there. Restarting that tunnel can change the hostname, which also changes the OAuth issuer. Keep it running. A replacement origin requires updating the private canonical-origin configuration, restarting Node and reconnecting the private plugin. A stable named HTTPS deployment with persistent SQLite storage and backed-up secrets would remove this dependency. No managed host has been provisioned.
+Myelin listens on loopback port 4317 by default. The previous temporary public endpoint is offline. A ChatGPT deployment needs a reachable HTTPS origin, a persistent database and the same vault across service restarts. Changing the origin changes the OAuth issuer. Reconnect the private plugin and review its advertised tools after a change.
 
-The pre-deadline tag is `release/hackathon-launch-2026-12-10`. From the original project directory, prepare a separate fallback checkout while the service stays online. The archived launch movies are local files.
+The [local reader package](../packages/myelin-plugin.zip) connects to the loopback MCP endpoint. To build a paired package for a configured deployment, run the following in the server environment.
 
 ```sh
-git worktree add --detach /private/tmp/myelin-launch-rollback release/hackathon-launch-2026-12-10
-npm --prefix /private/tmp/myelin-launch-rollback ci
-npm --prefix /private/tmp/myelin-launch-rollback run panel:build
-cp submission/myelin-launch.mp4 submission/myelin-demo.mp4 /private/tmp/myelin-launch-rollback/submission/
-lsof -nP -iTCP:4317 -sTCP:LISTEN
+npm run plugin:package -- "$MYELIN_PUBLIC_ORIGIN/operator/mcp"
 ```
 
-If rollback is needed, stop the identified Node listener in its own terminal. Keep the tunnel process running. In the original project directory run `node /private/tmp/myelin-launch-rollback/src/boot.ts`. In a second terminal run `curl -fsS http://127.0.0.1:4317/health` and `curl -fsSI https://genres-communities-boulder-hill.trycloudflare.com/showcase`. Reopen the panel in the paired ChatGPT conversation and inspect the saved B-101 trace. The server's working directory preserves the original private configuration, database, ledger and vault. The launch source reads its own compiled panel and movies. The newer experiments stay on disk for the product release. To switch forward, stop only the fallback listener, use `npm start` in the original checkout and run `npm run doctor -- --public`.
+The generated ZIP is in `.myelin/packages/`. The public reader and the paired operator use separate MCP endpoints. Only an operator can grant permission to a procedure.
 
-For a support report, provide the approximate time, build ID, version, execution ID and the doctor’s failed check. Share no codes, cookies, tokens or raw databases. The repository owner operates this demo.
+Before an upgrade, back up the database using SQLite’s backup API and save the vault and configuration separately with restricted permissions. Test the release against a copy. To roll back, stop the Myelin listener, start the previous known-good revision with its compatible data and original origin, then verify health, MCP discovery and the paired panel. Run `npm run doctor` to check local service health.
+
+For a support report, include the time, build ID, program version, execution ID and failed diagnostic. Keep credentials and private databases local.

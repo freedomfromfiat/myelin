@@ -1,4 +1,4 @@
-// Run against release/hackathon-launch-2026-12-10 with the archived panel bundle.
+// Run against the 0.1.0 release with the archived panel bundle.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'

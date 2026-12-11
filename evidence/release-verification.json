@@ -27,7 +27,7 @@
     "dependency and OS caches"
   ],
   "inspectedMedia": {
-    "asset": "submission/myelin-demo.mp4",
+    "asset": "media/myelin-investigation.mp4",
     "sha256": "c30b6235ec4771d3326006fcd8f7bd5918f3f50f0200e5439aed836c9cd922b2",
     "decodedSeconds": 60,
     "width": 1280,
@@ -44,5 +44,5 @@
     "host": "genres-communities-boulder-hill.trycloudflare.com",
     "existingProcessesPreserved": true
   },
-  "scope": "Finite secret-pattern, known-value, filename and manual checks. No secrets identified. No remote collaborator grants, visibility changes, directory publication or entry submission."
+  "scope": "Finite secret-pattern, known-value, filename and manual checks. No secrets identified."
 }

@@ -20,9 +20,7 @@
       "Can you make that investigation repeatable?",
       "Use the approved procedure on B-104."
     ],
-    "websiteURL": "https://genres-communities-boulder-hill.trycloudflare.com/",
-    "privacyPolicyURL": "https://genres-communities-boulder-hill.trycloudflare.com/privacy",
-    "termsOfServiceURL": "https://genres-communities-boulder-hill.trycloudflare.com/terms",
+    "websiteURL": "https://github.com/freedomfromfiat/myelin",
     "logo": "./assets/myelin.png",
     "composerIcon": "./assets/myelin.png"
   },

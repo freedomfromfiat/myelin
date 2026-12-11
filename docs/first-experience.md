@@ -46,7 +46,7 @@ Each start creates a separate SQLite workspace with synthetic records. Existing 
 
 Return to the original conversation and say **“Continue my Myelin experiment.”** The server checks the original grant on every access. It can resume an unambiguous experiment with that grant. When multiple experiments exist, the original conversation retains the correct reference. An expired or revoked grant needs a new authorized experiment. **End experiment** stops new actions in that workspace. Readable records remain available to its authorized connection.
 
-If the installed connection still has its old tool catalog, refresh the existing connection in ChatGPT’s plugin settings and open a new conversation with Myelin selected. If the user cannot pair an operator connection, the public example and captioned reference-host walkthrough remain accessible. [Live synthetic example](https://genres-communities-boulder-hill.trycloudflare.com/try) · [Product walkthrough](https://genres-communities-boulder-hill.trycloudflare.com/try/watch)
+If the installed plugin still shows the previous tool list, refresh its MCP connection in ChatGPT and open a new conversation. You can also start Myelin locally, then visit `/try` for the synthetic example or `/try/watch` for the captioned walkthrough. [Local setup](../README.md#run-locally)
 
 ## Reproduce the evidence
 

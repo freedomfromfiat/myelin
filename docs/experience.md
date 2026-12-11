@@ -1,6 +1,6 @@
 # Product evidence · December 10, 2026
 
-The working release before the 4 p.m. Pacific deadline was `fb386c8db313a2b471153c362e63a9cbaece6b81`. The guided conversation was recorded against `dbb3f903c39ab5377e3ae824bf79d1e1f4d6b953`. The final tested implementation is `7b408751c2878aeea8bfc3152f3313796cc5272b`, which clarifies two panel sentences and adds deployment and protocol checks. These changes were built after the deadline. The historical source, submission packet and films remain available at the launch tag. Organizer form submission status is unknown.
+The desktop and mobile comparisons use release 0.1.0 as their baseline. The guided conversation was recorded against `dbb3f903c39ab5377e3ae824bf79d1e1f4d6b953`. The clean-checkout verification used `7b408751c2878aeea8bfc3152f3313796cc5272b`.
 
 ## One conversation, one private experiment
 

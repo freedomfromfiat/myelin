@@ -28,4 +28,6 @@ The generated triage graph reads the build, checks its signature and branches on
 
 The graph checker, immutable artifacts, independent expectations, version-bound approvals, bounded execution and reconciliation pattern can be reused. The current registry, predicates, postconditions, identities and validation corpus are CI-specific. A support, reconciliation or data-processing adapter would need its own authoritative records, allowed reads and writes, expected outcomes, authorization and retry semantics. Each domain is an untested extension today.
 
+Versions 3 and 4 include the synthetic B-101 observations, generated programs and independent test results. Their content hashes match the recorded artifacts. [Candidate records](../evidence/triage-candidates.json)
+
 See [performance methodology and trade-offs](../PERFORMANCE.md), [service operations](operator.md) and the [product evidence review](experience.md).

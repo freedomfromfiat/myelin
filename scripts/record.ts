@@ -201,10 +201,10 @@ try {
     .all('SELECT receipt FROM executions ORDER BY rowid')
     .map((v) => JSON.parse(v.receipt).result.status)
   assert.deepEqual(outcomes, ['SUCCEEDED', 'ESCALATED', 'DENIED'])
-  mkdirSync('submission', { recursive: true })
+  mkdirSync('media', { recursive: true })
   mkdirSync('evidence/experience', { recursive: true })
-  copyFileSync(file, resolve('submission/myelin-product-tour.mp4'))
-  writeFileSync('submission/myelin-product-tour.vtt', vtt)
+  copyFileSync(file, resolve('media/myelin-product-tour.mp4'))
+  writeFileSync('media/myelin-product-tour.vtt', vtt)
   writeFileSync(
     'evidence/experience/product-tour.json',
     JSON.stringify(
@@ -221,7 +221,7 @@ try {
       2,
     ) + '\n',
   )
-  console.log({ file: 'submission/myelin-product-tour.mp4', media: media.format, outcomes })
+  console.log({ file: 'media/myelin-product-tour.mp4', media: media.format, outcomes })
 } finally {
   await browser.close()
   await host.close()

@@ -1,4 +1,4 @@
-# Myelin performance and judging evidence
+# Myelin performance
 
 ## Three claims for the keynote
 
@@ -53,7 +53,7 @@ The 1,000-run sweep measured 1,636, 1,846, 2,023 and 1,663 executions/s at respe
 
 One thousand deliveries of one logical request resulted in **one receipt**. One hundred distinct event IDs concerning one incident produced **one business operation**, 100 authorization receipts, zero duplicate writes, and recovery after a simulated lost acknowledgement. A separate real race used six SQLite connections. Revoking access blocked both replay and a new request. The regression suite also exercises stale approvals, tampered graphs, changed schemas, malformed inputs, postconditions, log injection, cancellation, unknown write outcomes and four-attempt delivery exhaustion. [Persisted results](evidence/frontier-resilience.json) · [Regression transcript](evidence/tests.tap)
 
-## Questions from judges
+## Engineering trade-offs
 
 - **What does Myelin add to skills and programmatic tool calling?** A skill can convey the procedure and programmatic tools can execute or batch it. Myelin starts from recorded MCP interactions and produces the inspectable, typed program with provenance, negative validation evidence, an approved scope and per-run receipts. The strong programmatic baseline is included above.
 - **What changes when access changes or an unfamiliar condition appears?** Current grants and scope are checked before and during dispatch and again when committing. Unknown signatures produce structured exceptions. A bounded investigator can recommend a next step. A review cannot promote a version, grant access or turn uncertainty into success. [Policy and runtime](src/capabilities.ts) · [Investigator](src/exception.ts)

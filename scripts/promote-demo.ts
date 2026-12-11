@@ -8,7 +8,7 @@ for (const capabilityId of ['cap_triage', 'cap_classify']) {
   const c = capability(s, k)
   if (c.state === 'DRAFT') await validate(s, 'operator', k)
   if (capability(s, k).state === 'VALIDATED') {
-    // The hackathon demo operator is explicitly authorized to promote passing synthetic candidates.
+    // Local fixture setup approves only a validated candidate in this synthetic workspace.
     const p = preview(s, 'operator', { ...k, action: 'activate' })
     approveLocally(s, p.previewId, p.digest)
     commit(s, 'operator', p.previewId, 'activate')

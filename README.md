@@ -4,7 +4,7 @@
 
 Yesterday an agent investigated a failed software build. Today another build fails. Myelin can turn the first investigation into tested software, ask where it may run, and use it on the next build. A familiar case gets a checked answer. An unfamiliar one goes back for investigation. Missing permission stops the run.
 
-**Try a build.** Choose B-104, B-103 or B-106. These are synthetic CI records. The public example reads current state and saves an actual execution record. [Run the live example](https://genres-communities-boulder-hill.trycloudflare.com/try) · [Watch the captioned product tour](https://genres-communities-boulder-hill.trycloudflare.com/try/watch) · [Public showcase and narrated launch film](https://genres-communities-boulder-hill.trycloudflare.com/showcase)
+**Try a build.** Start Myelin locally and open `/try`. Choose B-104, B-103 or B-106 to see a completed investigation, an unfamiliar failure, or a permission denial. Each run reads current synthetic CI records and saves its outcome. [Run locally](#run-locally) · [Product films](DEMO.md)
 
 ## Start with one question
 
@@ -25,9 +25,10 @@ ChatGPT decides which offered tool to call. Myelin enforces the version and perm
 
 ## Run locally
 
-Use Node 24.16 or later. In a fresh checkout, the following prepares an isolated synthetic workspace, verifies archived generated artifacts, activates the replay fixtures as its local operator, and leaves the genuine ChatGPT v2 candidate awaiting review.
+Use Node 24.16 or later. Install Git LFS to retrieve the recordings. In a fresh checkout, the following prepares an isolated synthetic workspace, verifies archived generated artifacts, activates the replay fixtures as its local operator, and leaves the genuine ChatGPT v2 candidate awaiting review.
 
 ```sh
+git lfs pull
 npm ci
 export MYELIN_DB=.myelin/local-guide.sqlite
 npm run prepare-demo -- --chatgpt
@@ -52,6 +53,6 @@ A separate local stress test persisted 10,000 receipts in 5.315 seconds on one M
 
 The product review includes browser screenshots, a fresh API-backed investigation, independent tests, scope changes, accessibility checks and the boundaries of native-host verification. [Experience review](docs/experience.md) · [Engineering and security](docs/engineering.md)
 
-## Release history
+## Hosting
 
-The pre-deadline source, submission packet, benchmark results and original recording evidence remain at `release/hackathon-launch-2026-12-10`, commit `fb386c8db313a2b471153c362e63a9cbaece6b81`. The product tour and evidence viewer were developed afterward. The private demo uses a temporary HTTPS tunnel. [Original submission packet](SUBMISSION.md) · [Historical demo](DEMO.md)
+Myelin can run on your own machine. The guided ChatGPT experience also needs an operator-managed HTTPS deployment. The original temporary endpoint is offline. [Operator guide](docs/operator.md) · [Engineering reference](docs/engineering.md)

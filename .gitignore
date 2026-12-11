@@ -1,4 +1,3 @@
-
 .env
 .env.*
 !.env.example
@@ -13,6 +12,3 @@ node_modules/
 *.pem
 *.log
 .cloudflared/
-submission/*.mp4
-submission/*.mov
-submission/SUBMISSION.md
