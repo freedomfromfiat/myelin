@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-11T00:48:06.300Z",
+  "surface": "Chrome, official MCP Apps reference host, isolated database. Original v2 artifact replay; local operator actions.",
+  "openingCalls": [
+    "open_myelin"
+  ],
+  "openMs": 491.3413330000001,
+  "runMs": 57.370334000000184,
+  "workerMs": 2.80929100000003,
+  "samples": 1,
+  "visibleTerms": [],
+  "activationActions": [
+    "Review and approve",
+    "Approve and apply change",
+    "Return to panel"
+  ],
+  "selectedScope": [
+    "beacon"
+  ],
+  "committedScope": [
+    "beacon"
+  ],
+  "newScope": [
+    "atlas"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1000,
+      "overflow": false
+    }
+  ],
+  "textSize200At320": true,
+  "reducedMotion": true,
+  "keyboardApproval": true,
+  "liveTraceReadCount": 2,
+  "reopenRestored": true,
+  "errors": [],
+  "results": [
+    {
+      "status": "DENIED",
+      "build": "B-104",
+      "workerCalls": 0,
+      "steps": 0,
+      "version": 2,
+      "workerMs": 0.7059579999995549,
+      "executionId": "ex_11d0d7ad-cab5-430f-9a93-f003f1f59a5b"
+    },
+    {
+      "status": "SUCCEEDED",
+      "build": "B-104",
+      "workerCalls": 0,
+      "steps": 6,
+      "version": 2,
+      "workerMs": 2.80929100000003,
+      "executionId": "ex_e50f9180-44ee-4ad7-b90a-33959114affa"
+    },
+    {
+      "status": "ESCALATED",
+      "build": "B-103",
+      "workerCalls": 0,
+      "steps": 4,
+      "version": 2,
+      "workerMs": 1.4114159999999174,
+      "executionId": "ex_78258bd1-84f4-40ba-9aa3-4922493a5aa9"
+    }
+  ]
+}

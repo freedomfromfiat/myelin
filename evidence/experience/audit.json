@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-11T00:48:04.050Z",
+  "baseline": "fb386c8db313a2b471153c362e63a9cbaece6b81",
+  "surface": "Desktop Chrome on one Mac, sequential loopback reference hosts, same v2 artifact; synthetic data. Cold includes browser navigation and bootstrap. Warm includes reload through interactive approval. Automated axe WCAG rules.",
+  "before": {
+    "coldOpenMs": 227.91408300000012,
+    "warmReopenMs": [
+      175.94479200000023,
+      162.07558299999982,
+      153.67500000000018,
+      161.79091700000026,
+      131.51262499999984,
+      167.3106670000002,
+      148.98433299999988
+    ],
+    "primaryTextResponseBytes": [
+      8162,
+      8162,
+      8162,
+      8162,
+      8162,
+      8162,
+      8162,
+      8162
+    ],
+    "openingToolCalls": [
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace",
+      "open_myelin",
+      "inspect_workspace"
+    ],
+    "accessibility": {
+      "version": "4.14.1",
+      "passes": 21,
+      "incomplete": 0,
+      "manualReviewRules": [],
+      "violations": []
+    }
+  },
+  "after": {
+    "coldOpenMs": 207.05149999999958,
+    "warmReopenMs": [
+      164.09779100000014,
+      167.59254099999998,
+      168.83445800000027,
+      179.5618340000001,
+      173.3886249999996,
+      160.74887500000023,
+      171.83316699999978
+    ],
+    "primaryTextResponseBytes": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110
+    ],
+    "openingToolCalls": [
+      "open_myelin",
+      "open_myelin",
+      "open_myelin",
+      "open_myelin",
+      "open_myelin",
+      "open_myelin",
+      "open_myelin",
+      "open_myelin"
+    ],
+    "accessibility": {
+      "version": "4.14.1",
+      "passes": 26,
+      "incomplete": 1,
+      "manualReviewRules": [
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  },
+  "expanded": {
+    "version": "4.14.1",
+    "passes": 26,
+    "incomplete": 2,
+    "manualReviewRules": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  "publicResult": {
+    "version": "4.14.1",
+    "passes": 16,
+    "incomplete": 0,
+    "manualReviewRules": [],
+    "violations": []
+  },
+  "showcase": {
+    "version": "4.14.1",
+    "passes": 32,
+    "incomplete": 2,
+    "manualReviewRules": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-11T01:09:14.513Z",
+  "revision": "7b408751c2878aeea8bfc3152f3313796cc5272b",
+  "node": "24.20.0",
+  "npm": "11.19.0",
+  "credentialPresent": false,
+  "chatgptV2": {
+    "matched": 20,
+    "modelCalls": 0
+  },
+  "dependencySource": "lockfile with cached registry packages",
+  "commands": [
+    {
+      "command": "git clone --quiet --local --no-hardlinks <source> <checkout>",
+      "exit": 0,
+      "ms": 306
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "ms": 13
+    },
+    {
+      "command": "npm ci --offline --no-audit --no-fund",
+      "exit": 0,
+      "ms": 2128
+    },
+    {
+      "command": "npm run check",
+      "exit": 0,
+      "ms": 417
+    },
+    {
+      "command": "npm run prepare-demo",
+      "exit": 0,
+      "ms": 374
+    },
+    {
+      "command": "npm run prepare-demo -- --chatgpt",
+      "exit": 0,
+      "ms": 301
+    },
+    {
+      "command": "node scripts/chatgpt-bench.ts",
+      "exit": 0,
+      "ms": 593
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "ms": 2016
+    },
+    {
+      "command": "npm run demo",
+      "exit": 0,
+      "ms": 710
+    },
+    {
+      "command": "npm --version",
+      "exit": 0,
+      "ms": 81
+    }
+  ],
+  "tests": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "demo": {
+    "statuses": [
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "SUCCEEDED",
+      "ESCALATED",
+      "DENIED"
+    ],
+    "businessOperations": 1,
+    "scopeChange": "DENIED",
+    "eventDeduplicated": true
+  }
+}

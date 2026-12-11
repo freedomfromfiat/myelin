@@ -1,0 +1,35 @@
+{
+  "release": "fb386c8db313a2b471153c362e63a9cbaece6b81",
+  "host": "Local Chrome MCP Apps reference host; isolated replay of genuine v2; one observational sample",
+  "openingCalls": [
+    "open_myelin",
+    "inspect_workspace"
+  ],
+  "openMs": 222.46624999999995,
+  "runMs": 159.37012500000037,
+  "workerMs": 3.430749999999989,
+  "activationActions": [
+    "Activate",
+    "Open operator approval",
+    "Approve and apply change",
+    "Return to panel",
+    "Refresh evidence"
+  ],
+  "selectedScope": [
+    "beacon"
+  ],
+  "committedScope": [
+    "atlas"
+  ],
+  "awaitingStateDisplayedApproved": true,
+  "visibleTerms": [
+    "capability",
+    "compiled",
+    "fixtures",
+    "graph",
+    "receipts",
+    "scope",
+    "validation"
+  ],
+  "workerResult": "SUCCEEDED"
+}

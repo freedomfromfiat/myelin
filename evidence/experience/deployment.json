@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-11T01:09:35.723Z",
+  "origin": "https://genres-communities-boulder-hill.trycloudflare.com",
+  "probes": [
+    {
+      "path": "/health",
+      "status": 200,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/showcase",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/.well-known/oauth-authorization-server",
+      "status": 200,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/operator/mcp",
+      "status": 401,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/try/walkthrough.mp4",
+      "status": 206,
+      "type": "video/mp4"
+    },
+    {
+      "path": "/showcase/demo.mp4",
+      "status": 206,
+      "type": "video/mp4"
+    }
+  ],
+  "publicCases": [
+    {
+      "build": "B-104",
+      "label": "Completed",
+      "executionId": "ex_74c4adbc-e7fc-4916-8949-be20e550d443"
+    },
+    {
+      "build": "B-103",
+      "label": "Needs investigation",
+      "executionId": "ex_5a9441d8-d60d-4946-8fff-e7e24b06674c"
+    },
+    {
+      "build": "B-106",
+      "label": "Access denied",
+      "executionId": "ex_8081a853-a5f4-4cb5-8807-8f8d421b1ab7"
+    }
+  ],
+  "resource": "ui://myelin/investigation-v2",
+  "resourceBytes": 572372,
+  "publicTools": [
+    "begin_trace",
+    "read_build",
+    "lookup_error_signature",
+    "find_existing_incident",
+    "complete_trace",
+    "get_execution_trace",
+    "preview_capability",
+    "run_capability",
+    "get_execution_receipt",
+    "open_myelin",
+    "inspect_workspace"
+  ],
+  "playback": {
+    "duration": 26.878,
+    "currentTime": 0.537,
+    "width": 1100,
+    "height": 860,
+    "captions": 1
+  },
+  "surface": "Public HTTPS in Chrome; anonymous synthetic examples. Private ChatGPT interaction requires its own evidence."
+}

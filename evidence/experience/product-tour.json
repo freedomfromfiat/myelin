@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-11T00:35:01.968Z",
+  "host": "Local Chrome reference host, genuine archived ChatGPT trace and v2 program, fresh isolated validation and operator approval. Captioned, silent.",
+  "selection": {
+    "capabilityId": "cap_triage",
+    "version": 2
+  },
+  "capturedFrames": 32,
+  "outcomes": [
+    "SUCCEEDED",
+    "ESCALATED",
+    "DENIED"
+  ],
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1100,
+        "height": 860
+      },
+      {
+        "codec_name": "mov_text"
+      }
+    ],
+    "format": {
+      "duration": "26.878000",
+      "size": "597467"
+    }
+  },
+  "cues": [
+    {
+      "start": 0.05238308400000005,
+      "end": 3.7406675,
+      "text": "A recorded ChatGPT investigation of synthetic build B-101. This walkthrough uses the local MCP Apps reference host."
+    },
+    {
+      "start": 3.740712917,
+      "end": 7.495568334,
+      "text": "Three observed reads became this eight-instruction program. The build ID is an input."
+    },
+    {
+      "start": 7.495574375,
+      "end": 11.338307792,
+      "text": "Myelin now runs the independent tests again. All eleven expected outcomes match."
+    },
+    {
+      "start": 11.338315875000001,
+      "end": 15.010814667,
+      "text": "The operator reviews the exact version and repository. Only the operator can grant permission."
+    },
+    {
+      "start": 15.010834833999999,
+      "end": 18.855395042,
+      "text": "With approval for atlas, the worker reads a new build. It recommends opening an incident."
+    },
+    {
+      "start": 18.855570042000004,
+      "end": 22.620876917,
+      "text": "For an unfamiliar signature, the worker hands the case back for investigation."
+    },
+    {
+      "start": 22.620899209000005,
+      "end": 26.877617917000002,
+      "text": "A build outside the approved scope stops here. The receipt contains the denial."
+    }
+  ]
+}

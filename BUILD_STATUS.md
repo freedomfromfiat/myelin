@@ -1,5 +1,7 @@
 # Build status
 
+The post-deadline product release adds the guided ChatGPT experiment, visible program and permissions, and a live public sandbox. [Guided demo](docs/first-experience.md) · [Measured product review](docs/experience.md). The entries below describe the pre-deadline build.
+
 The checkout started at **1:44 p.m. Pacific, December 10, 2026** on an empty `main` with no starting commit. The original local first snapshot was `c06300cc1c90764b043581ade03e075b3dff48c7`. Its private backup includes the original recording. The published initial source commit `3ba6f4436d2fd4937af6a6f1be790f4d1d122776` omits only that movie. Use `git rev-parse HEAD` for the delivered revision. Submission is due at **4:00 p.m. Pacific**. The one-minute recording, private package and submission checklist are ready. [Event guide](https://built-for-chatgpt-dec-2026.openai.chatgpt.site/#measure-demo-and-submit) · [Checklist](SUBMISSION.md)
 
 ## Verified during the build

@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: stop switch refuses new model calls before reserving or dispatching
+ok 1 - stop switch refuses new model calls before reserving or dispatching
+  ---
+  duration_ms: 4.613917
+  type: 'test'
+  ...
+# Subtest: reservations survive uncertainty, count against the ceiling, and limit concurrent work
+ok 2 - reservations survive uncertainty, count against the ceiling, and limit concurrent work
+  ---
+  duration_ms: 6.734209
+  type: 'test'
+  ...
+# Subtest: pricing separates cache reads, cache writes, and billed output with reasoning included once
+ok 3 - pricing separates cache reads, cache writes, and billed output with reasoning included once
+  ---
+  duration_ms: 0.161458
+  type: 'test'
+  ...
+# Subtest: unknown pricing and oversized inputs fail before billing
+ok 4 - unknown pricing and oversized inputs fail before billing
+  ---
+  duration_ms: 3.064292
+  type: 'test'
+  ...
+# Subtest: independent SQLite connections race six approved writes to one incident
+ok 5 - independent SQLite connections race six approved writes to one incident
+  ---
+  duration_ms: 1118.498084
+  type: 'test'
+  ...
+# Subtest: two captured investigations produced distinct graph operations and returned API usage records
+ok 6 - two captured investigations produced distinct graph operations and returned API usage records
+  ---
+  duration_ms: 2.270625
+  type: 'test'
+  ...
+# Subtest: compiler rejects unknown operation
+ok 7 - compiler rejects unknown operation
+  ---
+  duration_ms: 5.568458
+  type: 'test'
+  ...
+# Subtest: compiler rejects invalid reference
+ok 8 - compiler rejects invalid reference
+  ---
+  duration_ms: 0.708792
+  type: 'test'
+  ...
+# Subtest: compiler rejects missing input
+ok 9 - compiler rejects missing input
+  ---
+  duration_ms: 0.251167
+  type: 'test'
+  ...
+# Subtest: compiler rejects incompatible type
+ok 10 - compiler rejects incompatible type
+  ---
+  duration_ms: 0.296792
+  type: 'test'
+  ...
+# Subtest: compiler rejects forward reference
+ok 11 - compiler rejects forward reference
+  ---
+  duration_ms: 0.5235
+  type: 'test'
+  ...
+# Subtest: compiler rejects cycle
+ok 12 - compiler rejects cycle
+  ---
+  duration_ms: 0.31625
+  type: 'test'
+  ...
+# Subtest: compiler rejects unbounded limit
+ok 13 - compiler rejects unbounded limit
+  ---
+  duration_ms: 0.550541
+  type: 'test'
+  ...
+# Subtest: compiler rejects unobserved tool
+ok 14 - compiler rejects unobserved tool
+  ---
+  duration_ms: 0.449541
+  type: 'test'
+  ...
+# Subtest: compiler rejects unreachable node
+ok 15 - compiler rejects unreachable node
+  ---
+  duration_ms: 0.451042
+  type: 'test'
+  ...
+# Subtest: compiler rejects missing branch dependency
+ok 16 - compiler rejects missing branch dependency
+  ---
+  duration_ms: 0.310083
+  type: 'test'
+  ...
+# Subtest: compiler rejects forbidden transformation
+ok 17 - compiler rejects forbidden transformation
+  ---
+  duration_ms: 0.256417
+  type: 'test'
+  ...
+# Subtest: compiler rejects unknown dispatch field
+ok 18 - compiler rejects unknown dispatch field
+  ---
+  duration_ms: 0.192041
+  type: 'test'
+  ...
+# Subtest: independent validation blocks a structurally valid candidate that reverses its known-signature predicate
+ok 19 - independent validation blocks a structurally valid candidate that reverses its known-signature predicate
+  ---
+  duration_ms: 16.523
+  type: 'test'
+  ...
+# Subtest: every mandatory validation row passes for the two actual generated artifacts
+ok 20 - every mandatory validation row passes for the two actual generated artifacts
+  ---
+  duration_ms: 20.03525
+  type: 'test'
+  ...
+# Subtest: new inputs use current authoritative state and unknown signatures return bounded exceptions
+ok 21 - new inputs use current authoritative state and unknown signatures return bounded exceptions
+  ---
+  duration_ms: 11.414416
+  type: 'test'
+  ...
+# Subtest: postconditions detect altered incident state between the last lookup and return
+ok 22 - postconditions detect altered incident state between the last lookup and return
+  ---
+  duration_ms: 8.577916
+  type: 'test'
+  ...
+# Subtest: resource version changes, cancellation and deadlines stop subsequent work
+ok 23 - resource version changes, cancellation and deadlines stop subsequent work
+  ---
+  duration_ms: 9.1085
+  type: 'test'
+  ...
+# Subtest: live grants and narrowed scope block execution including event replay
+ok 24 - live grants and narrowed scope block execution including event replay
+  ---
+  duration_ms: 12.832458
+  type: 'test'
+  ...
+# Subtest: an in-flight workflow observes access revocation before its next read
+ok 25 - an in-flight workflow observes access revocation before its next read
+  ---
+  duration_ms: 10.649958
+  type: 'test'
+  ...
+# Subtest: event ids deduplicate concurrent identical runs and reject reuse with new parameters
+ok 26 - event ids deduplicate concurrent identical runs and reject reuse with new parameters
+  ---
+  duration_ms: 11.376542
+  type: 'test'
+  ...
+# Subtest: two distinct events and concurrent commits produce one business operation and recover a lost response
+ok 27 - two distinct events and concurrent commits produce one business operation and recover a lost response
+  ---
+  duration_ms: 9.169583
+  type: 'test'
+  ...
+# Subtest: unreconciled synthetic timeout is durably UNKNOWN and retry cannot create another incident
+ok 28 - unreconciled synthetic timeout is durably UNKNOWN and retry cannot create another incident
+  ---
+  duration_ms: 8.787917
+  type: 'test'
+  ...
+# Subtest: changes require bound human authorization and reject expiry, tampering and stale scope
+ok 29 - changes require bound human authorization and reject expiry, tampering and stale scope
+  ---
+  duration_ms: 9.454208
+  type: 'test'
+  ...
+# Subtest: stale build invalidates incident approval; disable blocks future executions
+ok 30 - stale build invalidates incident approval; disable blocks future executions
+  ---
+  duration_ms: 7.128125
+  type: 'test'
+  ...
+# Subtest: trace ownership, dependencies and closure isolate interleaved investigations
+ok 31 - trace ownership, dependencies and closure isolate interleaved investigations
+  ---
+  duration_ms: 2.0485
+  type: 'test'
+  ...
+# Subtest: restart preserves receipts, lifecycle, source observations and hash
+ok 32 - restart preserves receipts, lifecycle, source observations and hash
+  ---
+  duration_ms: 22.796958
+  type: 'test'
+  ...
+# Subtest: contract drift blocks an active workflow before dispatch
+ok 33 - contract drift blocks an active workflow before dispatch
+  ---
+  duration_ms: 5.389208
+  type: 'test'
+  ...
+# Subtest: authorization binds exact preview terms and rejects edited repository constraints
+ok 34 - authorization binds exact preview terms and rejects edited repository constraints
+  ---
+  duration_ms: 5.007291
+  type: 'test'
+  ...
+# Subtest: import preserves existing traces and original observation identities across databases
+ok 35 - import preserves existing traces and original observation identities across databases
+  ---
+  duration_ms: 9.559792
+  type: 'test'
+  ...
+# Subtest: compilation rechecks access for the actor and captured trace owner before any billable request
+ok 36 - compilation rechecks access for the actor and captured trace owner before any billable request
+  ---
+  duration_ms: 1.716042
+  type: 'test'
+  ...
+# Subtest: an escalation rechecks current access before returning evidence and persisting the receipt
+ok 37 - an escalation rechecks current access before returning evidence and persisting the receipt
+  ---
+  duration_ms: 5.986667
+  type: 'test'
+  ...
+# Subtest: public review shares approved graphs and keeps operator traces and inactive candidates private
+ok 38 - public review shares approved graphs and keeps operator traces and inactive candidates private
+  ---
+  duration_ms: 7.722334
+  type: 'test'
+  ...
+# Subtest: subscribing verifies challenge and signature; repeat and rotation preserve identity
+ok 39 - subscribing verifies challenge and signature; repeat and rotation preserve identity
+  ---
+  duration_ms: 36.882292
+  type: 'test'
+  ...
+# Subtest: only matching repository receives an event, duplicate exceptions do not wake it again
+ok 40 - only matching repository receives an event, duplicate exceptions do not wake it again
+  ---
+  duration_ms: 23.387667
+  type: 'test'
+  ...
+# Subtest: retries retain event identity and sign the exact payload at a fresh timestamp
+ok 41 - retries retain event identity and sign the exact payload at a fresh timestamp
+  ---
+  duration_ms: 1074.364292
+  type: 'test'
+  ...
+# Subtest: HTTP 410 stops delivery retries
+ok 42 - HTTP 410 stops delivery retries
+  ---
+  duration_ms: 7.383333
+  type: 'test'
+  ...
+# Subtest: HTTP 413 stops delivery retries
+ok 43 - HTTP 413 stops delivery retries
+  ---
+  duration_ms: 6.742334
+  type: 'test'
+  ...
+# Subtest: HTTP 302 stops delivery retries
+ok 44 - HTTP 302 stops delivery retries
+  ---
+  duration_ms: 8.937625
+  type: 'test'
+  ...
+# Subtest: revoke suppresses queued delivery
+ok 45 - revoke suppresses queued delivery
+  ---
+  duration_ms: 6.249458
+  type: 'test'
+  ...
+# Subtest: expire suppresses queued delivery
+ok 46 - expire suppresses queued delivery
+  ---
+  duration_ms: 6.892209
+  type: 'test'
+  ...
+# Subtest: unsubscribe suppresses queued delivery
+ok 47 - unsubscribe suppresses queued delivery
+  ---
+  duration_ms: 6.810708
+  type: 'test'
+  ...
+# Subtest: disconnect suppresses queued delivery
+ok 48 - disconnect suppresses queued delivery
+  ---
+  duration_ms: 6.229042
+  type: 'test'
+  ...
+# Subtest: invalid callbacks, secrets, failed verification and missing access create no subscription
+ok 49 - invalid callbacks, secrets, failed verification and missing access create no subscription
+  ---
+  duration_ms: 6.121042
+  type: 'test'
+  ...
+# Subtest: revoked access at subscription verification time aborts registration
+ok 50 - revoked access at subscription verification time aborts registration
+  ---
+  duration_ms: 4.507459
+  type: 'test'
+  ...
+# Subtest: exhausted four-attempt budget is terminal; anonymous executions cannot enqueue privileged events
+ok 51 - exhausted four-attempt budget is terminal; anonymous executions cannot enqueue privileged events
+  ---
+  duration_ms: 7.252542
+  type: 'test'
+  ...
+# Subtest: webhook verification rejects mismatched bytes and a stale signature
+ok 52 - webhook verification rejects mismatched bytes and a stale signature
+  ---
+  duration_ms: 0.411542
+  type: 'test'
+  ...
+# Subtest: a pending signed delivery resumes from the SQLite outbox after closing and reopening the database
+ok 53 - a pending signed delivery resumes from the SQLite outbox after closing and reopening the database
+  ---
+  duration_ms: 16.620959
+  type: 'test'
+  ...
+# Subtest: an open investigation follows only its own actual reads and persisted job outcome
+ok 54 - an open investigation follows only its own actual reads and persisted job outcome
+  ---
+  duration_ms: 8.005583
+  type: 'test'
+  ...
+# Subtest: the exact repository chosen for first approval applies and cannot expand on retry
+ok 55 - the exact repository chosen for first approval applies and cannot expand on retry
+  ---
+  duration_ms: 22.1855
+  type: 'test'
+  ...
+# Subtest: conversational reuse pins the newest promoted version and respects removal of permission
+ok 56 - conversational reuse pins the newest promoted version and respects removal of permission
+  ---
+  duration_ms: 16.056584
+  type: 'test'
+  ...
+# Subtest: reuse records contain fresh bounded evidence and distinguish successful work from exceptions and denials
+ok 57 - reuse records contain fresh bounded evidence and distinguish successful work from exceptions and denials
+  ---
+  duration_ms: 16.5705
+  type: 'test'
+  ...
+# Subtest: the public example has a closed input set and enforces demo access and event identity
+ok 58 - the public example has a closed input set and enforces demo access and event identity
+  ---
+  duration_ms: 64.795125
+  type: 'test'
+  ...
+# Subtest: a guided start is idempotent by request and isolated by grant, trace and database
+ok 59 - a guided start is idempotent by request and isolated by grant, trace and database
+  ---
+  duration_ms: 37.761
+  type: 'test'
+  ...
+# Subtest: experiment scope challenge and restoration require separate bound approvals and preserve the shared workspace
+ok 60 - experiment scope challenge and restoration require separate bound approvals and preserve the shared workspace
+  ---
+  duration_ms: 69.972958
+  type: 'test'
+  ...
+# Subtest: a concurrent learning request is refused while an observed operation is outstanding
+ok 61 - a concurrent learning request is refused while an observed operation is outstanding
+  ---
+  duration_ms: 14.344334
+  type: 'test'
+  ...
+# Subtest: revocation during independent testing prevents promotion
+ok 62 - revocation during independent testing prevents promotion
+  ---
+  duration_ms: 7.48425
+  type: 'test'
+  ...
+# Subtest: real HTTP clients initialize, negotiate MCP 2026, call tools, and read the thread panel resource
+ok 63 - real HTTP clients initialize, negotiate MCP 2026, call tools, and read the thread panel resource
+  ---
+  duration_ms: 211.936625
+  type: 'test'
+  ...
+# Subtest: OAuth discovery, PKCE, audience validation, explicit approval, event catalog and disconnection
+ok 64 - OAuth discovery, PKCE, audience validation, explicit approval, event catalog and disconnection
+  ---
+  duration_ms: 134.09725
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1716.114875

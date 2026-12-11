@@ -1,0 +1,695 @@
+{
+  "at": "2026-12-11T00:29:37.632Z",
+  "host": "Chrome reference host using official MCP Apps bridge. Fresh API agent and compiler. Isolated synthetic database and local operator approval.",
+  "intent": "Investigate B-101 and make it repeatable",
+  "calls": [
+    {
+      "purpose": "experience_discovery",
+      "model": "gpt-6.2-sol",
+      "state": "observed",
+      "ms": 1360.688916,
+      "input": 462,
+      "output": 21,
+      "cached": 0,
+      "estimatedUsd": 0.001134
+    },
+    {
+      "purpose": "experience_discovery",
+      "model": "gpt-6.2-sol",
+      "state": "observed",
+      "ms": 1456.2038750000002,
+      "input": 534,
+      "output": 65,
+      "cached": 0,
+      "estimatedUsd": 0.001718
+    },
+    {
+      "purpose": "experience_discovery",
+      "model": "gpt-6.2-sol",
+      "state": "observed",
+      "ms": 1712.8830420000004,
+      "input": 651,
+      "output": 44,
+      "cached": 0,
+      "estimatedUsd": 0.001742
+    },
+    {
+      "purpose": "compile",
+      "model": "gpt-6.2-astra",
+      "state": "observed",
+      "ms": 5775.022666000001,
+      "input": 1240,
+      "output": 418,
+      "cached": 0,
+      "estimatedUsd": 0.02664
+    }
+  ],
+  "estimatedUsd": 0.031234,
+  "source": {
+    "traceId": "tr_164d3006-bc55-4753-aacd-d0f84bf96654",
+    "actor": "operator",
+    "objective": "triage",
+    "buildId": "B-101",
+    "created": "2026-12-11T00:29:23.997Z",
+    "closed": "2026-12-11T00:29:28.625Z",
+    "observations": [
+      {
+        "seq": 1,
+        "op": "read_build",
+        "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+        "schemaVersion": 1,
+        "args": {
+          "buildId": "B-101"
+        },
+        "result": {
+          "buildId": "B-101",
+          "repo": "atlas",
+          "fingerprint": "TS2322",
+          "log": "Worker returned a string where a number was expected.",
+          "version": 1,
+          "synthetic": true
+        },
+        "dependencies": [],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:29:25.449Z",
+        "durationMs": 0.43962499999997817
+      },
+      {
+        "seq": 2,
+        "op": "lookup_error_signature",
+        "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "known": true,
+          "classification": "type_error",
+          "fingerprint": "TS2322"
+        },
+        "dependencies": [
+          1
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:29:26.909Z",
+        "durationMs": 0.22729199999957928
+      },
+      {
+        "seq": 3,
+        "op": "find_existing_incident",
+        "contract": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "exists": true,
+          "incidentId": "I-71"
+        },
+        "dependencies": [
+          1
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:29:26.909Z",
+        "durationMs": 0.15487500000017462
+      }
+    ]
+  },
+  "artifact": {
+    "id": "cap_triage",
+    "version": 1,
+    "created": "2026-12-11T00:29:36.776Z",
+    "objective": "triage",
+    "workflow": {
+      "name": "triage_failed_build",
+      "input": {
+        "buildId": "build_id"
+      },
+      "entry": "build",
+      "maxSteps": 6,
+      "nodes": [
+        {
+          "id": "build",
+          "op": "read_build",
+          "buildId": "input.buildId",
+          "next": "signature"
+        },
+        {
+          "id": "signature",
+          "op": "lookup_error_signature",
+          "repo": "build.repo",
+          "fingerprint": "build.fingerprint",
+          "next": "check_signature"
+        },
+        {
+          "id": "check_signature",
+          "op": "branch",
+          "test": "signature.known",
+          "yes": "incident",
+          "no": "escalate_unknown"
+        },
+        {
+          "id": "escalate_unknown",
+          "op": "escalate",
+          "reason": "unknown_signature"
+        },
+        {
+          "id": "incident",
+          "op": "find_existing_incident",
+          "repo": "build.repo",
+          "fingerprint": "signature.fingerprint",
+          "next": "check_incident"
+        },
+        {
+          "id": "check_incident",
+          "op": "branch",
+          "test": "incident.exists",
+          "yes": "link_incident",
+          "no": "recommend_open"
+        },
+        {
+          "id": "link_incident",
+          "op": "finish",
+          "action": "LINK_INCIDENT",
+          "classification": "signature.classification",
+          "incidentId": "incident.incidentId",
+          "postcondition": "existing_incident"
+        },
+        {
+          "id": "recommend_open",
+          "op": "finish",
+          "action": "RECOMMEND_OPEN",
+          "classification": "signature.classification",
+          "incidentId": null,
+          "postcondition": "no_incident"
+        }
+      ]
+    },
+    "inputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "buildId": {
+          "type": "string",
+          "pattern": "^B-[0-9]{3,6}$"
+        }
+      },
+      "required": [
+        "buildId"
+      ],
+      "additionalProperties": false
+    },
+    "outputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "DENIED",
+            "UNKNOWN",
+            "ESCALATED",
+            "CANCELLED"
+          ]
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "CLASSIFY",
+                "LINK_INCIDENT",
+                "RECOMMEND_OPEN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "incidentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "classification",
+        "incidentId"
+      ],
+      "additionalProperties": false
+    },
+    "toolContracts": {
+      "read_build": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+      "lookup_error_signature": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+      "find_existing_incident": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557"
+    },
+    "requiredPermissions": [
+      "ci:read",
+      "incidents:read"
+    ],
+    "resourceScope": [
+      "atlas",
+      "beacon"
+    ],
+    "limits": {
+      "steps": 6,
+      "deadlineMs": 1500,
+      "retries": 0
+    },
+    "provenance": {
+      "traceId": "tr_164d3006-bc55-4753-aacd-d0f84bf96654",
+      "traceHash": "ea457b8e82415c42e5b0256b19e208332b37a9f9cdc8c05b9fb449cb4443d4bf",
+      "observationIds": [
+        1,
+        2,
+        3
+      ],
+      "model": "gpt-6.2-astra",
+      "responseId": "resp_0ea172df7bf9fb65016b1b43eb276487d08dc26f4023d5c423",
+      "usageRun": "compilation_c3e1d9c6-5e2e-427e-b638-9597e1da9cb9"
+    },
+    "contentHash": "a7b59b6f656994d3772a2e6eb9b84b64e8f90eb5315352a93820030ba8dcb14a"
+  },
+  "validation": {
+    "digest": "a7b59b6f656994d3772a2e6eb9b84b64e8f90eb5315352a93820030ba8dcb14a",
+    "at": "2026-12-11T00:29:36.808Z",
+    "ms": 5.513084000000163,
+    "passed": true,
+    "cases": [
+      {
+        "name": "existing incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "new incident recommendation",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "unfamiliar signature",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "other repository current incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "passed": true
+      },
+      {
+        "name": "whitespace and case",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "instruction in log",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "repository changes incident identity",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "principal lacks repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "capability excludes repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing build",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed identifier",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "serviceActivity": [
+    {
+      "stage": "compile",
+      "started": "2026-12-11T00:29:30.992Z",
+      "finished": "2026-12-11T00:29:36.777Z",
+      "outcome": "returned"
+    },
+    {
+      "stage": "test",
+      "started": "2026-12-11T00:29:36.800Z",
+      "finished": "2026-12-11T00:29:36.810Z",
+      "outcome": "returned"
+    }
+  ],
+  "approved": {
+    "actor": "operator",
+    "action": "activate",
+    "at": "2026-12-11T00:29:37.388Z"
+  },
+  "reuse": {
+    "executionId": "ex_0c63e12f-09c4-4fed-aaff-e06748be2d47",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "artifactHash": "a7b59b6f656994d3772a2e6eb9b84b64e8f90eb5315352a93820030ba8dcb14a",
+    "actor": "operator",
+    "buildId": "B-104",
+    "repo": "atlas",
+    "eventId": "panel-9a573c69-3c0d-44db-9af9-dcb420fe4356",
+    "at": "2026-12-11T00:29:37.546Z",
+    "result": {
+      "status": "SUCCEEDED",
+      "action": "RECOMMEND_OPEN",
+      "classification": "dependency_drift",
+      "incidentId": null
+    },
+    "reason": null,
+    "steps": [
+      {
+        "node": "build",
+        "op": "read_build",
+        "ms": 0.08583299999918381,
+        "inputs": {
+          "buildId": "B-104"
+        },
+        "outputs": {
+          "buildId": "B-104",
+          "repo": "atlas",
+          "fingerprint": "LOCK-DRIFT",
+          "version": 1,
+          "synthetic": true
+        }
+      },
+      {
+        "node": "signature",
+        "op": "lookup_error_signature",
+        "ms": 0.05437499999970896,
+        "inputs": {
+          "repo": "atlas",
+          "fingerprint": "LOCK-DRIFT"
+        },
+        "outputs": {
+          "known": true,
+          "classification": "dependency_drift",
+          "fingerprint": "LOCK-DRIFT"
+        }
+      },
+      {
+        "node": "check_signature",
+        "op": "branch",
+        "ms": 0.006250000000363798,
+        "outputs": {
+          "matched": true
+        },
+        "next": "incident"
+      },
+      {
+        "node": "incident",
+        "op": "find_existing_incident",
+        "ms": 0.07666600000084145,
+        "inputs": {
+          "repo": "atlas",
+          "fingerprint": "LOCK-DRIFT"
+        },
+        "outputs": {
+          "exists": false,
+          "incidentId": null
+        }
+      },
+      {
+        "node": "check_incident",
+        "op": "branch",
+        "ms": 0.002708999998503714,
+        "outputs": {
+          "matched": false
+        },
+        "next": "recommend_open"
+      },
+      {
+        "node": "recommend_open",
+        "op": "finish",
+        "ms": 0.016500000001542503
+      }
+    ],
+    "toolCalls": 3,
+    "workerModelCalls": 0,
+    "buildVersion": 1,
+    "ms": 1.7027500000003783,
+    "exception": null
+  },
+  "unfamiliar": {
+    "executionId": "ex_a8061599-0360-42db-a95d-38e5b4babf16",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "artifactHash": "a7b59b6f656994d3772a2e6eb9b84b64e8f90eb5315352a93820030ba8dcb14a",
+    "actor": "operator",
+    "buildId": "B-103",
+    "repo": "atlas",
+    "eventId": null,
+    "at": "2026-12-11T00:29:37.628Z",
+    "result": {
+      "status": "ESCALATED",
+      "action": null,
+      "classification": null,
+      "incidentId": null
+    },
+    "reason": "unknown_signature",
+    "steps": [
+      {
+        "node": "build",
+        "op": "read_build",
+        "ms": 0.1415839999990567,
+        "inputs": {
+          "buildId": "B-103"
+        },
+        "outputs": {
+          "buildId": "B-103",
+          "repo": "atlas",
+          "fingerprint": "SIGMA-09",
+          "version": 1,
+          "synthetic": true
+        }
+      },
+      {
+        "node": "signature",
+        "op": "lookup_error_signature",
+        "ms": 0.09195899999940593,
+        "inputs": {
+          "repo": "atlas",
+          "fingerprint": "SIGMA-09"
+        },
+        "outputs": {
+          "known": false,
+          "classification": null,
+          "fingerprint": "SIGMA-09"
+        }
+      },
+      {
+        "node": "check_signature",
+        "op": "branch",
+        "ms": 0.006416000000172062,
+        "outputs": {
+          "matched": false
+        },
+        "next": "escalate_unknown"
+      },
+      {
+        "node": "escalate_unknown",
+        "op": "escalate",
+        "ms": 0
+      }
+    ],
+    "toolCalls": 2,
+    "workerModelCalls": 0,
+    "buildVersion": 1,
+    "ms": 1.480666999999812,
+    "exception": {
+      "executionId": "ex_a8061599-0360-42db-a95d-38e5b4babf16",
+      "version": 1,
+      "reason": "unknown_signature",
+      "evidence": {
+        "node": "escalate_unknown",
+        "buildVersion": 1
+      },
+      "permittedNextSteps": [
+        "inspect_trace",
+        "investigate_read_only"
+      ]
+    }
+  },
+  "denied": {
+    "executionId": "ex_793ca425-5894-4510-8369-32e55704222b",
+    "capabilityId": "cap_triage",
+    "version": 1,
+    "artifactHash": "a7b59b6f656994d3772a2e6eb9b84b64e8f90eb5315352a93820030ba8dcb14a",
+    "actor": "operator",
+    "buildId": "B-106",
+    "repo": null,
+    "eventId": null,
+    "at": "2026-12-11T00:29:37.632Z",
+    "result": {
+      "status": "DENIED",
+      "action": null,
+      "classification": null,
+      "incidentId": null
+    },
+    "reason": "repository_out_of_scope",
+    "steps": [],
+    "toolCalls": 0,
+    "workerModelCalls": 0,
+    "buildVersion": null,
+    "ms": 0.15120799999931478,
+    "exception": {
+      "executionId": "ex_793ca425-5894-4510-8369-32e55704222b",
+      "version": 1,
+      "reason": "repository_out_of_scope",
+      "evidence": {
+        "node": null,
+        "buildVersion": null
+      },
+      "permittedNextSteps": [
+        "request_authorized_review"
+      ]
+    }
+  }
+}

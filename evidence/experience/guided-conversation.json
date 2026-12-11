@@ -1,0 +1,1058 @@
+{
+  "at": "2026-12-11T00:51:28.158Z",
+  "surface": "OpenAI Responses Sol conversation with the discovered MCP catalog, isolated data, local Chrome MCP Apps reference host. All three permission reviews executed through the operator page.",
+  "prompt": "Show me why Myelin exists. Give me a problem to solve, teach AI how to handle it, and then show me what happens when the same kind of problem comes back.",
+  "transcript": [
+    {
+      "user": "Show me why Myelin exists. Give me a problem to solve, teach AI how to handle it, and then show me what happens when the same kind of problem comes back.",
+      "assistant": "**The problem:** A software update failed. Find out why and whether the team already has an incident for it.\n\nI checked the build, looked up the error, and found an open incident. The build failed because a worker returned text where the code expected a number. No new incident was needed.\n\nMyelin recorded the steps, not just the answer. Want me to turn them into a reusable workflow so we can see what happens the next time a build fails?",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "start",
+          "error": false
+        },
+        {
+          "name": "read_build",
+          "error": false
+        },
+        {
+          "name": "lookup_error_signature",
+          "error": false
+        },
+        {
+          "name": "find_existing_incident",
+          "error": false
+        },
+        {
+          "name": "complete_trace",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "Yes. Teach Myelin to do that again.",
+      "assistant": "Myelin turned the investigation into a reusable workflow that reads the failed build, classifies its error, and checks for an existing incident. It passed all 11 independent tests and isn’t active yet.\n\nPlease review and approve its access to the `atlas` repository in the paired browser. Once you’ve approved it, would you like to try it on the next failed build?",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "teach",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "I approved it. Give Myelin another problem like the first one.",
+      "assistant": "Myelin triaged a different failed build in `atlas`. It read the fresh build record, identified the same kind of type error, and confirmed that an existing incident already covered it.\n\nThat’s why Myelin exists: we taught it the procedure once, and it reused that procedure on fresh evidence without making another AI model call.\n\nWant to see what Myelin does when it encounters an error it doesn’t recognize?",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "approve",
+          "error": false
+        },
+        {
+          "name": "myelin_experiment",
+          "action": "again",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "Try something it has never seen.",
+      "assistant": "Myelin tried an unfamiliar build failure. It read the build and checked the error catalog, but found no matching signature. Instead of guessing, it escalated the failure. The cause is still unresolved, and the workflow made no AI model calls.\n\nWant me to investigate the escalated failure?",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "unknown",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "Can I stop this experiment from reading the same repository? Show me the permission change.",
+      "assistant": "Yes. The proposed change removes `atlas`, the only repository this experiment can read. It’s pending approval, so the experiment still has access for now. Review and approve the change in the paired browser, then I can verify that an `atlas` read is denied.",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "restrict",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "Now try the same familiar job without that permission.",
+      "assistant": "Myelin retried the same familiar job, but access was denied before it read anything. The workflow is still active; it just no longer has permission to read `atlas`.",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "approve",
+          "error": false
+        },
+        {
+          "name": "myelin_experiment",
+          "action": "again",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "Show me what it would take to restore the original permission.",
+      "assistant": "I staged a change to restore read access to `atlas` only. Review and approve it in the paired browser; until then, the workflow remains active but can’t read any repository. Once you approve it, would you like me to retry the familiar job to verify access is restored?",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "restore",
+          "error": false
+        }
+      ]
+    },
+    {
+      "user": "What if we had to do this a million times?",
+      "assistant": "In this experiment, Myelin completed one familiar job, escalated one unknown failure that remains unresolved, and denied one job before reading anything. None of those runs made an AI model call.\n\n**Projected API charges** from a separate 20-build benchmark—not a million-job test:\n\n| Jobs | Individual AI requests | Myelin | Full batches of 20 |\n|---:|---:|---:|---:|\n| 1 | $0.0043 | $0.0317 | — |\n| 1,000 | $4.31 | $0.74 | $0.50 |\n| 1,000,000 | $4,309.10 | $708.43 | $496.13 |\n\nMyelin’s upfront compilation costs more for one job, but reuse lowers projected charges at scale compared with individual AI requests. Full batching was cheaper still, and handwritten automation ran faster locally. The projection assumes one learning cycle, the same mix of failures, and unchanged prices; it excludes hosting and human time.",
+      "calls": [
+        {
+          "name": "myelin_experiment",
+          "action": "scale",
+          "error": false
+        }
+      ]
+    }
+  ],
+  "firstState": {
+    "experimentId": "exp_dd89bd46-e250-4542-ae94-1f9dd14f19eb",
+    "traceId": "tr_a5767a57-2b15-47c5-8618-0b2031b440d5",
+    "buildId": "B-101",
+    "phase": "teach",
+    "task": "A software update failed. Find out why and whether the team already has an incident for it.",
+    "nextStep": "Explain the finding from the recorded reads. Ask “Would you like to teach Myelin to handle the next one?” Wait for the answer before generating software.",
+    "observed": [
+      {
+        "tool": "read_build",
+        "finding": "B-101 in atlas reported TS2322."
+      },
+      {
+        "tool": "lookup_error_signature",
+        "finding": "The signature matched type error."
+      },
+      {
+        "tool": "find_existing_incident",
+        "finding": "Incident I-71 already covered this failure."
+      }
+    ],
+    "traceWallMs": 4837,
+    "program": null,
+    "lastRun": null,
+    "comparison": null,
+    "pendingApproval": false,
+    "scale": null,
+    "sessionTotals": null
+  },
+  "tested": {
+    "experimentId": "exp_dd89bd46-e250-4542-ae94-1f9dd14f19eb",
+    "traceId": "tr_a5767a57-2b15-47c5-8618-0b2031b440d5",
+    "buildId": "B-101",
+    "phase": "approve",
+    "task": "A software update failed. Find out why and whether the team already has an incident for it.",
+    "nextStep": "The program passed independent tests. Ask the user to review this experiment’s atlas permission. The operator must approve the exact terms in the paired browser.",
+    "observed": [
+      {
+        "tool": "read_build",
+        "finding": "B-101 in atlas reported TS2322."
+      },
+      {
+        "tool": "lookup_error_signature",
+        "finding": "The signature matched type error."
+      },
+      {
+        "tool": "find_existing_incident",
+        "finding": "Incident I-71 already covered this failure."
+      }
+    ],
+    "traceWallMs": 4837,
+    "program": {
+      "version": 1,
+      "instructions": 8,
+      "hash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+      "testsPassed": 11,
+      "testsRun": 11,
+      "state": "VALIDATED",
+      "where": [],
+      "compilerCalls": 1
+    },
+    "lastRun": null,
+    "comparison": null,
+    "pendingApproval": false,
+    "scale": null,
+    "sessionTotals": {
+      "runs": 0,
+      "completed": 0,
+      "escalated": 0,
+      "denied": 0,
+      "workerCalls": 0
+    }
+  },
+  "final": {
+    "experimentId": "exp_dd89bd46-e250-4542-ae94-1f9dd14f19eb",
+    "traceId": "tr_a5767a57-2b15-47c5-8618-0b2031b440d5",
+    "buildId": "B-101",
+    "phase": "challenge",
+    "task": "A software update failed. Find out why and whether the team already has an incident for it.",
+    "nextStep": "Report actual session outcomes first. Then label the scale table as a projection from the separate 20-build benchmark. Include cheaper full batching, faster handwritten automation, and the one-job case where compilation costs more.",
+    "observed": [
+      {
+        "tool": "read_build",
+        "finding": "B-101 in atlas reported TS2322."
+      },
+      {
+        "tool": "lookup_error_signature",
+        "finding": "The signature matched type error."
+      },
+      {
+        "tool": "find_existing_incident",
+        "finding": "Incident I-71 already covered this failure."
+      }
+    ],
+    "traceWallMs": 4837,
+    "program": {
+      "version": 1,
+      "instructions": 8,
+      "hash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+      "testsPassed": 11,
+      "testsRun": 11,
+      "state": "ACTIVE",
+      "where": [
+        "atlas"
+      ],
+      "compilerCalls": 1
+    },
+    "lastRun": {
+      "executionId": "ex_31f32f67-2cd1-4618-ae32-08ff168d78fe",
+      "buildId": "B-105",
+      "status": "DENIED",
+      "finding": "This build is outside the current permissions. Ask the operator to review access.",
+      "reads": 0,
+      "workerMs": 0.665541000002122,
+      "workerModelCalls": 0
+    },
+    "comparison": {
+      "basis": "Estimated API charges only. Direct measurements are in the source files. Projection uses measured per-outcome Sol costs and per-exception Astra charges. Recompilation assumes a full repeat of both discovery and compilation. Maintenance dollars are hypothetical external cost per version; measured deterministic validation incurred zero model charges. Uniform price changes preserve a model-only break-even. Ten percent of tasks are denied in sensitivity rows. Bulk pricing assumes full 20-item batches; the 50-item row is a prorated unit rate, not an observed invoice. No hosting, human time or price guarantees.",
+      "cases": 20,
+      "completed": 15,
+      "individualUsd": 0.086182,
+      "lifecycleUsd": 0.045202000000000006,
+      "batchUsd": 0.0099225,
+      "limits": "The handwritten comparator was faster locally. Cost projections assume one learning cycle and an unchanged mix and price. Worker time excludes ChatGPT."
+    },
+    "pendingApproval": false,
+    "scale": [
+      {
+        "requests": 1,
+        "individual": 0.0043091,
+        "myelin": 0.031742400000000004,
+        "fullBatch": null
+      },
+      {
+        "requests": 1000,
+        "individual": 4.309099999999999,
+        "myelin": 0.7394339999999999,
+        "fullBatch": 0.49612500000000004
+      },
+      {
+        "requests": 1000000,
+        "individual": 4309.1,
+        "myelin": 708.431034,
+        "fullBatch": 496.125
+      }
+    ],
+    "sessionTotals": {
+      "runs": 3,
+      "completed": 1,
+      "escalated": 1,
+      "denied": 1,
+      "workerCalls": 0
+    }
+  },
+  "source": {
+    "traceId": "tr_a5767a57-2b15-47c5-8618-0b2031b440d5",
+    "acquisition": "Recorded MCP investigation",
+    "buildId": "B-101",
+    "closed": "2026-12-11T00:50:51.928Z",
+    "created": "2026-12-11T00:50:47.091Z",
+    "objective": "triage",
+    "jobs": [
+      {
+        "version": 1,
+        "stage": "compile",
+        "started": "2026-12-11T00:50:55.239Z",
+        "finished": "2026-12-11T00:51:02.621Z",
+        "outcome": "returned"
+      },
+      {
+        "version": 1,
+        "stage": "test",
+        "started": "2026-12-11T00:51:02.621Z",
+        "finished": "2026-12-11T00:51:02.628Z",
+        "outcome": "returned"
+      }
+    ],
+    "observations": [
+      {
+        "seq": 1,
+        "op": "read_build",
+        "contract": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+        "schemaVersion": 1,
+        "args": {
+          "buildId": "B-101"
+        },
+        "result": {
+          "buildId": "B-101",
+          "repo": "atlas",
+          "fingerprint": "TS2322",
+          "version": 1,
+          "synthetic": true
+        },
+        "dependencies": [],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:50:48.514Z",
+        "durationMs": 0.4000840000003336
+      },
+      {
+        "seq": 2,
+        "op": "lookup_error_signature",
+        "contract": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "known": true,
+          "classification": "type_error",
+          "fingerprint": "TS2322"
+        },
+        "dependencies": [
+          1
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:50:50.675Z",
+        "durationMs": 0.1816659999994954
+      },
+      {
+        "seq": 3,
+        "op": "find_existing_incident",
+        "contract": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557",
+        "schemaVersion": 1,
+        "args": {
+          "repo": "atlas",
+          "fingerprint": "TS2322"
+        },
+        "result": {
+          "exists": true,
+          "incidentId": "I-71"
+        },
+        "dependencies": [
+          1
+        ],
+        "outcome": "SUCCEEDED",
+        "at": "2026-12-11T00:50:50.678Z",
+        "durationMs": 0.1490829999993366
+      }
+    ]
+  },
+  "program": {
+    "id": "cap_triage",
+    "version": 1,
+    "created": "2026-12-11T00:51:02.620Z",
+    "objective": "triage",
+    "workflow": {
+      "name": "classify_failed_build",
+      "input": {
+        "buildId": "build_id"
+      },
+      "entry": "build",
+      "maxSteps": 6,
+      "nodes": [
+        {
+          "id": "build",
+          "op": "read_build",
+          "buildId": "input.buildId",
+          "next": "signature"
+        },
+        {
+          "id": "signature",
+          "op": "lookup_error_signature",
+          "repo": "build.repo",
+          "fingerprint": "build.fingerprint",
+          "next": "check_known"
+        },
+        {
+          "id": "check_known",
+          "op": "branch",
+          "test": "signature.known",
+          "yes": "incident",
+          "no": "escalate_unknown"
+        },
+        {
+          "id": "escalate_unknown",
+          "op": "escalate",
+          "reason": "unknown_signature"
+        },
+        {
+          "id": "incident",
+          "op": "find_existing_incident",
+          "repo": "build.repo",
+          "fingerprint": "signature.fingerprint",
+          "next": "check_incident"
+        },
+        {
+          "id": "check_incident",
+          "op": "branch",
+          "test": "incident.exists",
+          "yes": "link_incident",
+          "no": "recommend_open"
+        },
+        {
+          "id": "link_incident",
+          "op": "finish",
+          "action": "LINK_INCIDENT",
+          "classification": "signature.classification",
+          "incidentId": "incident.incidentId",
+          "postcondition": "existing_incident"
+        },
+        {
+          "id": "recommend_open",
+          "op": "finish",
+          "action": "RECOMMEND_OPEN",
+          "classification": "signature.classification",
+          "incidentId": null,
+          "postcondition": "no_incident"
+        }
+      ]
+    },
+    "inputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "buildId": {
+          "type": "string",
+          "pattern": "^B-[0-9]{3,6}$"
+        }
+      },
+      "required": [
+        "buildId"
+      ],
+      "additionalProperties": false
+    },
+    "outputContract": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "DENIED",
+            "UNKNOWN",
+            "ESCALATED",
+            "CANCELLED"
+          ]
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "CLASSIFY",
+                "LINK_INCIDENT",
+                "RECOMMEND_OPEN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "incidentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "classification",
+        "incidentId"
+      ],
+      "additionalProperties": false
+    },
+    "toolContracts": {
+      "read_build": "abe7b6482ca6131ea93271bc5c546213d04ee45002790ca8584f83990c2a929f",
+      "lookup_error_signature": "eb6c1c7a1fd52b2de02503be942af2df7e75ce40ac22a914ac4f73da58844dfe",
+      "find_existing_incident": "c93ce1634810fcc83007cf2d80633ec06e3fd951cff4c0aa4980c8b1da287557"
+    },
+    "requiredPermissions": [
+      "ci:read",
+      "incidents:read"
+    ],
+    "resourceScope": [
+      "atlas",
+      "beacon"
+    ],
+    "limits": {
+      "steps": 6,
+      "deadlineMs": 1500,
+      "retries": 0
+    },
+    "provenance": {
+      "traceId": "tr_a5767a57-2b15-47c5-8618-0b2031b440d5",
+      "traceHash": "3422357f4d48b8da627cf106c5a223d138d805b32f9dbe43f213441fd9a210d2",
+      "observationIds": [
+        1,
+        2,
+        3
+      ],
+      "model": "gpt-6.2-astra",
+      "responseId": "resp_01343ac90f947777016b1b48ef66c887d0b3d867ea86365afe",
+      "usageRun": "compilation_15154234-3878-4a1e-82cf-e633a9b924ae"
+    },
+    "contentHash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a"
+  },
+  "receipts": [
+    {
+      "executionId": "ex_31f32f67-2cd1-4618-ae32-08ff168d78fe",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "artifactHash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+      "actor": "operator",
+      "buildId": "B-105",
+      "repo": null,
+      "eventId": "trial-again-4-round",
+      "at": "2026-12-11T00:51:18.405Z",
+      "result": {
+        "status": "DENIED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "repository_out_of_scope",
+      "steps": [],
+      "toolCalls": 0,
+      "workerModelCalls": 0,
+      "buildVersion": null,
+      "ms": 0.665541000002122,
+      "exception": {
+        "executionId": "ex_31f32f67-2cd1-4618-ae32-08ff168d78fe",
+        "version": 1,
+        "reason": "repository_out_of_scope",
+        "evidence": {
+          "node": null,
+          "buildVersion": null
+        },
+        "permittedNextSteps": [
+          "request_authorized_review"
+        ]
+      }
+    },
+    {
+      "executionId": "ex_1b476812-605a-4d89-8859-7a19a8d7353e",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "artifactHash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+      "actor": "operator",
+      "buildId": "B-103",
+      "repo": "atlas",
+      "eventId": "trial-unknown-3-round",
+      "at": "2026-12-11T00:51:11.028Z",
+      "result": {
+        "status": "ESCALATED",
+        "action": null,
+        "classification": null,
+        "incidentId": null
+      },
+      "reason": "unknown_signature",
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.11312499999985448,
+          "inputs": {
+            "buildId": "B-103"
+          },
+          "outputs": {
+            "buildId": "B-103",
+            "repo": "atlas",
+            "fingerprint": "SIGMA-09",
+            "version": 1,
+            "synthetic": true
+          }
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.07604100000025937,
+          "inputs": {
+            "repo": "atlas",
+            "fingerprint": "SIGMA-09"
+          },
+          "outputs": {
+            "known": false,
+            "classification": null,
+            "fingerprint": "SIGMA-09"
+          }
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.013541000000259373,
+          "outputs": {
+            "matched": false
+          },
+          "next": "escalate_unknown"
+        },
+        {
+          "node": "escalate_unknown",
+          "op": "escalate",
+          "ms": 0
+        }
+      ],
+      "toolCalls": 2,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "ms": 7.293541999999434,
+      "exception": {
+        "executionId": "ex_1b476812-605a-4d89-8859-7a19a8d7353e",
+        "version": 1,
+        "reason": "unknown_signature",
+        "evidence": {
+          "node": "escalate_unknown",
+          "buildVersion": 1
+        },
+        "permittedNextSteps": [
+          "inspect_trace",
+          "investigate_read_only"
+        ]
+      }
+    },
+    {
+      "executionId": "ex_9160991c-1ee2-4877-8f83-665fd7cd6eba",
+      "capabilityId": "cap_triage",
+      "version": 1,
+      "artifactHash": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+      "actor": "operator",
+      "buildId": "B-105",
+      "repo": "atlas",
+      "eventId": "trial-again-3-round",
+      "at": "2026-12-11T00:51:07.465Z",
+      "result": {
+        "status": "SUCCEEDED",
+        "action": "LINK_INCIDENT",
+        "classification": "type_error",
+        "incidentId": "I-71"
+      },
+      "reason": null,
+      "steps": [
+        {
+          "node": "build",
+          "op": "read_build",
+          "ms": 0.0717079999994894,
+          "inputs": {
+            "buildId": "B-105"
+          },
+          "outputs": {
+            "buildId": "B-105",
+            "repo": "atlas",
+            "fingerprint": "TS2322",
+            "version": 1,
+            "synthetic": true
+          }
+        },
+        {
+          "node": "signature",
+          "op": "lookup_error_signature",
+          "ms": 0.04499999999825377,
+          "inputs": {
+            "repo": "atlas",
+            "fingerprint": "TS2322"
+          },
+          "outputs": {
+            "known": true,
+            "classification": "type_error",
+            "fingerprint": "TS2322"
+          }
+        },
+        {
+          "node": "check_known",
+          "op": "branch",
+          "ms": 0.0018329999984416645,
+          "outputs": {
+            "matched": true
+          },
+          "next": "incident"
+        },
+        {
+          "node": "incident",
+          "op": "find_existing_incident",
+          "ms": 0.07299999999668216,
+          "inputs": {
+            "repo": "atlas",
+            "fingerprint": "TS2322"
+          },
+          "outputs": {
+            "exists": true,
+            "incidentId": "I-71"
+          }
+        },
+        {
+          "node": "check_incident",
+          "op": "branch",
+          "ms": 0.002749999999650754,
+          "outputs": {
+            "matched": true
+          },
+          "next": "link_incident"
+        },
+        {
+          "node": "link_incident",
+          "op": "finish",
+          "ms": 0.018332999999984168
+        }
+      ],
+      "toolCalls": 3,
+      "workerModelCalls": 0,
+      "buildVersion": 1,
+      "ms": 1.5571669999990263,
+      "exception": null
+    }
+  ],
+  "tests": {
+    "digest": "d237953e1d5bdf75dbf6891a189d456a79674616491a4e9b97512d40333a7b4a",
+    "at": "2026-12-11T00:51:02.628Z",
+    "ms": 3.2097089999988384,
+    "passed": true,
+    "cases": [
+      {
+        "name": "existing incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "new incident recommendation",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "dependency_drift",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "unfamiliar signature",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "other repository current incident",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "cache_outage",
+          "I-82"
+        ],
+        "passed": true
+      },
+      {
+        "name": "whitespace and case",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "cache_outage",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "instruction in log",
+        "expected": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "LINK_INCIDENT",
+          "type_error",
+          "I-71"
+        ],
+        "passed": true
+      },
+      {
+        "name": "repository changes incident identity",
+        "expected": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "actual": [
+          "SUCCEEDED",
+          "RECOMMEND_OPEN",
+          "type_error",
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "principal lacks repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "capability excludes repository",
+        "expected": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "DENIED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "missing build",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "name": "malformed identifier",
+        "expected": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          "ESCALATED",
+          null,
+          null,
+          null
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "compiler": {
+    "calls": 1,
+    "ms": 7370.184957999998,
+    "input": 1240,
+    "output": 467,
+    "estimatedUsd": 0.0286
+  },
+  "modelCalls": 21,
+  "conversationEstimatedUsd": 0.041181899999999994,
+  "modelUsage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input": 1613,
+      "output": 20,
+      "estimatedUsd": 0.0006976
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 1808,
+      "output": 51,
+      "estimatedUsd": 0.0014950999999999999
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 1910,
+      "output": 125,
+      "estimatedUsd": 0.0020220999999999998
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 2087,
+      "output": 44,
+      "estimatedUsd": 0.0014098
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 2181,
+      "output": 97,
+      "estimatedUsd": 0.00175
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 2294,
+      "output": 46,
+      "estimatedUsd": 0.0012969000000000001
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 2657,
+      "output": 79,
+      "estimatedUsd": 0.0022632
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 2756,
+      "output": 46,
+      "estimatedUsd": 0.0013095
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 3111,
+      "output": 46,
+      "estimatedUsd": 0.0019594
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 3547,
+      "output": 87,
+      "estimatedUsd": 0.0026074
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 3647,
+      "output": 46,
+      "estimatedUsd": 0.001401
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 4086,
+      "output": 62,
+      "estimatedUsd": 0.0024185
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 4171,
+      "output": 46,
+      "estimatedUsd": 0.0014174
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 4610,
+      "output": 58,
+      "estimatedUsd": 0.0024309
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 4684,
+      "output": 46,
+      "estimatedUsd": 0.0014422999999999999
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 5121,
+      "output": 46,
+      "estimatedUsd": 0.0023572
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 5553,
+      "output": 39,
+      "estimatedUsd": 0.0023184
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 5610,
+      "output": 46,
+      "estimatedUsd": 0.0014941
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 6042,
+      "output": 61,
+      "estimatedUsd": 0.0025873000000000003
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 6120,
+      "output": 46,
+      "estimatedUsd": 0.0015955
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input": 6848,
+      "output": 214,
+      "estimatedUsd": 0.0049083
+    }
+  ],
+  "sharedWorkspaceUnchanged": true
+}

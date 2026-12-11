@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-11T00:29:25.471Z",
+  "surface": "Isolated Chrome profile with intercepted local OAuth callback and external DNS disabled",
+  "previous": {
+    "sameFlowRetry": false,
+    "consentRecorded": true,
+    "callbackReached": false,
+    "browserCspBlock": true,
+    "tokenStatus": null
+  },
+  "current": {
+    "sameFlowRetry": true,
+    "consentRecorded": true,
+    "callbackReached": true,
+    "browserCspBlock": false,
+    "tokenStatus": 200
+  }
+}
